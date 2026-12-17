@@ -1,1 +1,37 @@
-# fs-trivia
+# FastSigns Morning Trivia for Fire TV
+
+The morning-meeting trivia game as an app for the Amazon Fire TV Stick. It runs offline, with music and fonts built in, and plays entirely with the remote.
+
+## Download
+
+Direct link (type this into the Downloader app):
+
+```
+https://github.com/sergiosimi/fs-trivia/releases/latest/download/FastSigns-Morning-Trivia.apk
+```
+
+This link always points to the newest release.
+
+## Install on a Fire TV Stick
+
+1. On the Fire TV, open **Settings → My Fire TV → Developer Options**. If you don't see Developer Options, go to **Settings → My Fire TV → About** and click the device name 7 times.
+2. Install **Downloader** (by AFTVnews) from the Fire TV app store.
+3. In Developer Options, open **Install unknown apps** and turn **Downloader** on.
+4. Open Downloader, type the link above into the URL box and press **Go**.
+5. When the download finishes, choose **Install**, then **Open**. Afterwards you can choose **Delete** to remove the downloaded file; the app stays installed.
+
+The app appears under **Your Apps & Channels**.
+
+## Remote controls
+
+| Button | Does |
+| --- | --- |
+| Arrows | Move the yellow highlight |
+| OK (center) | Select |
+| Back | Close a popup, then return to the menu, then exit |
+| Menu (☰) | Open game settings |
+| Play/Pause | Reveal the response |
+
+## Updating
+
+New versions are published as releases here. Install a new version with the same link: it installs over the old one and keeps the leaderboard and settings.
