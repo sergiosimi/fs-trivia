@@ -7,10 +7,10 @@ The morning-meeting trivia game as an app for the Amazon Fire TV Stick. It runs 
 Direct link (type this into the Downloader app):
 
 ```
-https://github.com/sergiosimi/fs-trivia/releases/latest/download/FastSigns-Morning-Trivia.apk
+https://raw.githubusercontent.com/sergiosimi/fs-trivia/main/FastSigns-Morning-Trivia.apk
 ```
 
-This link always points to the newest release.
+This link always points to the newest version.
 
 ## Install on a Fire TV Stick
 
@@ -34,4 +34,4 @@ The app appears under **Your Apps & Channels**.
 
 ## Updating
 
-New versions are published as releases here. Install a new version with the same link: it installs over the old one and keeps the leaderboard and settings.
+New versions replace `FastSigns-Morning-Trivia.apk` in this repository. Install a new version with the same link: it installs over the old one and keeps the leaderboard and settings.
