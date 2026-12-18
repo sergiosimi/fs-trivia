@@ -10,16 +10,17 @@ css='''<style>.remote :focus{outline:5px solid #ffd23f!important;outline-offset:
 .remote .marquee{width:auto;height:11vh}.remote .marquee svg{height:100%;width:auto}
 .remote .mt{font-size:7.4vh;margin-top:.5vh}.remote .tag{margin-top:1vh;font-size:2.6vh}
 .remote .mgrid{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;min-height:0;align-items:stretch}
-.remote .mgrid .card{min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:2.6vh 1.6vw}
+.remote .mgrid .card{min-height:0;overflow:visible;display:flex;flex-direction:column;padding:2.6vh 1.6vw}
 .remote .card.wide{grid-column:auto}
 .remote .card h2{font-size:3.5vh;margin-bottom:1.5vh}.remote .card h2 button.sun{min-height:0;padding:.8vh 1vw;font-size:2.8vh}
 .remote .card h2 .ib{height:6.4vh;min-height:0;min-width:6.4vh;padding:0 1.6vh;justify-content:center}.remote .card h2 .ib svg{width:3.4vh;height:3.4vh}.remote .card h2 .ib span{font-size:2.2vh}
-.remote #mTeams{gap:1vh;overflow:auto;min-height:0;flex:0 1 auto;padding:6px;margin:-6px}
+.remote #mTeams{gap:1vh;min-height:0;flex:0 1 auto}
 .remote #mTeams input{min-height:0;height:5.8vh;font-size:2.8vh;padding:0 .8vw}.remote #mTeams .sw{height:5.8vh;width:1vh}.remote #mTeams .tr{gap:.6vw}.remote #mTeams button{min-height:0;height:5.8vh;font-size:2.5vh;padding:0 .8vw}
 .remote .mgrid .card:first-child>.muted{display:none}
-.remote #mTopics{gap:1vh .5vw;margin-bottom:1.5vh;overflow:hidden;min-height:0;flex:0 1 auto}
+.remote #mTopics{gap:1vh .5vw;margin-bottom:1.5vh;min-height:0;flex:0 1 auto}
 .remote #mTopics span{font-size:2.4vh;padding:.8vh .9vw}
 .remote .go{margin-top:auto;gap:1.4vh}.remote .go button{min-height:0;height:9vh;font-size:3.3vh}.remote .go .pri{font-size:3.6vh}
+.remote #lb :focus{outline-offset:-4px!important;box-shadow:inset 0 0 0 7px #ffd23f66!important}
 .remote #lb{display:block;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffd23f55 transparent}.remote #lb::-webkit-scrollbar{width:6px}.remote #lb::-webkit-scrollbar-thumb{background:#ffd23f55;border-radius:3px}
 .remote #lb h3{font-size:2.6vh;margin:2vh 0 1vh}.remote #lb .recent{font-size:2.3vh}.remote #lb .recent button,.remote #lb .row button{min-height:0;height:5vh;font-size:2.2vh;padding:0 .8vw}
 .remote .lbw{grid-template-columns:1fr;gap:0;overflow:hidden}
