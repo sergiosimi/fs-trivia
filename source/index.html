@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FastSigns Morning Trivia</title>
-<meta name="claude:search" content="A team trivia board game for a sign shop's morning meeting. An animated showtime stage sits behind everything, with sweeping spotlights, chasing marquee bulbs, red curtains and floating sign-shop props like a vinyl roll, squeegee, A-frame sign and neon OPEN sign. A main menu shows the company logo with a thin white outline, lets you name teams and open game settings, then you play a board of point tiles from 100 to 500 across rotating topics, including 2026 trending ones, video games, anime, movies, art, fashion and animals. Each topic has four rotating question sets. Has a wild card wager, timer, background music that starts on load with a music on/off button by the settings gear, sound effects including arcade blips on the score buttons, a full-screen TV mode with keyboard shortcuts, a scoreboard with undo, an end-game confirmation, a final wager round ending in an animated win screen with a bouncing trophy, confetti and a gold, silver and bronze podium, and a winners leaderboard on the menu, and custom game-style cursors, hover cards showing each topic's description and how many times it has been played, in red, white and blue like a game show quiz board.">
+<meta name="claude:search" content="A team trivia board game for a sign shop's morning meeting. An animated showtime stage sits behind everything, with sweeping spotlights, chasing marquee bulbs, red curtains and floating sign-shop props like a vinyl roll, squeegee, A-frame sign and neon OPEN sign. A main menu shows the company logo with a thin white outline, lets you name teams and open game settings, then you play a board of point tiles from 100 to 500 across rotating topics, including niche music like Motown, disco, Tejano and cumbia, jazz, crooners, one-hit wonders, new wave, golden-age hip-hop, grunge and emo, vintage film like silent movies, golden-age Hollywood, westerns, Hitchcock and noir and movie musicals, a Random topic that pulls each clue from a different topic, 2026 trending ones, video games, anime, movies, art, fashion and animals. Each topic has four rotating question sets. Has a wild card wager, timer, background music that starts on load with a music on/off button by the settings gear, sound effects including arcade blips on the score buttons, a full-screen TV mode with keyboard shortcuts, a scoreboard with undo, an end-game confirmation, a final wager round ending in an animated win screen with a bouncing trophy, confetti and a gold, silver and bronze podium, and a winners leaderboard on the menu, and custom game-style cursors, hover cards showing each topic's description and how many times it has been played, in red, white and blue like a game show quiz board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -787,7 +787,98 @@ const CATS=[
 ["This killer doll's full name is Charles Lee Ray.","Who is Chucky?"],
 ["Michael Myers stalks Haddonfield in this 1978 John Carpenter film named for a holiday.","What is Halloween?"],
 ["In this 1980 Stanley Kubrick film, Jack Torrance types “All work and no play makes Jack a dull boy.”","What is The Shining?"],
-["In this 1999 film, a boy tells his psychologist, “I see dead people.”","What is The Sixth Sense?"]]}
+["In this 1999 film, a boy tells his psychologist, “I see dead people.”","What is The Sixth Sense?"]]},
+{id:"motown",g:"Music",n:"Motown & Soul",q:[
+["Berry Gordy founded this Detroit record label, nicknamed Hitsville U.S.A.","What is Motown?"],
+["This former Supreme went solo in 1970 with 'Ain't No Mountain High Enough'.","Who is Diana Ross?"],
+["This Motown group sang 'My Girl' in 1964.","Who are the Temptations?"],
+["Marvin Gaye asked this question in the title of his 1971 album about war and the planet.","What is What's Going On?"],
+["Motown's in-house studio band, the unsung players on countless hits, went by this name.","Who are the Funk Brothers?"]]},
+{id:"disco",g:"Music",n:"Disco Fever",q:[
+["John Travolta strutted in a white suit in this 1977 disco movie.","What is Saturday Night Fever?"],
+["Gloria Gaynor's 1978 anthem declared 'I Will' do this.","What is survive?"],
+["This New York nightclub at 254 West 54th Street was disco's most famous.","What is Studio 54?"],
+["Donna Summer sang this pulsing 1977 synth hit produced by Giorgio Moroder.","What is I Feel Love?"],
+["This July 1979 anti-disco stunt at Chicago's Comiskey Park ended with a riot on the field.","What is Disco Demolition Night?"]]},
+{id:"tejano",g:"Music",n:"Tejano & Cumbia",q:[
+["Selena's 1994 album and hit about a forbidden love: 'Amor' this.","What is Prohibido?"],
+["Selena's band, with her brother A.B. on bass, was Selena y Los this.","Who are Los Dinos?"],
+["Selena's life-size bronze statue in Corpus Christi is called the Mirador de this.","What is la Flor?"],
+["San Antonio legend Flaco Jiménez is famous for playing this instrument.","What is the accordion?"],
+["This bandleader from Temple, Texas, fronted La Familia and made 'Las Nubes' an anthem.","Who is Little Joe?"]]},
+{id:"jazz",g:"Music",n:"Jazz Legends",q:[
+["Louis Armstrong's nickname, short for 'satchel mouth'.","What is Satchmo?"],
+["This Louisiana city is called the birthplace of jazz.","What is New Orleans?"],
+["Miles Davis's 1959 album that became the best-selling jazz record ever.","What is Kind of Blue?"],
+["Billie Holiday's nickname was 'Lady' this.","What is Day?"],
+["This saxophonist, nicknamed 'Bird', helped invent bebop with Dizzy Gillespie.","Who is Charlie Parker?"]]},
+{id:"croon",g:"Music",n:"Crooners & Big Band",q:[
+["Frank Sinatra's nickname, for his eye color.","What is Ol' Blue Eyes?"],
+["Bing Crosby's 1942 best-seller dreamed of this kind of holiday.","What is a White Christmas?"],
+["Sinatra, Dean Martin and Sammy Davis Jr. led this Vegas gang.","What is the Rat Pack?"],
+["Glenn Miller's 1941 hit rode a train from Pennsylvania Station to Tennessee.","What is the Chattanooga Choo Choo?"],
+["Glenn Miller vanished in 1944 on a flight over this body of water.","What is the English Channel?"]]},
+{id:"onehit",g:"Music",n:"One-Hit Wonders",q:[
+["Rednex's 1994 hoedown hit asked where this guy came from.","Who is Cotton Eye Joe?"],
+["A-ha's big U.S. hit came with a pencil-sketch music video.","What is Take On Me?"],
+["Vanilla Ice's 1990 hit borrowed its bass line from 'Under Pressure'.","What is Ice Ice Baby?"],
+["Dexys Midnight Runners begged this girl to 'come on' in 1982.","Who is Eileen?"],
+["Norman Greenbaum's fuzzy 1969 hit about where he's going when he dies.","What is Spirit in the Sky?"]]},
+{id:"newwave",g:"Music",n:"80s New Wave",q:[
+["Simon Le Bon's band was 'Hungry Like the Wolf'.","Who is Duran Duran?"],
+["Devo, in red flowerpot hats, told you to do this.","What is whip it?"],
+["The B-52's invited everyone to this shack.","What is the Love Shack?"],
+["Tears for Fears sang that 'Everybody Wants to' do this.","What is Rule the World?"],
+["This Talking Heads frontman wore a giant suit in 'Stop Making Sense'.","Who is David Byrne?"]]},
+{id:"hiphop",g:"Music",n:"Hip-Hop's Golden Age",q:[
+["The Sugarhill Gang's 1979 single was the first rap Top 40 hit: 'Rapper's' this.","What is Delight?"],
+["MC Hammer said you 'Can't Touch' this.","What is this?"],
+["This rapper's name stands for 'Ladies Love Cool James'.","Who is LL Cool J?"],
+["The Wu-Tang Clan came from this New York City borough, which they called Shaolin.","What is Staten Island?"],
+["DJ Kool Herc's 1973 back-to-school party, called hip-hop's birthday, was in this borough.","What is the Bronx?"]]},
+{id:"grunge",g:"Music",n:"90s Alt & Grunge",q:[
+["Nirvana's 1991 anthem 'Smells Like' this.","What is Teen Spirit?"],
+["This Nirvana frontman became the reluctant voice of grunge.","Who is Kurt Cobain?"],
+["This singer fronts Pearl Jam.","Who is Eddie Vedder?"],
+["Soundgarden's 1994 hit with a creepy melting-faces video.","What is Black Hole Sun?"],
+["This Seattle indie label put out Nirvana's first album.","What is Sub Pop?"]]},
+{id:"emo",g:"Music",n:"Emo & Pop-Punk",q:[
+["Avril Lavigne's 2002 hit about a skater boy, spelled this way.","What is Sk8er Boi?"],
+["My Chemical Romance led this parade in 2006.","What is The Black Parade?"],
+["Fall Out Boy said they were 'Sugar, We're Going' this way.","What is down?"],
+["Blink-182 asked 'What's My' this 'Again?'","What is Age?"],
+["This Dashboard Confessional frontman was the face of acoustic emo.","Who is Chris Carrabba?"]]},
+{id:"silent",g:"Vintage Film",n:"Silent Film Era",q:[
+["Charlie Chaplin's famous character in a bowler hat with a cane.","Who is the Little Tramp?"],
+["This 1927 Al Jolson film was the first feature-length talkie.","What is The Jazz Singer?"],
+["Buster Keaton's nickname was 'The Great Stone Face', because he never did this on screen.","What is smile?"],
+["Harold Lloyd dangled from a clock face high above the street in this 1923 film.","What is Safety Last!?"],
+["Fritz Lang's 1927 German sci-fi epic with a robot named Maria.","What is Metropolis?"]]},
+{id:"golden",g:"Vintage Film",n:"Golden Age Hollywood",q:[
+["Dorothy followed the yellow brick road in this 1939 film.","What is The Wizard of Oz?"],
+["Shirley Temple tap-danced up the stairs with this partner, nicknamed 'Bojangles'.","Who is Bill Robinson?"],
+["Humphrey Bogart's nickname.","What is Bogie?"],
+["Orson Welles's 1941 masterpiece revolves around the word 'Rosebud'.","What is Citizen Kane?"],
+["MGM boasted it had more of these than there are in heaven.","What are stars?"]]},
+{id:"western",g:"Vintage Film",n:"Classic Westerns",q:[
+["John Wayne's nickname.","What is the Duke?"],
+["Clint Eastwood played the 'Man with No' this.","What is Name?"],
+["Gary Cooper waited alone for the noon train in this 1952 film.","What is High Noon?"],
+["Sergio Leone's Italian-made westerns got this food-themed nickname.","What are spaghetti westerns?"],
+["He wrote the whistling, wailing score for 'The Good, the Bad and the Ugly'.","Who is Ennio Morricone?"]]},
+{id:"noir",g:"Vintage Film",n:"Hitchcock & Film Noir",q:[
+["Hitchcock was nicknamed the 'Master of' this.","What is Suspense?"],
+["Jimmy Stewart spies on his neighbors in this 1954 Hitchcock film.","What is Rear Window?"],
+["Cary Grant is chased by a crop duster in this 1959 film.","What is North by Northwest?"],
+["Bogart's Sam Spade hunts a black statuette in 'The Maltese' this.","What is Falcon?"],
+["Hitchcock's word for the thing every spy chases, which doesn't really matter.","What is a MacGuffin?"]]},
+{id:"musical",g:"Vintage Film",n:"Movie Musicals",q:[
+["Julie Andrews sang about a few of her favorite things in this 1965 film.","What is The Sound of Music?"],
+["Gene Kelly danced through a downpour in this 1952 film.","What is Singin' in the Rain?"],
+["The Jets and the Sharks rumble in this 1961 Romeo and Juliet update.","What is West Side Story?"],
+["Mary Poppins sings this 34-letter word.","What is supercalifragilisticexpialidocious?"],
+["Audrey Hepburn played Eliza Doolittle in this 1964 film.","What is My Fair Lady?"]]},
+{id:"rand",g:"Just for Fun",n:"Random",rand:true,q:[]}
 ];
 const ALT={
 pop26:[[
@@ -1878,6 +1969,246 @@ biz:[[
 ["Testing two versions of an ad to see which works better.","What is A/B testing?"],
 ["A SWOT analysis covers strengths, weaknesses, opportunities and these.","What are threats?"],
 ["CAC stands for this, the cost of winning a new customer.","What is customer acquisition cost?"]]],
+motown:[[
+["This family group with a young Michael Jackson sang 'ABC' in 1970.","Who are the Jackson 5?"],
+["Smokey Robinson fronted this group, known for 'The Tracks of My Tears'.","Who are the Miracles?"],
+["Stevie Wonder's 1976 double album with 'Sir Duke' was 'Songs in the Key of' this.","What is Life?"],
+["This Memphis label was Motown's grittier soul rival and home of Otis Redding.","What is Stax Records?"],
+["Martha and the Vandellas called out around the world for this activity in the street.","What is dancing?"]],[
+["Otis Redding was sittin' on the dock of this.","What is the bay?"],
+["This 'Godfather of Soul' sang 'I Got You (I Feel Good)'.","Who is James Brown?"],
+["Gladys Knight and the Pips heard it through this in 1967.","What is the grapevine?"],
+["This piano legend had 'Georgia on My Mind' in 1960.","Who is Ray Charles?"],
+["This Motown songwriting trio wrote 'Stop! In the Name of Love'.","Who are Holland-Dozier-Holland?"]],[
+["Sam Cooke sang that this 'is gonna come' in his civil rights anthem.","What is a change?"],
+["This reverend of soul sang 'Let's Stay Together' in 1971.","Who is Al Green?"],
+["Marvin Gaye sang 'Ain't No Mountain High Enough' in 1967 with this duet partner.","Who is Tammi Terrell?"],
+["In 1972 Motown moved its headquarters out of this city.","What is Detroit?"],
+["Maxine Powell ran this Motown department, teaching artists poise and etiquette.","What is artist development?"]]],
+disco:[[
+["The Bee Gees' hit about survival, from the opening strut of 'Saturday Night Fever'.","What is Stayin' Alive?"],
+["The Village People spelled out these four letters.","What is YMCA?"],
+["ABBA sang about this 17-year-old having the time of her life.","Who is the Dancing Queen?"],
+["Sister Sledge sang this 1979 family anthem, written by Chic's Nile Rodgers.","What is We Are Family?"],
+["This Bee Gees brother sang most of the group's famous falsetto leads.","Who is Barry Gibb?"]],[
+["This mirrored sphere hung over every disco dance floor.","What is a disco ball?"],
+["Michael Jackson's 1979 disco hit said 'Don't Stop' until you get this.","What is enough?"],
+["This group, led by Nile Rodgers, had a hit with 'Le Freak' in 1978.","Who is Chic?"],
+["Anita Ward rang this in her 1979 chart-topper.","What is my bell?"],
+["The Trammps' 1976 hit chanted 'burn, baby, burn' about this.","What is Disco Inferno?"]],[
+["Frankie Valli sang the title song of this 1978 movie musical with Travolta and Olivia Newton-John.","What is Grease?"],
+["The Hues Corporation's 1974 hit asked you not to do this to the boat.","What is rock the boat?"],
+["Van McCoy's 1975 instrumental hit was named for this dance.","What is the Hustle?"],
+["Diana Ross announced this in her 1980 anthem.","What is I'm Coming Out?"],
+["This Italian producer pioneered synth disco and won an Oscar for 'Flashdance... What a Feeling'.","Who is Giorgio Moroder?"]]],
+tejano:[[
+["Selena's 1995 English crossover album shares its name with this ballad.","What is Dreaming of You?"],
+["Cumbia was born in this South American country.","What is Colombia?"],
+["This brother of Selena later founded the Kumbia Kings.","Who is A.B. Quintanilla?"],
+["Freddy Fender, from San Benito, sang 'Before the Next Teardrop Falls' and this 'Wasted' hit.","What is Wasted Days and Wasted Nights?"],
+["This San Benito accordionist, 'El Huracán del Valle', is called the father of conjunto.","Who is Narciso Martínez?"]],[
+["This actress played Selena in the 1997 movie.","Who is Jennifer Lopez?"],
+["Like Selena, this Tejano singer was billed by his first name only.","Who is Emilio Navaira?"],
+["Conjunto pairs the accordion with this 12-string Mexican bass guitar.","What is the bajo sexto?"],
+["Selena won a Grammy in 1994 for this album, 'Selena' this.","What is Live!?"],
+["Selena's famous last big concert, in February 1995, filled this Houston stadium.","What is the Astrodome?"]],[
+["This scraped percussion instrument, a ridged gourd, keeps the cumbia beat.","What is the güiro?"],
+["This Grammy-winning Houston band was fronted by Oscar De La Rosa.","Who is La Mafia?"],
+["Tejano star Bobby Pulido, known for 'Desvelado', is from this Hidalgo County city.","What is Edinburg?"],
+["Selena's signature hit 'Como la Flor' came out in this year.","What is 1992?"],
+["Ramón Ayala and Cornelio Reyna started this norteño duo.","Who are Los Relámpagos del Norte?"]]],
+jazz:[[
+["Ella Fitzgerald was crowned the 'First Lady of' this.","What is Song?"],
+["This brass jazz instrument has a slide.","What is the trombone?"],
+["Dizzy Gillespie's trumpet bell was bent upward at this angle.","What is 45 degrees?"],
+["Dave Brubeck's 'Take Five' is famous for this unusual time signature.","What is 5/4?"],
+["John Coltrane's 1965 spiritual masterpiece: 'A Love' this.","What is Supreme?"]],[
+["Duke Ellington's band told you to take this train.","What is the A Train?"],
+["Improvised singing with nonsense syllables like 'doo-bee-doo-wah'.","What is scat?"],
+["The Vince Guaraldi Trio played the score for this 1965 'Peanuts' TV special.","What is A Charlie Brown Christmas?"],
+["Duke Ellington's orchestra was the house band at this Harlem club in the late 1920s.","What is the Cotton Club?"],
+["Thelonious Monk wrote this jazz standard named for a time of night.","What is 'Round Midnight?"]],[
+["This gravel-voiced trumpeter sang 'What a Wonderful World'.","Who is Louis Armstrong?"],
+["A jazz group of three players is called this.","What is a trio?"],
+["This 'King of Swing' clarinetist led a famous 1938 Carnegie Hall concert.","Who is Benny Goodman?"],
+["Nina Simone was called the 'High Priestess of' this.","What is Soul?"],
+["Norman Granz founded this jazz label, home of Ella and Oscar Peterson.","What is Verve?"]]],
+croon:[[
+["Tony Bennett left his heart in this city.","What is San Francisco?"],
+["Dean Martin sang that the moon hitting your eye like a big pizza pie is this.","What is amore?"],
+["Sinatra's 1969 signature song says he did it this way.","What is My Way?"],
+["This bandleader's 1939 recording of 'In the Mood' became a swing anthem.","Who is Glenn Miller?"],
+["Nat King Cole's 1951 hit, later a virtual duet with his daughter Natalie.","What is Unforgettable?"]],[
+["Sinatra's 1964 swing hit asked to be flown here to play among the stars.","What is Fly Me to the Moon?"],
+["Bobby Darin swung this song about a killer with shark's teeth.","What is Mack the Knife?"],
+["This Harlem swing dance is named for a famous aviator's 'hop'.","What is the Lindy Hop?"],
+["Cab Calloway's 'hi-de-ho' call-and-response hit was about this woman.","Who is Minnie the Moocher?"],
+["This trumpet-playing bandleader married pin-up star Betty Grable.","Who is Harry James?"]],[
+["Michael Bublé and Harry Connick Jr. revived this smooth singing style.","What is crooning?"],
+["The Andrews Sisters sang about this bugler from Company B.","Who is the Boogie Woogie Bugle Boy?"],
+["Nancy Sinatra said these boots were made for this.","What is walkin'?"],
+["Count Basie's swinging band grew out of this Missouri city's jazz scene.","What is Kansas City?"],
+["Sinatra rose to fame in the early 1940s singing with this trombonist's orchestra.","Who is Tommy Dorsey?"]]],
+onehit:[[
+["Carl Douglas sang that everybody was doing this in 1974.","What is kung fu fighting?"],
+["Gotye's 2011 hit about 'Somebody' this.","What is That I Used to Know?"],
+["Toni Basil cheered for this guy: 'you're so fine, you blow my mind'.","Who is Mickey?"],
+["Tommy Tutone wanted Jenny to answer at this number.","What is 867-5309?"],
+["The Vapors' 1980 new wave hit claimed they were turning this.","What is Japanese?"]],[
+["Billy Ray Cyrus's 1992 line-dance hit about his heart.","What is Achy Breaky Heart?"],
+["Chumbawamba got knocked down but got up again in this 1997 hit.","What is Tubthumping?"],
+["Soft Cell's 1981 synth cover was about this kind of love.","What is tainted?"],
+["Eagle-Eye Cherry's 1998 hit: 'Save' this.","What is Tonight?"],
+["Zager and Evans wondered about life 'In the Year' this.","What is 2525?"]],[
+["Psy's 2012 viral hit came with an invisible horse dance.","What is Gangnam Style?"],
+["Lou Bega's 1999 hit was 'Mambo No.' this number.","What is 5?"],
+["Nena's 1983 German hit counted these floating into the sky.","What are 99 Red Balloons?"],
+["Haddaway asked this question in 1993: 'baby, don't hurt me'.","What is love?"],
+["The Knack's 1979 hit was about 'My' this girl.","Who is Sharona?"]]],
+newwave:[[
+["Cyndi Lauper said girls just want to have this.","What is fun?"],
+["The Go-Go's said 'We Got' this.","What is the Beat?"],
+["This Eurythmics singer had an orange buzzcut in the 'Sweet Dreams' video.","Who is Annie Lennox?"],
+["The Human League's 1981 hit asked 'Don't You Want' this.","What is Me?"],
+["New Order's 1983 hit became the best-selling 12-inch single of all time.","What is Blue Monday?"]],[
+["Simple Minds' 'Don't You (Forget About Me)' closes this 1985 detention movie.","What is The Breakfast Club?"],
+["Blondie's platinum-haired lead singer.","Who is Debbie Harry?"],
+["The Police's final album, with 'Every Breath You Take'.","What is Synchronicity?"],
+["Depeche Mode told us to enjoy this.","What is the silence?"],
+["This A Flock of Seagulls singer was famous for his swooping hairdo.","Who is Mike Score?"]],[
+["The Cars' 1984 ballad asked 'Who's gonna' do this tonight?","What is drive you home?"],
+["Men Without Hats said you can do this dance.","What is the Safety Dance?"],
+["Boy George of Culture Club asked 'Do You Really Want to' do this.","What is hurt me?"],
+["Thomas Dolby said he was blinded by this.","What is science?"],
+["This British band sang 'Gold' and 'True' in 1983.","Who is Spandau Ballet?"]]],
+hiphop:[[
+["Will Smith rapped under this royal name alongside DJ Jazzy Jeff.","Who is the Fresh Prince?"],
+["Run-DMC teamed up with this rock band to remake 'Walk This Way'.","Who is Aerosmith?"],
+["A Tribe Called Quest asked 'Can I Kick' this.","What is it?"],
+["Public Enemy's 1988 album: 'It Takes a Nation of Millions to Hold Us' this.","What is back?"],
+["Rakim teamed with this DJ on 'Paid in Full'.","Who is Eric B.?"]],[
+["Coolio's 1995 hit, from 'Dangerous Minds', was this kind of paradise.","What is Gangsta's Paradise?"],
+["Tone Lōc's 1989 hit was about a love potion called 'Funky Cold' this.","What is Medina?"],
+["The Notorious B.I.G.'s 1994 debut album: 'Ready to' do this.","What is die?"],
+["De La Soul declared this number 'the magic number'.","What is 3?"],
+["Nas's acclaimed 1994 debut album.","What is Illmatic?"]],[
+["Kid 'n Play starred in this 1990 movie about a party at home.","What is House Party?"],
+["Digital Underground's 1990 hit came with its own dance, the Humpty this.","What is the Humpty Dance?"],
+["Kris Kross were famous for wearing their clothes this way.","What is backwards?"],
+["Russell Simmons and Rick Rubin co-founded this record label.","What is Def Jam?"],
+["Grandmaster Flash and the Furious Five warned 'don't push me, 'cause I'm close to the edge' in this 1982 song.","What is The Message?"]]],
+grunge:[[
+["Alanis Morissette asked 'Isn't it' this.","What is ironic?"],
+["Green Day's 1994 major-label breakthrough album.","What is Dookie?"],
+["R.E.M. was 'Losing My' this.","What is Religion?"],
+["Nirvana's 1991 album with a swimming baby on the cover.","What is Nevermind?"],
+["Jane's Addiction singer Perry Farrell founded this touring festival in 1991.","What is Lollapalooza?"]],[
+["Beck sang 'I'm a' this, 'so why don't you kill me'.","What is loser?"],
+["The Cranberries, known for 'Zombie' and 'Linger', came from this country.","What is Ireland?"],
+["This bald frontman led the Smashing Pumpkins.","Who is Billy Corgan?"],
+["Radiohead's 1992 breakout single.","What is Creep?"],
+["This Alice in Chains singer growled 'Man in the Box'.","Who is Layne Staley?"]],[
+["No Doubt's lead singer.","Who is Gwen Stefani?"],
+["Weezer's 1994 hit with a 'Happy Days' video is named for this 50s rocker.","Who is Buddy Holly?"],
+["This Hootie & the Blowfish frontman later became a country star.","Who is Darius Rucker?"],
+["Oasis's 1995 hit: 'maybe you're gonna be the one that saves me'.","What is Wonderwall?"],
+["Nirvana's acoustic 1993 TV session was released as 'MTV' this.","What is Unplugged?"]]],
+emo:[[
+["This singer with bright orange hair fronts Paramore.","Who is Hayley Williams?"],
+["Panic! at the Disco wrote 'I Write Sins Not' these.","What are Tragedies?"],
+["Jimmy Eat World promised everything would be all right in this place.","What is The Middle?"],
+["Good Charlotte sang about the 'Lifestyles of the Rich and' this.","What is Famous?"],
+["This traveling punk festival ran every summer from 1995 to 2019.","What is the Warped Tour?"]],[
+["Simple Plan's 2002 anthem about feeling like life's a nightmare.","What is I'm Just a Kid?"],
+["Brendon Urie is the voice of this band.","What is Panic! at the Disco?"],
+["Yellowcard's 'Ocean Avenue' famously features this string instrument.","What is the violin?"],
+["This Fall Out Boy bassist writes most of the band's lyrics.","Who is Pete Wentz?"],
+["MCR's Gerard Way wrote this comic book, later a Netflix series.","What is The Umbrella Academy?"]],[
+["Twenty One Pilots wished they could turn back time in this 2015 hit.","What is Stressed Out?"],
+["Avril's debut single asked 'Why'd you have to go and make things so' this.","What is complicated?"],
+["Blink-182 sang about 'All the Small' these.","What are Things?"],
+["Green Day's 2004 punk rock opera.","What is American Idiot?"],
+["Emo got its name from 1980s D.C. 'emotional' this, a punk offshoot.","What is hardcore?"]]],
+silent:[[
+["Silent films showed dialogue on these printed cards.","What are title cards?"],
+["The very first Academy Awards ceremony was held in this year.","What is 1929?"],
+["This 1922 German vampire film was an unauthorized version of 'Dracula'.","What is Nosferatu?"],
+["Rudolph Valentino swept audiences off their feet in this 1921 desert romance.","What is The Sheik?"],
+["Chaplin, Mary Pickford, Douglas Fairbanks and D.W. Griffith founded this studio in 1919.","What is United Artists?"]],[
+["Mary Pickford was called 'America's' this.","What is Sweetheart?"],
+["Buster Keaton chased a stolen locomotive in this 1926 Civil War comedy.","What is The General?"],
+["This 2011 French movie about a silent star won Best Picture.","What is The Artist?"],
+["Chaplin got caught in giant factory gears in this 1936 film.","What is Modern Times?"],
+["The Mighty Wurlitzer was a famous one of these, built to accompany silent films.","What is a theater organ?"]],[
+["Mack Sennett's bumbling police force crashed through slapstick chase scenes.","Who are the Keystone Cops?"],
+["In Laurel and Hardy, this one was the skinny one.","Who is Stan Laurel?"],
+["Lon Chaney was known as 'The Man of a Thousand' these.","What are Faces?"],
+["This 1925 Soviet film is famous for its Odessa Steps sequence.","What is Battleship Potemkin?"],
+["Flapper star Clara Bow was known as this 'Girl'.","What is the It Girl?"]]],
+golden:[[
+["Marilyn Monroe's white dress billowed over a subway grate in this 1955 film.","What is The Seven Year Itch?"],
+["This dancing duo starred together in 'Top Hat' and 'Swing Time'.","Who are Fred Astaire and Ginger Rogers?"],
+["George Bailey learns every life matters in this 1946 Jimmy Stewart film.","What is It's a Wonderful Life?"],
+["Bette Davis warned 'Fasten your seatbelts, it's going to be a bumpy night' in this 1950 film.","What is All About Eve?"],
+["In 1939, Mr. Smith went to this city.","What is Washington?"]],[
+["The Academy Award statuette is nicknamed this.","Who is Oscar?"],
+["Audrey Hepburn's Holly Golightly ate breakfast outside this store.","What is Tiffany's?"],
+["Gloria Swanson's Norma Desmond was ready for her close-up in this 1950 film.","What is Sunset Boulevard?"],
+["Clark Gable and Claudette Colbert hitchhiked in this 1934 film, the first to win all five top Oscars.","What is It Happened One Night?"],
+["Stars press their hands into cement outside this Hollywood movie palace, opened in 1927.","What is the Chinese Theatre?"]],[
+["Judy Garland dreamed of a place somewhere over this.","What is the rainbow?"],
+["This 'Some Like It Hot' star sang 'Happy Birthday, Mr. President'.","Who is Marilyn Monroe?"],
+["James Dean's 1955 film: 'Rebel Without' this.","What is a Cause?"],
+["This 1959 epic with a famous chariot race won 11 Oscars.","What is Ben-Hur?"],
+["This 1948 Supreme Court case made studios sell their theater chains, ending the studio system.","What is the Paramount case?"]]],
+western:[[
+["The Lone Ranger shouted 'Hi-yo' to this horse.","Who is Silver?"],
+["A boy calls 'Come back!' to this gunfighter at the end of a 1953 classic.","Who is Shane?"],
+["Clint Eastwood's 1992 western won Best Picture.","What is Unforgiven?"],
+["John Wayne played Ethan Edwards in this 1956 John Ford film.","What is The Searchers?"],
+["John Ford shot many westerns among the red buttes of this valley on the Arizona-Utah line.","What is Monument Valley?"]],[
+["Roy Rogers rode this golden palomino.","Who is Trigger?"],
+["Mel Brooks's 1974 western spoof.","What is Blazing Saddles?"],
+["This 1939 John Ford film made John Wayne a star aboard a coach.","What is Stagecoach?"],
+["This director made the bloody 1969 western 'The Wild Bunch'.","Who is Sam Peckinpah?"],
+["John Wayne won his only Oscar as Rooster Cogburn in this 1969 film.","What is True Grit?"]],[
+["Gene Autry was known as 'The Singing' this.","What is Cowboy?"],
+["Yul Brynner led hired gunmen in this 1960 remake of 'Seven Samurai'.","What is The Magnificent Seven?"],
+["Kevin Costner's 1990 Best Picture western.","What is Dances with Wolves?"],
+["Jimmy Stewart and John Wayne in 1962: 'The Man Who Shot' this outlaw.","Who is Liberty Valance?"],
+["Eastwood's 'Man with No Name' films are called this 'Trilogy', after the currency.","What is the Dollars Trilogy?"]]],
+noir:[[
+["Hitchcock's 1963 film where these attack Bodega Bay.","What are The Birds?"],
+["Hitchcock's 1958 film about a detective with a fear of heights.","What is Vertigo?"],
+["Grace Kelly starred in this 1954 Hitchcock thriller about a murder plot by phone.","What is Dial M for Murder?"],
+["Barbara Stanwyck and Fred MacMurray plot insurance fraud in this 1944 noir.","What is Double Indemnity?"],
+["Orson Welles played Harry Lime in this 1949 noir set in postwar Vienna.","What is The Third Man?"]],[
+["Hitchcock hosted this TV anthology: 'Alfred Hitchcock' this.","What is Presents?"],
+["This French term, meaning 'black film', names dark crime movies of the 1940s.","What is film noir?"],
+["Bogart and Bacall starred in this 1946 noir with a famously tangled plot.","What is The Big Sleep?"],
+["Hitchcock's 1948 film 'Rope' was edited to look like it was shot this way.","What is in one take?"],
+["In 'Lifeboat', Hitchcock made his cameo in this, since everyone was stuck at sea.","What is a newspaper ad?"]],[
+["This brimmed hat was standard issue for every noir detective.","What is a fedora?"],
+["Hitchcock's 1935 British spy thriller 'The 39' these.","What are Steps?"],
+["Raymond Chandler's private eye, played by Bogart.","Who is Philip Marlowe?"],
+["This composer wrote the shrieking violins of the 'Psycho' shower scene.","Who is Bernard Herrmann?"],
+["This 1958 Orson Welles noir opens with a famous long tracking shot at the Mexican border.","What is Touch of Evil?"]]],
+musical:[[
+["Ryan Gosling and Emma Stone sang and danced through L.A. in this 2016 film.","What is La La Land?"],
+["Fred Astaire danced on the walls and ceiling in this 1951 film, 'Royal' this.","What is Wedding?"],
+["Liza Minnelli won an Oscar for this 1972 musical set in Berlin.","What is Cabaret?"],
+["Dick Van Dyke played chimney sweep Bert in this 1964 film.","What is Mary Poppins?"],
+["Busby Berkeley's overhead shots turned dancers into patterns like this toy.","What is a kaleidoscope?"]],[
+["Tevye sings 'If I Were a Rich Man' in this 1971 film.","What is Fiddler on the Roof?"],
+["Barbra Streisand won an Oscar for her first film, 'Funny' this.","What is Girl?"],
+["Hugh Jackman played P.T. Barnum in this 2017 musical.","What is The Greatest Showman?"],
+["Gene Kelly danced through this 1951 Best Picture, named for a Gershwin piece.","What is An American in Paris?"],
+["In a 1954 musical, seven backwoods brothers go looking for brides.","What is Seven Brides for Seven Brothers?"]],[
+["This 1975 cult musical asks you to do the Time Warp again.","What is The Rocky Horror Picture Show?"],
+["Judy Garland sang 'The Trolley Song' in 'Meet Me in' this city.","What is St. Louis?"],
+["Diana Ross and Michael Jackson eased on down the road in this 1978 film.","What is The Wiz?"],
+["Bob Fosse's 1979 semi-autobiographical musical: 'All That' this.","What is Jazz?"],
+["This 1958 Lerner and Loewe musical set in Paris won all nine Oscars it was up for.","What is Gigi?"]]]
 };
 for(const c of CATS)c.sets=[c.q,...(ALT[c.id]||[])];
 const FINALS=[
@@ -1898,6 +2229,22 @@ const FINALS=[
 ["Art","This museum in Paris is the most visited art museum in the world and home of the Mona Lisa.","What is the Louvre?"]
 ];
 const DESC={
+motown:"Hitsville U.S.A., soul legends and the sound of young America.",
+disco:"Mirror balls, platform shoes and the 70s dance-floor anthems.",
+tejano:"Accordions, bajo sextos and the Texas sound, with a few Valley legends.",
+jazz:"Swing, bebop and the giants of America's own art form.",
+croon:"Swing orchestras, Vegas lounges and smooth-voiced singers.",
+onehit:"The songs everyone knows by artists nobody can name.",
+newwave:"Synths, big hair and skinny ties from the MTV era.",
+hiphop:"Boom boxes, breakbeats and the rap classics of the 80s and 90s.",
+grunge:"Flannel shirts, Seattle sounds and alternative radio.",
+emo:"Side bangs, eyeliner and Warped Tour sing-alongs.",
+silent:"Slapstick, title cards and the stars before sound.",
+golden:"Studio stars, glamour and the classics of the 1930s to 50s.",
+western:"Gunfighters, cattle drives and the big-screen frontier.",
+noir:"Suspense, shadows and trench-coated detectives.",
+musical:"Song-and-dance classics from Hollywood's big screens.",
+rand:"A grab bag: every value pulls a clue from a different topic, chosen at random.",
 pop26:"The year's biggest celebrity weddings, viral moments and blockbuster games.",
 wc26:"The 2026 World Cup hosted by the USA, Canada and Mexico: champions, stars and stadiums.",
 sport26:"Super Bowl LX, the halftime show and the Milan Cortina Winter Olympics.",
@@ -2089,9 +2436,11 @@ function renderGame(){
   $("bUndo").disabled=!S.log.length;
 }
 function score(i,d,tile){S.teams[i].score+=d;S.log.push({i,d,tile});render()}
+function buildRand(cats){const pool=allCats().filter(c=>!c.rand&&!cats.includes(c.id)&&(c.q||[]).length>=5);for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  return [0,1,2,3,4].map(r=>{const c=pool[r%pool.length],sets=c.sets||[c.q],st=sets[Math.floor(Math.random()*sets.length)]||c.q;return [st[r][0],st[r][1],c.n]})}
 function newGame(cats){
   cats.forEach(id=>{history[id]=today();plays[id]=(plays[id]||0)+1});LS.set("mht-history",history);LS.set("mht-plays",plays);
-  S=fresh(cats,S.teams.map(t=>({...t,score:0})));S.sets={};cats.forEach(id=>S.sets[id]=pickSet(id));LS.set("mht-sets",bags);S.view="game";render();sfx("start");
+  S=fresh(cats,S.teams.map(t=>({...t,score:0})));S.sets={};cats.forEach(id=>S.sets[id]=pickSet(id));S.rand=cats.includes("rand")?buildRand(cats):null;LS.set("mht-sets",bags);S.view="game";render();sfx("start");
 }
 
 /* ---- Questions ---- */
@@ -2117,8 +2466,9 @@ function startTimer(){
 }
 function openTile(k){
   const [c,r]=k.split("-").map(Number),cat=catById(S.cats[c]);if(!cat)return;
-  const [q,a]=(cat.sets?.[S.sets?.[cat.id]??0]||cat.q)[r],val=VALS[r],d=$("dQ");
-  $("qHead").textContent=`${cat.n} · ${val}`;
+  if(cat.rand&&!S.rand?.[r]){S.rand=buildRand(S.cats);save()}const RC=cat.rand?S.rand[r]:null;
+  const [q,a]=RC||(cat.sets?.[S.sets?.[cat.id]??0]||cat.q)[r],val=VALS[r],d=$("dQ");
+  $("qHead").textContent=RC?`Random · from ${RC[2]} · ${val}`:`${cat.n} · ${val}`;
   const tried=new Set();
   const close=()=>{stopTimer();d.close()};
   const awardUI=(wager,team)=>{
