@@ -1,0 +1,8 @@
+# Never commit the signing key
+*.keystore
+*.jks
+source/firetv/build/
+source/firetv/app/assets/index.html
+source/firetv/app/assets/music.mp3
+*.idsig
+source/firetv/*.apk

@@ -35,3 +35,18 @@ The app appears under **Your Apps & Channels**.
 ## Updating
 
 New versions replace `FastSigns-Morning-Trivia.apk` in this repository. Install a new version with the same link: it installs over the old one and keeps the leaderboard and settings.
+
+## Source
+
+`source/` has everything needed to rebuild the app:
+
+- `source/index.html` and `source/music.mp3`: the game, the same as the browser version.
+- `source/firetv/`: the Fire TV wrapper. `tv.js` adds remote-control navigation, `app/` is the Android app, and `build.sh` builds and signs the APK.
+
+The signing key (`release.keystore`) is not in this repository, on purpose. Keep it somewhere safe: updates must be signed with the same key to install over the existing app. To build:
+
+```
+KEYSTORE=/path/to/release.keystore KS_PASS=yourpassword ./source/firetv/build.sh
+```
+
+Raise `versionCode` in `source/firetv/app/AndroidManifest.xml` before each new release.

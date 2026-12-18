@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.fastsignsrgv.trivia" android:versionCode="2" android:versionName="1.1">
+  <uses-sdk android:minSdkVersion="22" android:targetSdkVersion="30"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <uses-feature android:name="android.software.leanback" android:required="false"/>
+  <application android:label="FastSigns Morning Trivia" android:icon="@drawable/icon"
+      android:banner="@drawable/banner" android:allowBackup="true" android:hardwareAccelerated="true"
+      android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+    <activity android:name=".MainActivity" android:exported="true" android:screenOrientation="landscape"
+        android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|uiMode" android:launchMode="singleTask">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+        <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

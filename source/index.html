@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastSigns Morning Trivia</title>
+<meta name="claude:search" content="A team trivia board game for a sign shop's morning meeting. A main menu shows the company logo with a thin white outline, lets you name teams and open game settings, then you play a board of point tiles from 100 to 500 across rotating topics, including 2026 trending ones, video games, anime, movies, art, fashion and animals. Each topic has four rotating question sets. Has a wild card wager, timer, background music, sound effects, a full-screen TV mode with keyboard shortcuts, a scoreboard with undo, an end-game confirmation, a final wager round and a winners leaderboard on the menu, and custom game-style cursors, hover cards showing each topic's description and how many times it has been played, in red, white and blue like a game show quiz board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#001b5e;--deep:#00123f;--blue:#002e97;--red:#c81229;--red2:#e8283f;--sun:#ffd23f;--ink:#fff;--dim:#b4c4ee;--tile:#002e97;--panel:#fff}
+:root[data-theme=light]{color-scheme:light;--bg:#00226f;--deep:#001850}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{background:#00123f}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#0a3aa8 0%,var(--bg) 55%,var(--deep) 100%) fixed;color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:800;background:#ffffff1a;color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tile:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button.pri{background:var(--red);color:#fff;box-shadow:inset 0 -4px 0 #0003}
+button.pri:hover{background:var(--red2)}
+button.sun{background:var(--sun);color:#00123f;box-shadow:inset 0 -4px 0 #0002}
+button.ghost{background:transparent;box-shadow:inset 0 0 0 2px #ffffff40}
+button:disabled{opacity:.4;cursor:default}
+input,textarea,select{font-size:16px;background:#fff;color:#00123f;border:2px solid #c8d4f3;border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red);flex:none}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--sun);min-height:0}
+[hidden]{display:none!important}
+
+/* ---------- Menu ---------- */
+#menu{min-height:100%;padding:clamp(24px,5vw,56px) max(4vw,16px) 40px;display:grid;justify-items:center;align-content:start;gap:clamp(20px,3vw,32px);position:relative;overflow:hidden}
+#menu .deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+#menu>*:not(.deco){position:relative;z-index:1}
+.marquee{width:min(620px,100%);filter:drop-shadow(0 10px 18px #0007)}
+.marquee svg{display:block;width:100%;height:auto}
+.mt{margin:6px 0 0;text-align:center;font:800 clamp(32px,6.4vw,68px)/1.05 Unbounded,"Arial Black",sans-serif;letter-spacing:-.02em;text-shadow:0 4px 0 var(--red),0 10px 24px #0008}
+.tag{margin:14px 0 0;text-align:center;color:var(--dim)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;width:min(980px,100%)}
+.card{background:#00123fcc;border-radius:18px;padding:18px 20px;box-shadow:inset 0 0 0 2px #ffffff14}
+.card h2{flex-wrap:wrap;margin:0 0 12px;font:800 20px/1.1 Unbounded,"Arial Black",sans-serif;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tl{display:grid;gap:8px}
+.tr{display:flex;gap:8px;align-items:center}
+.sw{width:14px;height:44px;border-radius:6px;background:var(--c);flex:none}
+.tr button{flex:none;padding:0 12px}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.topics span{background:var(--red);border-radius:99px;padding:6px 14px;font-weight:800;font-size:14px}
+.go{display:grid;gap:10px}
+.go .pri{min-height:64px;font:800 22px/1 Unbounded,"Arial Black",sans-serif;letter-spacing:.03em}
+.muted{color:var(--dim);font-size:14px}
+.wide{grid-column:1/-1}
+.ibs{display:flex;gap:10px;align-items:center}
+.ib{--ibbg:#ffffff1f;display:inline-flex;align-items:center;gap:0;height:52px;min-height:52px;padding:0 14px;border-radius:26px;background:var(--ibbg);color:#fff;overflow:hidden;transition:gap .25s,background .2s;box-shadow:inset 0 0 0 2px #ffffff30}
+.ib svg{width:24px;height:24px;flex:none;fill:currentColor;transition:transform .5s}
+.ib span{max-width:0;opacity:0;white-space:nowrap;font:800 14px Unbounded,"Arial Black",sans-serif;letter-spacing:.06em;transition:max-width .3s ease,opacity .2s}
+.ib:hover,.ib:focus-visible{gap:10px}
+.ib:hover span,.ib:focus-visible span{max-width:12ch;opacity:1}
+.ib.gear{--ibbg:var(--red)}.ib.gear:hover svg,.ib.gear:focus-visible svg{transform:rotate(120deg)}
+.ib.tops{--ibbg:var(--sun);color:#00123f}
+.card h2 .ib{height:44px;min-height:44px;padding:0 11px}.card h2 .ib svg{width:20px;height:20px}.card h2 .ib span{font-size:12px}
+.ib.tvb{--ibbg:#2f63e0}
+.ib.tvb .scr{fill:var(--ibbg)}
+.ib.tvb:hover .ant,.ib.tvb:focus-visible .ant{transform:translateY(-1px)}
+.ib.tvb[aria-pressed=true]{--ibbg:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--sun),0 0 18px #ffd23f66}
+.ib.tvb[aria-pressed=true] .scr{fill:var(--sun)}
+.ib.tops rect{transition:transform .25s;transform-box:fill-box;transform-origin:center}
+.ib.tops:hover .t1,.ib.tops:hover .t4{transform:scale(.8)}.ib.tops:hover .t2,.ib.tops:hover .t3{transform:scale(1.12)}
+#menu>.mtabs{position:absolute;top:clamp(14px,2.5vw,28px);right:max(3vw,16px);z-index:2}
+@media(max-width:700px){#menu>.mtabs{position:relative;top:auto;right:auto;justify-self:end;margin-bottom:-8px}}
+.tv .ib{height:clamp(52px,6vh,72px)}.tv .ib svg{width:clamp(24px,2.6vh,34px);height:auto}
+html.funcur,html.funcur body,html.funcur .tile.used,html.funcur button:disabled{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M4%203%20L4%2024%20L9.5%2019%20L13.5%2028%20L17.5%2026.2%20L13.6%2017.6%20L21%2017.6%20Z%22%20transform%3D%22translate%281.5%201.5%29%22%20fill%3D%22%2300123f%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M4%203%20L4%2024%20L9.5%2019%20L13.5%2028%20L17.5%2026.2%20L13.6%2017.6%20L21%2017.6%20Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M4%203%20L4%2024%20L9.5%2019%20L13.5%2028%20L17.5%2026.2%20L13.6%2017.6%20L21%2017.6%20Z%22%20fill%3D%22%23c81229%22%20stroke%3D%22%23002e97%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M6%207%20L6%2018%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M26%202l1.2%202.8%203%20.3-2.3%202%20.7%203-2.6-1.6-2.6%201.6.7-3-2.3-2%203-.3z%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%2300123f%22%20stroke-width%3D%22.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 4 3,auto}
+html.funcur button:not(:disabled),html.funcur .tile:not(.used),html.funcur label,html.funcur select,html.funcur summary,html.funcur a,html.funcur input[type=checkbox],html.funcur input[type=range],html.funcur [role=slider],html.funcur [data-tip]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20transform%3D%22translate%281.5%201.5%29%22%20fill%3D%22%2300123f%22%20opacity%3D%22.3%22%3E%3Crect%20x%3D%2211%22%20y%3D%222.5%22%20width%3D%226%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2213%22%20width%3D%2216%22%20height%3D%2213%22%20rx%3D%224.5%22%2F%3E%3Crect%20x%3D%2216.6%22%20y%3D%2211%22%20width%3D%225%22%20height%3D%228%22%20rx%3D%222.5%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2212.6%22%20width%3D%224.6%22%20height%3D%227%22%20rx%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%228.6%22%20cy%3D%2219%22%20rx%3D%223%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%208.6%2019%29%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2225%22%20width%3D%2214%22%20height%3D%225.5%22%20rx%3D%221.6%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23002e97%22%20stroke%3D%22%23002e97%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%2211%22%20y%3D%222.5%22%20width%3D%226%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2213%22%20width%3D%2216%22%20height%3D%2213%22%20rx%3D%224.5%22%2F%3E%3Crect%20x%3D%2216.6%22%20y%3D%2211%22%20width%3D%225%22%20height%3D%228%22%20rx%3D%222.5%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2212.6%22%20width%3D%224.6%22%20height%3D%227%22%20rx%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%228.6%22%20cy%3D%2219%22%20rx%3D%223%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%208.6%2019%29%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2211%22%20y%3D%222.5%22%20width%3D%226%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2213%22%20width%3D%2216%22%20height%3D%2213%22%20rx%3D%224.5%22%2F%3E%3Crect%20x%3D%2216.6%22%20y%3D%2211%22%20width%3D%225%22%20height%3D%228%22%20rx%3D%222.5%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2212.6%22%20width%3D%224.6%22%20height%3D%227%22%20rx%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%228.6%22%20cy%3D%2219%22%20rx%3D%223%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%208.6%2019%29%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M17%2013.5v4M21.3%2015v3.6%22%20stroke%3D%22%239fb1dd%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2225%22%20width%3D%2214%22%20height%3D%225.5%22%20rx%3D%221.6%22%20fill%3D%22%23c81229%22%20stroke%3D%22%23002e97%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M13%203.8h2%22%20stroke%3D%22%23c8d4f3%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%203l.9%202%202.1.2-1.6%201.4.5%202.1-1.9-1.1-1.9%201.1.5-2.1L21%205.2l2.1-.2z%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%2300123f%22%20stroke-width%3D%22.7%22%2F%3E%3C%2Fsvg%3E") 14 3,pointer}
+html.funcur input:not([type=checkbox]):not([type=range]),html.funcur textarea{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M11%204h4l1%201%201-1h4M16%205v22M11%2028h4l1-1%201%201h4M13%2016h6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M11%204h4l1%201%201-1h4M16%205v22M11%2028h4l1-1%201%201h4M13%2016h6%22%20fill%3D%22none%22%20stroke%3D%22%23002e97%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 16 16,text}
+html.funcur.tv,html.funcur.tv body,html.funcur.tv .tile.used,html.funcur.tv button:disabled{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M4%203%20L4%2024%20L9.5%2019%20L13.5%2028%20L17.5%2026.2%20L13.6%2017.6%20L21%2017.6%20Z%22%20transform%3D%22translate%281.5%201.5%29%22%20fill%3D%22%2300123f%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M4%203%20L4%2024%20L9.5%2019%20L13.5%2028%20L17.5%2026.2%20L13.6%2017.6%20L21%2017.6%20Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M4%203%20L4%2024%20L9.5%2019%20L13.5%2028%20L17.5%2026.2%20L13.6%2017.6%20L21%2017.6%20Z%22%20fill%3D%22%23c81229%22%20stroke%3D%22%23002e97%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M6%207%20L6%2018%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M26%202l1.2%202.8%203%20.3-2.3%202%20.7%203-2.6-1.6-2.6%201.6.7-3-2.3-2%203-.3z%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%2300123f%22%20stroke-width%3D%22.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 6 4,auto}
+html.funcur.tv button:not(:disabled),html.funcur.tv .tile:not(.used),html.funcur.tv label,html.funcur.tv select,html.funcur.tv summary,html.funcur.tv a,html.funcur.tv input[type=checkbox],html.funcur.tv input[type=range],html.funcur.tv [role=slider],html.funcur.tv [data-tip]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20transform%3D%22translate%281.5%201.5%29%22%20fill%3D%22%2300123f%22%20opacity%3D%22.3%22%3E%3Crect%20x%3D%2211%22%20y%3D%222.5%22%20width%3D%226%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2213%22%20width%3D%2216%22%20height%3D%2213%22%20rx%3D%224.5%22%2F%3E%3Crect%20x%3D%2216.6%22%20y%3D%2211%22%20width%3D%225%22%20height%3D%228%22%20rx%3D%222.5%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2212.6%22%20width%3D%224.6%22%20height%3D%227%22%20rx%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%228.6%22%20cy%3D%2219%22%20rx%3D%223%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%208.6%2019%29%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2225%22%20width%3D%2214%22%20height%3D%225.5%22%20rx%3D%221.6%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23002e97%22%20stroke%3D%22%23002e97%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%2211%22%20y%3D%222.5%22%20width%3D%226%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2213%22%20width%3D%2216%22%20height%3D%2213%22%20rx%3D%224.5%22%2F%3E%3Crect%20x%3D%2216.6%22%20y%3D%2211%22%20width%3D%225%22%20height%3D%228%22%20rx%3D%222.5%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2212.6%22%20width%3D%224.6%22%20height%3D%227%22%20rx%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%228.6%22%20cy%3D%2219%22%20rx%3D%223%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%208.6%2019%29%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2211%22%20y%3D%222.5%22%20width%3D%226%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2213%22%20width%3D%2216%22%20height%3D%2213%22%20rx%3D%224.5%22%2F%3E%3Crect%20x%3D%2216.6%22%20y%3D%2211%22%20width%3D%225%22%20height%3D%228%22%20rx%3D%222.5%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2212.6%22%20width%3D%224.6%22%20height%3D%227%22%20rx%3D%222.3%22%2F%3E%3Cellipse%20cx%3D%228.6%22%20cy%3D%2219%22%20rx%3D%223%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-30%208.6%2019%29%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M17%2013.5v4M21.3%2015v3.6%22%20stroke%3D%22%239fb1dd%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2225%22%20width%3D%2214%22%20height%3D%225.5%22%20rx%3D%221.6%22%20fill%3D%22%23c81229%22%20stroke%3D%22%23002e97%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M13%203.8h2%22%20stroke%3D%22%23c8d4f3%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%203l.9%202%202.1.2-1.6%201.4.5%202.1-1.9-1.1-1.9%201.1.5-2.1L21%205.2l2.1-.2z%22%20fill%3D%22%23ffd23f%22%20stroke%3D%22%2300123f%22%20stroke-width%3D%22.7%22%2F%3E%3C%2Fsvg%3E") 21 4,pointer}
+html.funcur.tv input:not([type=checkbox]):not([type=range]),html.funcur.tv textarea{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M11%204h4l1%201%201-1h4M16%205v22M11%2028h4l1-1%201%201h4M13%2016h6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M11%204h4l1%201%201-1h4M16%205v22M11%2028h4l1-1%201%201h4M13%2016h6%22%20fill%3D%22none%22%20stroke%3D%22%23002e97%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 24 24,text}
+.burst{position:fixed;z-index:200;pointer-events:none;width:0;height:0}.burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:pop .55s ease-out forwards}@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(.3) rotate(120deg);opacity:0}}@media(prefers-reduced-motion:reduce){.burst{display:none}}
+#tip{position:fixed;z-index:100;width:min(320px,calc(100vw - 16px));background:#fff;color:#00123f;border-radius:14px;padding:12px 14px;box-shadow:0 12px 30px #0008;pointer-events:none;font-size:15px;line-height:1.4;border-top:5px solid var(--red)}
+#tip b{display:block;font:800 15px Unbounded,"Arial Black",sans-serif;margin-bottom:4px}
+#tip .st{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:16px;margin-top:8px;padding-top:8px;border-top:1px solid #dfe6f7;font-size:13px;color:#33478a}
+#tip .st strong{font:800 18px Unbounded,"Arial Black",sans-serif;color:var(--red);display:block}
+dialog #tip{position:fixed}
+.seg{display:flex;gap:4px;background:#ffffff12;border-radius:12px;padding:4px}
+.seg button{min-height:36px;padding:0 12px;font:600 14px Outfit,sans-serif;background:none}
+.seg button[aria-pressed=true]{background:var(--sun);color:#00123f}
+.lbw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 28px}
+.lbr{display:grid;grid-template-columns:1.6em minmax(0,8em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}
+.lbr .rk{font:800 18px Unbounded,"Arial Black",sans-serif;color:var(--dim)}
+.lbr:first-child .rk{color:var(--sun)}
+.lbr .nm{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbr .tr2{height:14px;border-radius:7px;background:#ffffff14;overflow:hidden}
+.lbr .tr2 i{display:block;height:100%;border-radius:7px;background:var(--c)}
+.lbr .ct{font:800 16px Unbounded,"Arial Black",sans-serif;text-align:right;white-space:nowrap}
+.lbr .ct small{font:600 13px Outfit,sans-serif;color:var(--dim);display:block}
+.recent{display:grid;gap:6px}
+.recent div{display:flex;gap:10px;align-items:center;background:#ffffff0c;border-radius:10px;padding:4px 4px 4px 12px}
+.recent span{flex:1}
+.recent button{min-height:36px;padding:0 10px;font-size:13px;background:none;color:var(--dim)}
+
+/* ---------- Game ---------- */
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px max(3vw,16px)}
+.brand{display:flex;align-items:center;gap:14px}
+.mini{width:clamp(140px,19vw,210px);filter:drop-shadow(0 4px 8px #0006)}
+.mini svg{display:block;width:100%;height:auto}
+.brand b{font:800 clamp(18px,2.4vw,28px)/1 Unbounded,"Arial Black",sans-serif;letter-spacing:.02em}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+main{padding:0 max(3vw,16px) 24px;max-width:1400px;margin:0 auto}
+.wall{background:linear-gradient(#001449,#000d33);border-radius:18px;padding:clamp(8px,1.4vw,16px);box-shadow:inset 0 2px 0 #ffffff1a,0 20px 40px #0006;overflow-x:auto}
+.board{display:grid;gap:clamp(5px,1vw,12px);min-width:560px}
+.cat{background:var(--red);color:#fff;border-radius:10px;padding:10px 8px;text-align:center;font:800 clamp(11px,1.15vw,15px)/1.2 Unbounded,"Arial Black",sans-serif;letter-spacing:0;display:flex;align-items:center;justify-content:center;min-height:64px;text-transform:uppercase;box-shadow:inset 0 -4px 0 #0003}
+.tile{position:relative;border:0;border-radius:10px;background:radial-gradient(120% 90% at 50% 30%,#fff 0%,#fff 55%,#e3eafb 100%);color:var(--tile);font:800 clamp(20px,3vw,38px)/1 Unbounded,"Arial Black",sans-serif;min-height:clamp(64px,10vh,104px);box-shadow:0 0 0 3px #c8d4f3,0 0 22px #8fb6ff55,inset 0 -6px 0 #00000010;transition:transform .12s}
+.tile::before,.tile::after{content:"";position:absolute;top:7px;width:7px;height:7px;border-radius:50%;background:#b0bfe6;box-shadow:0 1px 0 #fff}
+.tile::before{left:8px}.tile::after{right:8px}
+.tile:hover:not(.used){transform:translateY(-2px) rotate(-.5deg)}
+.tile.used{background:#06245f;box-shadow:inset 0 0 0 2px #ffffff12;color:transparent;cursor:default}
+.tile.used::before,.tile.used::after{background:#ffffff18;box-shadow:none}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:16px}
+.team{background:var(--deep);border-radius:14px;padding:12px 14px;border-top:6px solid var(--c);display:grid;gap:6px}
+.team.lead{box-shadow:0 0 0 2px var(--sun)}
+.team .nm{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+.team .pts{font:800 32px/1 Unbounded,"Arial Black",sans-serif;color:var(--c)}
+.team .adj{display:flex;gap:6px}
+.team .adj button{flex:1;min-height:40px;padding:0 6px;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;color:var(--dim);font-size:14px}
+
+/* ---------- Dialogs ---------- */
+dialog{border:0;border-radius:20px;padding:0;width:min(860px,94vw);max-height:92vh;background:var(--deep);color:var(--ink);box-shadow:0 30px 80px #000a}
+dialog::backdrop{background:#000a26cc}
+#dEnd{width:min(480px,94vw)}#dEnd .db p{font-size:17px;line-height:1.5}.tv #dEnd{width:min(760px,80vw)}.tv #dEnd h2{font-size:clamp(22px,2.4vw,44px)}.tv #dEnd .db p{font-size:clamp(17px,1.6vw,30px)}.tv #dEnd button{min-height:clamp(44px,6vh,72px);font-size:clamp(16px,1.4vw,26px)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:var(--red);color:#fff}
+.dh h2{margin:0;font:800 clamp(17px,2.4vw,22px)/1.2 Unbounded,"Arial Black",sans-serif;letter-spacing:.02em}
+.dh button{background:#0003;color:#fff}
+.db{padding:20px;overflow:auto;max-height:calc(92vh - 80px)}
+.clue{background:var(--panel);color:#00123f;border-radius:14px;padding:clamp(20px,4vw,40px);font:800 clamp(22px,3.4vw,36px)/1.25 Outfit,sans-serif;text-align:center;min-height:180px;display:grid;place-items:center}
+.ans{margin-top:14px;padding:16px;border-radius:12px;background:var(--sun);color:#00123f;font:800 clamp(20px,3vw,30px)/1.2 Outfit,sans-serif;text-align:center}
+.qsw{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
+.qsw svg{width:76px;height:86px;flex:none}
+.qsw .prog{stroke:var(--blue);transition:stroke-dashoffset 1s linear}
+.qsw.low .prog{stroke:var(--red2)}
+.qsw.low svg{animation:wob .5s ease-in-out infinite}
+.qsw.done svg{animation:none;opacity:.8}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.swc{display:flex;align-items:center;gap:10px;flex:none}
+.swc svg{width:118px;height:134px;cursor:pointer;touch-action:none;border-radius:50%}
+.swc svg:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.swc button{width:48px;height:48px;border-radius:50%;font-size:24px;padding:0;flex:none}
+.swv{text-align:center;font:800 14px Unbounded,"Arial Black",sans-serif;margin-top:2px}
+.swoff svg{opacity:.4}
+.tog{display:inline-flex;gap:8px;align-items:center;margin-top:8px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.award{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:14px}
+.aw{display:flex;gap:6px;align-items:center;background:#ffffff10;border-radius:12px;padding:6px 6px 6px 12px;border-left:5px solid var(--c)}
+.aw span{flex:1;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aw button{padding:0 12px}
+.ok{background:#22b573;color:#fff}.no{background:#ffffff1f}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{min-height:38px;border-radius:99px;padding:0 14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--sun);color:#00123f}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.cc{text-align:left;display:grid;gap:2px;padding:10px 12px;min-height:64px;background:#ffffff10;border-radius:12px;box-shadow:inset 0 0 0 2px transparent;font-weight:600}
+.cc b{font-weight:800}
+.cc small{color:var(--dim);font-size:13px}
+.cc[aria-pressed=true]{background:#c8122940;box-shadow:inset 0 0 0 2px var(--red2)}
+h3{margin:22px 0 8px;font-size:18px}
+.set{display:grid;gap:4px}
+.set>label,.set>div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #ffffff1a}
+.set select{width:auto}
+.set input[type=range]{width:160px}
+.wager{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.wager label{display:grid;gap:4px;font-weight:800;border-left:5px solid var(--c);padding-left:10px}
+.win{text-align:center;padding:10px 0}
+.win .big{font:800 clamp(28px,5vw,48px)/1.1 Unbounded,"Arial Black",sans-serif;color:var(--sun)}
+.wild{font:800 clamp(24px,4vw,42px)/1.1 Unbounded,"Arial Black",sans-serif;color:var(--sun);text-align:center;margin:6px 0 10px}
+@media(max-width:600px){.team .pts{font-size:26px}}
+/* ---------- TV mode ---------- */
+.tv #game:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh}
+.tv header{padding:1vh 2vw}
+.tv .mini{width:clamp(160px,14vw,300px)}
+.tv .brand b{font-size:clamp(22px,2.4vw,44px)}
+.tv nav button{min-height:clamp(44px,5vh,64px);font-size:clamp(15px,1.1vw,22px)}
+.tv main{max-width:none;padding:0 2vw 1.5vh;display:grid;grid-template-rows:minmax(0,1fr) auto auto;min-height:0}
+.tv .wall{overflow:hidden;min-height:0;display:grid}
+.tv .board{min-width:0;height:100%;grid-template-rows:auto repeat(5,minmax(0,1fr))}
+.tv .cat{font-size:clamp(14px,1.55vw,32px);min-height:clamp(64px,10vh,130px);padding:1vh .6vw}
+.tv .tile{min-height:0;font-size:clamp(28px,4.6vw,96px)}
+.tv .scores{margin-top:1.5vh;gap:1vw}
+.tv .team{padding:1vh 1vw;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.tv .team .nm{font-size:clamp(16px,1.5vw,30px);grid-column:1}
+.tv .team .pts{font-size:clamp(30px,3.6vw,72px);grid-column:2;grid-row:1/3}
+.tv .team .adj{grid-column:1}
+.tv .bar{margin-top:1vh}
+.tv #dQ,.tv #dFinal{width:96vw;max-width:none;height:94vh;max-height:none}
+.tv #dQ .db,.tv #dFinal .db{max-height:calc(94vh - 90px);padding:2vh 2vw}
+.tv .dh{padding:1.6vh 2vw}
+.tv .dh h2{font-size:clamp(20px,2.2vw,44px)}
+.tv .clue{font-size:clamp(26px,3.6vw,84px);min-height:26vh;padding:3vh 4vw}
+.tv .ans{font-size:clamp(24px,3vw,68px);padding:1.4vh;margin-top:1.4vh}
+.tv .db .muted{font-size:clamp(14px,1.2vw,24px)}
+.tv .aw span{font-size:clamp(16px,1.4vw,28px)}
+.tv .aw button,.tv .db .row button{min-height:clamp(44px,6vh,72px);font-size:clamp(16px,1.3vw,26px)}
+.tv .qsw svg{width:clamp(76px,12vh,150px);height:auto}.tv .qsw{margin-top:1vh}
+.tv #dQ .row{margin-top:1.2vh}.tv .award{margin-top:1vh}
+.tv .wild{font-size:clamp(32px,5vw,96px)}
+.tv .win .big{font-size:clamp(40px,6vw,120px)}
+.tv .keys{display:block}
+.keys{display:none;text-align:center;color:var(--dim);font-size:clamp(13px,1vw,20px);margin-top:1.2vh}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<template id="logoT"><svg role="img" aria-label="FASTSIGNS" viewBox="-2 0 486 77" xmlns="http://www.w3.org/2000/svg"><g fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d=" M 467.034 66.885 C 469.809 66.885 472.093 64.603 472.093 61.768 C 472.093 59.117 469.872 56.776 467.034 56.776 C 464.323 56.776 461.981 58.992 461.981 61.768 C 461.981 64.603 464.323 66.885 467.034 66.885 Z  M 467.034 65.958 C 464.694 65.958 462.843 64.052 462.843 61.706 C 462.843 59.424 464.694 57.575 467.034 57.575 C 469.44 57.575 471.35 59.424 471.35 61.706 C 471.35 64.052 469.44 65.958 467.034 65.958 Z  M 464.94 64.541 L 466.05 64.541 L 466.05 62.323 L 467.221 62.323 C 467.774 62.323 468.206 62.693 468.206 63.615 C 468.206 64.296 468.27 64.358 468.391 64.541 L 469.44 64.541 C 469.38 64.052 469.44 63.37 469.38 62.877 C 469.13 62.26 468.764 61.953 468.452 61.827 C 469.069 61.706 469.44 61.151 469.44 60.473 C 469.44 59.486 468.823 58.869 467.839 58.869 L 464.94 58.869 L 464.94 64.541 Z  M 466.05 61.398 L 466.05 59.794 L 467.526 59.794 C 467.958 59.794 468.391 60.162 468.391 60.656 C 468.391 61.09 467.899 61.46 467.591 61.398 L 466.05 61.398 Z "/><path d=" M 155.627 66.785 C 161.669 66.785 167.032 63.21 170.361 58.402 C 173.197 54.334 174.739 49.093 174.431 44.161 C 174.061 38.55 170.546 33.742 163.642 33.619 L 142.804 33.248 C 138.92 33.248 138.427 27.392 140.337 24.062 C 141.57 21.904 143.604 19.254 146.564 19.315 L 192.433 19.376 L 181.397 66.972 L 193.481 66.972 L 204.517 19.563 L 223.259 19.563 L 225.479 9.884 L 143.481 10.006 C 139.597 10.006 135.837 11.671 132.692 14.198 C 129.547 16.724 127.267 20.118 125.911 23.755 C 124.124 28.747 123.569 34.852 126.651 39.105 C 129.056 42.311 133.308 43.115 137.316 43.668 L 155.195 43.728 C 157.415 43.728 159.017 46.07 159.201 48.106 C 159.45 50.389 158.587 53.097 156.737 54.705 C 155.749 55.565 153.776 56.799 152.237 56.86 L 121.842 56.86 L 119.377 66.972 L 155.627 66.785 Z  M 27.761 43.115 L 61.732 43.115 L 64.013 33.248 L 30.104 33.248 C 30.72 29.982 32.016 26.775 34.235 24.309 C 36.824 21.474 40.461 19.871 44.223 19.376 L 67.157 19.376 L 69.377 9.884 L 45.518 9.82 C 42.065 9.82 38.674 10.683 35.405 11.794 C 32.632 12.843 30.104 14.198 27.884 15.986 C 25.665 17.589 23.877 19.625 22.46 21.845 C 20.178 25.358 18.821 29.428 17.466 33.496 L 9.575 66.972 L 22.213 66.972 L 27.761 43.115 Z  M 94.036 23.694 L 96.997 43.605 L 82.015 43.605 L 94.036 23.694 Z  M 98.475 53.408 L 100.634 66.972 L 114.383 66.972 L 103.53 9.884 L 90.461 9.884 L 53.47 66.972 L 67.464 66.972 L 75.973 53.408 L 98.475 53.408 Z "/><path d=" M 370.605 24.679 L 385.095 66.973 L 399.395 66.973 L 412.588 9.885 L 400.321 9.885 L 391.383 52.236 L 377.571 9.885 L 362.468 9.885 L 349.395 66.973 L 361.914 66.973 L 370.605 24.679 Z "/><path d=" M 444.341 66.785 C 450.32 66.785 455.685 63.21 459.138 58.402 C 461.974 54.334 463.515 49.218 463.083 44.161 C 462.712 38.55 458.583 33.742 452.232 33.619 L 431.456 33.248 C 427.571 33.248 427.202 27.269 429.052 24.062 C 430.347 21.904 432.874 19.931 435.032 19.931 L 466.165 19.871 L 468.446 9.884 L 432.196 10.006 C 428.187 10.006 424.489 11.671 421.468 14.198 C 418.14 16.724 415.923 20.118 414.564 23.755 C 412.714 28.747 412.343 34.852 415.427 39.105 C 417.708 42.311 421.345 43.605 425.968 43.668 L 443.972 43.728 C 446.128 43.728 447.794 46.07 447.915 48.106 C 448.101 49.65 447.73 51.25 447.052 52.545 C 446.007 54.517 444.034 56.799 441.814 56.86 L 410.495 56.86 L 407.966 66.972 L 444.341 66.785 Z "/><path d=" M 256.61 66.785 C 262.653 66.785 268.016 63.21 271.407 58.402 C 274.243 54.334 275.723 49.218 275.354 44.161 C 274.985 38.55 270.854 33.742 264.565 33.619 L 243.727 33.248 C 239.844 33.248 239.473 27.269 241.26 24.062 C 242.616 21.904 245.02 19.931 247.241 19.931 L 278.434 19.871 L 280.717 9.884 L 244.405 10.006 C 240.458 10.006 236.883 11.671 233.86 14.198 C 230.532 16.724 228.313 20.118 226.957 23.755 C 225.108 28.747 224.738 34.852 227.82 39.105 C 230.102 42.311 233.8 43.605 238.362 43.668 L 256.241 43.728 C 258.339 43.728 260.063 46.07 260.188 48.106 C 260.372 49.65 260.003 51.25 259.262 52.545 C 258.214 54.517 256.301 56.799 254.083 56.86 L 222.888 56.86 L 220.361 66.972 L 256.61 66.785 Z "/><path d=" M 337.376 43.357 L 334.229 56.798 L 319.311 56.614 C 318.263 56.614 317.155 56.427 316.169 56.059 C 315.179 55.689 314.194 55.255 313.394 54.517 C 311.976 53.162 311.298 51.128 311.05 49.093 C 310.495 45.764 311.05 42.373 311.79 38.981 C 312.653 34.235 314.134 29.428 317.093 25.665 C 319.743 22.397 323.997 20.612 328.188 20.177 L 354.823 20.177 L 357.228 9.884 L 326.956 9.819 C 324.183 9.819 321.468 10.683 318.88 11.671 C 316.536 12.657 314.257 13.768 312.345 15.185 C 310.247 16.663 308.522 18.328 306.981 20.24 C 305.378 22.152 304.085 24.123 302.851 26.282 C 300.63 30.598 299.274 35.097 298.226 39.846 C 297.794 42.067 297.425 44.284 297.364 46.503 C 297.179 49.711 297.487 52.914 298.349 55.995 C 298.657 56.921 298.966 57.847 299.399 58.773 C 302.233 64.38 309.075 66.418 315.241 66.911 L 344.22 66.972 L 351.925 33.803 L 323.505 33.248 L 321.224 43.357 L 337.376 43.357 Z "/><path d=" M 300.63 9.884 L 288.857 9.884 L 275.663 66.972 L 287.562 66.972 L 300.63 9.884 Z "/></g><path d=" M 467.034 66.885 C 469.809 66.885 472.093 64.603 472.093 61.768 C 472.093 59.117 469.872 56.776 467.034 56.776 C 464.323 56.776 461.981 58.992 461.981 61.768 C 461.981 64.603 464.323 66.885 467.034 66.885 Z  M 467.034 65.958 C 464.694 65.958 462.843 64.052 462.843 61.706 C 462.843 59.424 464.694 57.575 467.034 57.575 C 469.44 57.575 471.35 59.424 471.35 61.706 C 471.35 64.052 469.44 65.958 467.034 65.958 Z  M 464.94 64.541 L 466.05 64.541 L 466.05 62.323 L 467.221 62.323 C 467.774 62.323 468.206 62.693 468.206 63.615 C 468.206 64.296 468.27 64.358 468.391 64.541 L 469.44 64.541 C 469.38 64.052 469.44 63.37 469.38 62.877 C 469.13 62.26 468.764 61.953 468.452 61.827 C 469.069 61.706 469.44 61.151 469.44 60.473 C 469.44 59.486 468.823 58.869 467.839 58.869 L 464.94 58.869 L 464.94 64.541 Z  M 466.05 61.398 L 466.05 59.794 L 467.526 59.794 C 467.958 59.794 468.391 60.162 468.391 60.656 C 468.391 61.09 467.899 61.46 467.591 61.398 L 466.05 61.398 Z " fill="rgb(0,46,151)"/><path d=" M 155.627 66.785 C 161.669 66.785 167.032 63.21 170.361 58.402 C 173.197 54.334 174.739 49.093 174.431 44.161 C 174.061 38.55 170.546 33.742 163.642 33.619 L 142.804 33.248 C 138.92 33.248 138.427 27.392 140.337 24.062 C 141.57 21.904 143.604 19.254 146.564 19.315 L 192.433 19.376 L 181.397 66.972 L 193.481 66.972 L 204.517 19.563 L 223.259 19.563 L 225.479 9.884 L 143.481 10.006 C 139.597 10.006 135.837 11.671 132.692 14.198 C 129.547 16.724 127.267 20.118 125.911 23.755 C 124.124 28.747 123.569 34.852 126.651 39.105 C 129.056 42.311 133.308 43.115 137.316 43.668 L 155.195 43.728 C 157.415 43.728 159.017 46.07 159.201 48.106 C 159.45 50.389 158.587 53.097 156.737 54.705 C 155.749 55.565 153.776 56.799 152.237 56.86 L 121.842 56.86 L 119.377 66.972 L 155.627 66.785 Z  M 27.761 43.115 L 61.732 43.115 L 64.013 33.248 L 30.104 33.248 C 30.72 29.982 32.016 26.775 34.235 24.309 C 36.824 21.474 40.461 19.871 44.223 19.376 L 67.157 19.376 L 69.377 9.884 L 45.518 9.82 C 42.065 9.82 38.674 10.683 35.405 11.794 C 32.632 12.843 30.104 14.198 27.884 15.986 C 25.665 17.589 23.877 19.625 22.46 21.845 C 20.178 25.358 18.821 29.428 17.466 33.496 L 9.575 66.972 L 22.213 66.972 L 27.761 43.115 Z  M 94.036 23.694 L 96.997 43.605 L 82.015 43.605 L 94.036 23.694 Z  M 98.475 53.408 L 100.634 66.972 L 114.383 66.972 L 103.53 9.884 L 90.461 9.884 L 53.47 66.972 L 67.464 66.972 L 75.973 53.408 L 98.475 53.408 Z " fill="rgb(200,18,41)"/><path d=" M 370.605 24.679 L 385.095 66.973 L 399.395 66.973 L 412.588 9.885 L 400.321 9.885 L 391.383 52.236 L 377.571 9.885 L 362.468 9.885 L 349.395 66.973 L 361.914 66.973 L 370.605 24.679 Z " fill="rgb(0,46,151)"/><path d=" M 444.341 66.785 C 450.32 66.785 455.685 63.21 459.138 58.402 C 461.974 54.334 463.515 49.218 463.083 44.161 C 462.712 38.55 458.583 33.742 452.232 33.619 L 431.456 33.248 C 427.571 33.248 427.202 27.269 429.052 24.062 C 430.347 21.904 432.874 19.931 435.032 19.931 L 466.165 19.871 L 468.446 9.884 L 432.196 10.006 C 428.187 10.006 424.489 11.671 421.468 14.198 C 418.14 16.724 415.923 20.118 414.564 23.755 C 412.714 28.747 412.343 34.852 415.427 39.105 C 417.708 42.311 421.345 43.605 425.968 43.668 L 443.972 43.728 C 446.128 43.728 447.794 46.07 447.915 48.106 C 448.101 49.65 447.73 51.25 447.052 52.545 C 446.007 54.517 444.034 56.799 441.814 56.86 L 410.495 56.86 L 407.966 66.972 L 444.341 66.785 Z " fill="rgb(0,46,151)"/><path d=" M 256.61 66.785 C 262.653 66.785 268.016 63.21 271.407 58.402 C 274.243 54.334 275.723 49.218 275.354 44.161 C 274.985 38.55 270.854 33.742 264.565 33.619 L 243.727 33.248 C 239.844 33.248 239.473 27.269 241.26 24.062 C 242.616 21.904 245.02 19.931 247.241 19.931 L 278.434 19.871 L 280.717 9.884 L 244.405 10.006 C 240.458 10.006 236.883 11.671 233.86 14.198 C 230.532 16.724 228.313 20.118 226.957 23.755 C 225.108 28.747 224.738 34.852 227.82 39.105 C 230.102 42.311 233.8 43.605 238.362 43.668 L 256.241 43.728 C 258.339 43.728 260.063 46.07 260.188 48.106 C 260.372 49.65 260.003 51.25 259.262 52.545 C 258.214 54.517 256.301 56.799 254.083 56.86 L 222.888 56.86 L 220.361 66.972 L 256.61 66.785 Z " fill="rgb(0,46,151)"/><path d=" M 337.376 43.357 L 334.229 56.798 L 319.311 56.614 C 318.263 56.614 317.155 56.427 316.169 56.059 C 315.179 55.689 314.194 55.255 313.394 54.517 C 311.976 53.162 311.298 51.128 311.05 49.093 C 310.495 45.764 311.05 42.373 311.79 38.981 C 312.653 34.235 314.134 29.428 317.093 25.665 C 319.743 22.397 323.997 20.612 328.188 20.177 L 354.823 20.177 L 357.228 9.884 L 326.956 9.819 C 324.183 9.819 321.468 10.683 318.88 11.671 C 316.536 12.657 314.257 13.768 312.345 15.185 C 310.247 16.663 308.522 18.328 306.981 20.24 C 305.378 22.152 304.085 24.123 302.851 26.282 C 300.63 30.598 299.274 35.097 298.226 39.846 C 297.794 42.067 297.425 44.284 297.364 46.503 C 297.179 49.711 297.487 52.914 298.349 55.995 C 298.657 56.921 298.966 57.847 299.399 58.773 C 302.233 64.38 309.075 66.418 315.241 66.911 L 344.22 66.972 L 351.925 33.803 L 323.505 33.248 L 321.224 43.357 L 337.376 43.357 Z " fill="rgb(0,46,151)"/><path d=" M 300.63 9.884 L 288.857 9.884 L 275.663 66.972 L 287.562 66.972 L 300.63 9.884 Z " fill="rgb(0,46,151)"/></svg></template>
+
+<section id="menu">
+  <div class="ibs mtabs"><button class="ib tvb" id="mTv" aria-pressed="false" aria-label="TV mode"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13.5" rx="2.5"/><rect class="scr" x="4.2" y="6.2" width="15.6" height="9.1" rx="1.2"/><rect x="8" y="19" width="8" height="2" rx="1"/><path class="ant" d="M9 1.5l3 2.5 3-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TV MODE</span></button><button class="ib gear" id="mSettings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M10.3 2h3.4l.5 2.6c.7.3 1.3.6 1.9 1.1l2.5-.9 1.7 2.9-2 1.7c.1.4.1.8.1 1.2s0 .8-.1 1.2l2 1.7-1.7 2.9-2.5-.9c-.6.5-1.2.8-1.9 1.1l-.5 2.6h-3.4l-.5-2.6c-.7-.3-1.3-.6-1.9-1.1l-2.5.9-1.7-2.9 2-1.7C5.7 12.8 5.7 12.4 5.7 12s0-.8.1-1.2l-2-1.7 1.7-2.9 2.5.9c.6-.5 1.2-.8 1.9-1.1z" transform="translate(0 0.4) scale(1)"/><circle cx="12" cy="12.4" r="3.2" fill="var(--ibbg)"/></svg><span>SETTINGS</span></button></div>
+  <svg class="deco" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="#ffd23f" opacity=".85"><path d="M110 150l10 24 26 2-20 17 6 26-22-14-22 14 6-26-20-17 26-2z"/><path d="M1080 120l8 19 21 2-16 13 5 21-18-11-18 11 5-21-16-13 21-2z"/><path d="M1010 640l7 16 17 1-13 11 4 17-15-9-15 9 4-17-13-11 17-1z"/></g>
+    <g fill="#c81229"><circle cx="190" cy="560" r="18"/><rect x="980" y="300" width="34" height="34" rx="6" transform="rotate(20 997 317)"/><circle cx="60" cy="380" r="9"/></g>
+    <g fill="#ffffff" opacity=".18"><circle cx="1130" cy="460" r="40"/><circle cx="260" cy="90" r="24"/><rect x="70" y="680" width="60" height="60" rx="10" transform="rotate(-15 100 710)"/></g>
+  </svg>
+  <div class="marquee" id="mLogo"></div>
+  <div>
+    <h1 class="mt">Morning Trivia</h1>
+    <p class="tag">Grab your team, pick a tile, win the morning.</p>
+  </div>
+  <div class="mgrid">
+    <div class="card">
+      <h2>Team names <button class="sun" id="mAdd">Add team</button></h2>
+      <div class="tl" id="mTeams"></div>
+      <p class="muted" style="margin-bottom:0">Two to six teams. Names save as you type.</p>
+    </div>
+    <div class="card">
+      <h2>Today's topics <button class="ib tops" id="mTopicsBtn" aria-label="Topics"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="t1" x="3" y="3" width="8" height="8" rx="2"/><rect class="t2" x="13" y="3" width="8" height="8" rx="2"/><rect class="t3" x="3" y="13" width="8" height="8" rx="2"/><rect class="t4" x="13" y="13" width="8" height="8" rx="2"/></svg><span>TOPICS</span></button></h2>
+      <div class="topics" id="mTopics"></div>
+      <div class="go">
+        <button class="pri" id="mStart">Start new game</button>
+        <button class="sun" id="mResume" hidden>Resume game</button>
+      </div>
+    </div>
+    <div class="card wide" id="lb"></div>
+  </div>
+</section>
+
+<section id="game" hidden>
+<header>
+  <div class="brand"><div class="mini" id="gLogo"></div><b>Morning Trivia</b></div>
+  <nav>
+    <button class="ghost" id="bMenu">Main menu</button>
+    <button class="ghost" id="bUndo">Undo</button>
+    <button class="sun" id="bFinal">Final round</button>
+  </nav>
+</header>
+<main>
+  <div class="wall"><div class="board" id="board"></div></div>
+  <div class="scores" id="scores"></div>
+  <div class="bar"><span id="status"></span><span class="ibs"><button class="ib tvb" id="bTvI" aria-pressed="false" aria-label="TV mode"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13.5" rx="2.5"/><rect class="scr" x="4.2" y="6.2" width="15.6" height="9.1" rx="1.2"/><rect x="8" y="19" width="8" height="2" rx="1"/><path class="ant" d="M9 1.5l3 2.5 3-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TV MODE</span></button><button class="ib gear" id="bSettings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M10.3 2h3.4l.5 2.6c.7.3 1.3.6 1.9 1.1l2.5-.9 1.7 2.9-2 1.7c.1.4.1.8.1 1.2s0 .8-.1 1.2l2 1.7-1.7 2.9-2.5-.9c-.6.5-1.2.8-1.9 1.1l-.5 2.6h-3.4l-.5-2.6c-.7-.3-1.3-.6-1.9-1.1l-2.5.9-1.7-2.9 2-1.7C5.7 12.8 5.7 12.4 5.7 12s0-.8.1-1.2l-2-1.7 1.7-2.9 2.5.9c.6-.5 1.2-.8 1.9-1.1z" transform="translate(0 0.4) scale(1)"/><circle cx="12" cy="12.4" r="3.2" fill="var(--ibbg)"/></svg><span>SETTINGS</span></button></span></div>
+</main>
+</section>
+
+<div id="tip" role="tooltip" hidden></div>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<dialog id="dQ"><div class="dh"><h2 id="qHead"></h2><button id="qX" aria-label="Close">Close</button></div><div class="db" id="qBody"></div></dialog>
+<dialog id="dSet"><div class="dh"><h2>Game settings</h2><button data-close aria-label="Close">Close</button></div><div class="db">
+  <div class="set">
+    <div><span><b>Timer</b><br><span class="muted">Stopwatch on each question, 5 to 30 seconds. Click the dial or use the buttons.</span><br><label class="tog"><input type="checkbox" id="timerOn"> Timer on</label></span>
+      <span class="swc" id="swc"><button id="swMinus" aria-label="5 seconds less">−</button><span><svg id="swDial" viewBox="0 0 120 136" role="slider" tabindex="0" aria-label="Timer length" aria-valuemin="5" aria-valuemax="30"></svg><div class="swv" id="swv"></div></span><button id="swPlus" aria-label="5 seconds more">+</button></span></div>
+    <label><span><b>Take points for wrong answers</b><br><span class="muted">Teams lose the tile's value if they miss</span></span><input type="checkbox" id="penalty"></label>
+    <label><span><b>Music</b></span><input type="checkbox" id="music"></label>
+    <label><span><b>Music volume</b></span><input type="range" id="vol" min="0" max="100"></label>
+    <label><span><b>Sound effects</b></span><input type="checkbox" id="sound"></label>
+    <label><span><b>TV mode</b><br><span class="muted">Full screen, board fills the TV, extra-large text</span></span><input type="checkbox" id="tvSet"></label>
+    <label><span><b>Fun cursors</b><br><span class="muted">Game-style mouse pointers and a star burst on every click</span></span><input type="checkbox" id="curSet"></label>
+  </div>
+</div></dialog>
+<dialog id="dTopics"><div class="dh"><h2>Pick topics</h2><button data-close aria-label="Close">Close</button></div><div class="db" id="tBody"></div></dialog>
+<dialog id="dEnd" aria-labelledby="endH"><div class="dh"><h2 id="endH">End this game?</h2></div><div class="db"><p id="endMsg" style="margin-top:0"></p><div class="row" style="justify-content:flex-end"><button class="sun" id="eKeep" autofocus>Keep playing</button><button class="pri" id="eEnd">End game</button></div></div></dialog>
+<dialog id="dFinal"><div class="dh"><h2>Final round</h2><button data-close aria-label="Close">Close</button></div><div class="db" id="fBody"></div></dialog>
+
+<script>
+{
+const CATS=[
+// ---- Trending 2026 (researched December 2026) ----
+{id:"pop26",g:"Trending 2026",n:"2026 in Pop Culture",q:[
+["In 2026 this pop superstar married Travis Kelce in a ceremony at Madison Square Garden.","Who is Taylor Swift?"],
+["This comedian and “Happy Gilmore” star officiated the Swift–Kelce wedding.","Who is Adam Sandler?"],
+["These two Spider-Man co-stars tied the knot in 2026.","Who are Tom Holland and Zendaya?"],
+["Punch, the orphaned baby macaque who went viral, found comfort in a plush toy of this great ape.","What is an orangutan?"],
+["This video game made billions in first-day sales in 2026, 13 years after its predecessor.","What is Grand Theft Auto VI?"]]},
+{id:"wc26",g:"Trending 2026",n:"World Cup 2026",q:[
+["These three countries co-hosted the 2026 World Cup.","What are the USA, Canada and Mexico?"],
+["This country lifted the 2026 World Cup trophy.","What is Spain?"],
+["Spain beat this team 1–0 in extra time in the final.","What is Argentina?"],
+["This French star won the Golden Boot with 10 goals, the first player to win it twice.","Who is Kylian Mbappé?"],
+["The 2026 final was played on July 19 in this New Jersey stadium.","What is MetLife Stadium?"]]},
+{id:"sport26",g:"Trending 2026",n:"Sports of 2026",q:[
+["This NFL team won Super Bowl LX.","Who are the Seattle Seahawks?"],
+["The Seahawks beat this team 29–13 in Super Bowl LX.","Who are the New England Patriots?"],
+["This Puerto Rican superstar headlined the Super Bowl LX halftime show.","Who is Bad Bunny?"],
+["This country topped the medal table at the Milan Cortina 2026 Winter Olympics.","What is Norway?"],
+["This Seahawks running back was Super Bowl LX MVP after rushing for 135 yards.","Who is Kenneth Walker III?"]]},
+{id:"mus26",g:"Trending 2026",n:"Music & Awards 2026",q:[
+["Bad Bunny won Album of the Year in 2026 at this music awards show.","What are the Grammys?"],
+["Bad Bunny's Album of the Year winner, the first all-Spanish album to take the top prize.","What is Debí Tirar Más Fotos?"],
+["Billie Eilish won 2026's Song of the Year for this song.","What is “Wildflower”?"],
+["In 2026 this rapper broke Jay-Z's record for the most career Grammys.","Who is Kendrick Lamar?"],
+["This singer played Coachella in 2026, his first major live shows in four years.","Who is Justin Bieber?"]]},
+{id:"mov26",g:"Trending 2026",n:"Big Screen 2026",q:[
+["Robert Downey Jr. returns to Marvel in this December 2026 team-up film.","What is Avengers: Doomsday?"],
+["Denis Villeneuve wraps up this sci-fi trilogy with Part Three in December 2026.","What is Dune?"],
+["In Avengers: Doomsday, Robert Downey Jr. plays this armored villain.","Who is Doctor Doom?"],
+["Christopher Nolan's 2026 epic adapts this ancient Greek poem by Homer.","What is The Odyssey?"],
+["Emerald Fennell's 2026 film adapts this Emily Brontë novel.","What is Wuthering Heights?"]]},
+{id:"word26",g:"Trending 2026",n:"Words of the Year",q:[
+["Cambridge Dictionary chose this one word, about what makes us us, as its 2026 word of the year.","What is “human”?"],
+["Oxford's 2026 word of the year blends “slop” with another word to describe AI-made propaganda.","What is “slopaganda”?"],
+["This internet suffix means to max something out, as in “looksmaxxing.”","What is “-maxxing”?"],
+["Dictionary.com's 2025 word of the year was this pair of numbers shouted by kids everywhere.","What is “6-7”?"],
+["Oxford's 2025 word of the year describes online content made to make you angry.","What is “rage bait”?"]]},
+// ---- Sign shop ----
+{id:"color",g:"Sign Shop",n:"Color & Design",q:[
+["Pantone named this blue-green its 2027 Color of the Year.","What is Aqua Splash?"],
+["Screens mix light using this three-letter color model.","What is RGB?"],
+["In CMYK printing, the K stands for this.","What is key (black)?"],
+["Pantone's 2026 Color of the Year was this white.","What is Cloud Dancer?"],
+["On the traditional color wheel, this color is the complement of blue.","What is orange?"]]},
+{id:"signs",g:"Sign Shop",n:"Sign Shop Smarts",q:[
+["The ADA in “ADA signage” stands for this 1990 law.","What is the Americans with Disabilities Act?"],
+["These 3D letters, often lit from inside, are mounted on building fronts.","What are channel letters?"],
+["DPI stands for this.","What is dots per inch?"],
+["Yard signs are usually printed on this corrugated plastic material.","What is Coroplast?"],
+["ADA room signs need raised characters plus this tactile reading system.","What is Grade 2 Braille?"]]},
+{id:"road",g:"Sign Shop",n:"Signs of the Road",q:[
+["A stop sign has this eight-sided shape.","What is an octagon?"],
+["Most U.S. warning signs, like “curve ahead,” are this color.","What is yellow?"],
+["A yield sign has this shape.","What is a downward-pointing triangle?"],
+["U.S. signs for parks and recreation sites use this color.","What is brown?"],
+["U.S. school zone signs use this five-sided shape.","What is a pentagon?"]]},
+{id:"type",g:"Sign Shop",n:"Fonts & Type",q:[
+["This much-mocked 1994 font was made for cartoon speech bubbles.","What is Comic Sans?"],
+["This 1957 Swiss typeface shows up in countless corporate logos.","What is Helvetica?"],
+["These small strokes sit at the ends of letters in fonts like Times New Roman.","What are serifs?"],
+["This term for the space between lines of text comes from strips of lead.","What is leading?"],
+["Adjusting the space between two specific letters is called this.","What is kerning?"]]},
+{id:"logo",g:"Sign Shop",n:"Logos & Slogans",q:[
+["This brand tells you to “Just Do It.”","What is Nike?"],
+["This fast food chain says “I'm lovin' it.”","What is McDonald's?"],
+["This candy “melts in your mouth, not in your hands.”","What are M&M's?"],
+["This tech company urged you to “Think Different.”","What is Apple?"],
+["This Texas-born burger chain is known for orange-and-white striped A-frame buildings.","What is Whataburger?"]]},
+// ---- Local & seasonal ----
+{id:"tx",g:"Local & Seasonal",n:"Texas & the RGV",q:[
+["This river forms the border between Texas and Mexico.","What is the Rio Grande?"],
+["Texas goes by this starry nickname.","What is the Lone Star State?"],
+["SpaceX's launch site near Brownsville became this city in 2025.","What is Starbase?"],
+["Grown big in the Valley, this is the official Texas state fruit.","What is the Texas red grapefruit?"],
+["This university was created in 2013 by joining UT Brownsville and UT–Pan American.","What is UTRGV (the University of Texas Rio Grande Valley)?"]]},
+{id:"hol",g:"Local & Seasonal",n:"Holiday Season",q:[
+["This reindeer has a glowing red nose.","Who is Rudolph?"],
+["Christmas tamales are traditionally wrapped in these.","What are corn husks?"],
+["This nine-night celebration before Christmas reenacts Mary and Joseph's search for shelter.","What is Las Posadas?"],
+["In “Home Alone,” the McCallisters fly to this city and leave Kevin behind.","What is Paris?"],
+["The poinsettia is native to this country.","What is Mexico?"]]},
+{id:"food",g:"Local & Seasonal",n:"Food & Drink",q:[
+["Guacamole's main ingredient is this green fruit.","What is the avocado?"],
+["This legume is the main ingredient in hummus.","What are chickpeas?"],
+["Marzipan is made from this nut.","What are almonds?"],
+["Taken from a crocus flower, this is the most expensive spice by weight.","What is saffron?"],
+["Whataburger was founded in 1950 in this Texas city.","What is Corpus Christi?"]]},
+// ---- Classics ----
+{id:"office",g:"Classics",n:"Office Life",q:[
+["A standard U.S. full-time workweek is this many hours.","What is 40?"],
+["“The Office” is set at this Scranton paper company.","What is Dunder Mifflin?"],
+["In work emails, EOD stands for this.","What is end of day?"],
+["ROI stands for this.","What is return on investment?"],
+["The Post-it Note was invented at this company.","What is 3M?"]]},
+{id:"sci",g:"Classics",n:"Science",q:[
+["This planet is called the Red Planet.","What is Mars?"],
+["Plants absorb this gas from the air.","What is carbon dioxide?"],
+["Au is the chemical symbol for this metal.","What is gold?"],
+["The adult human body has this many bones.","What is 206?"],
+["This gas makes up most of Earth's air.","What is nitrogen?"]]},
+{id:"geo",g:"Classics",n:"Geography",q:[
+["This is the largest ocean on Earth.","What is the Pacific Ocean?"],
+["This city is the capital of Canada.","What is Ottawa?"],
+["This country has the most people in the world.","What is India?"],
+["This is the smallest country in the world.","What is Vatican City?"],
+["This African country has three capital cities.","What is South Africa?"]]},
+{id:"throw",g:"Classics",n:"90s & 2000s Throwback",q:[
+["You had to feed this 1990s keychain digital pet.","What is a Tamagotchi?"],
+["The “Friends” gang hung out at this coffee shop.","What is Central Perk?"],
+["This video rental chain had a blue-and-yellow ticket logo.","What is Blockbuster?"],
+["The first iPhone came out in this year.","What is 2007?"],
+["The Y2K bug made people worry computers would mistake 2000 for this year.","What is 1900?"]]},
+{id:"tech",g:"Classics",n:"Tech Talk",q:[
+["AI stands for this.","What is artificial intelligence?"],
+["PDF stands for this.","What is Portable Document Format?"],
+["URL stands for this.","What is Uniform Resource Locator?"],
+["GPU stands for this.","What is a graphics processing unit?"],
+["The S in HTTPS stands for this.","What is secure?"]]},
+{id:"ani",g:"Classics",n:"Animal Kingdom",q:[
+["This is the fastest land animal.","What is the cheetah?"],
+["A group of lions is called this.","What is a pride?"],
+["An octopus has this many hearts.","What is three?"],
+["This armored animal is the official small state mammal of Texas.","What is the nine-banded armadillo?"],
+["This songbird is the Texas state bird.","What is the northern mockingbird?"]]}
+,
+// ---- More Trending 2026 ----
+{id:"osc26",g:"Trending 2026",n:"Oscars 2026",q:[
+["This “Black Panther” star won 2026's Best Actor Oscar for “Sinners.”","Who is Michael B. Jordan?"],
+["This film won Best Picture at the 2026 Oscars.","What is One Battle After Another?"],
+["Jessie Buckley won Best Actress for playing Shakespeare's wife in this film.","What is Hamnet?"],
+["Amy Madigan won Best Supporting Actress for this horror film.","What is Weapons?"],
+["The 2026 Oscars handed out the first-ever award in this behind-the-scenes category.","What is Best Casting?"]]},
+{id:"champ26",g:"Trending 2026",n:"Champions of 2026",q:[
+["This team won the 2026 NBA title, its first since 1973.","Who are the New York Knicks?"],
+["Led by Victor Wembanyama, this Texas team lost to the Knicks in the 2026 NBA Finals.","Who are the San Antonio Spurs?"],
+["This Knicks guard was named 2026 NBA Finals MVP after a 45-point clincher.","Who is Jalen Brunson?"],
+["This team beat the Tampa Bay Rays to win its first-ever World Series in 2026.","Who are the Milwaukee Brewers?"],
+["This Brewers catcher was the 2026 World Series MVP.","Who is William Contreras?"]]},
+{id:"tech26",g:"Trending 2026",n:"Tech of 2026",q:[
+["Apple's voice assistant got a big AI upgrade on the iPhone 18 Pro.","What is Siri?"],
+["Apple's first foldable iPhone, released in October 2026, goes by this name.","What is the iPhone Duo?"],
+["In 2026, AI tools went beyond chatting to become these helpers that complete tasks on their own.","What are AI agents?"],
+["This Elon Musk rocket company, with a launch site near Brownsville, made headlines with its 2026 IPO.","What is SpaceX?"],
+["The iPhone Duo launched at this price, just under two thousand dollars.","What is $1,999?"]]},
+// ---- More Sign Shop ----
+{id:"wrap",g:"Sign Shop",n:"Printing & Wraps",q:[
+["Vehicle wraps are made from this adhesive plastic film.","What is vinyl?"],
+["This term means artwork that runs past the trim line so there's no white edge.","What is bleed?"],
+["File types like SVG and AI hold this kind of art, which scales to any size without blurring.","What is vector art?"],
+["Printed window film that lets people see out but not in is called this.","What is perforated window film (window perf)?"],
+["This type of vinyl, made from a liquid poured into a sheet, stretches over curves better than calendered vinyl.","What is cast vinyl?"]]},
+{id:"biz",g:"Sign Shop",n:"Business & Marketing",q:[
+["B2B stands for this.","What is business-to-business?"],
+["This term means the group of people a business is trying to reach.","What is the target audience?"],
+["A “Buy now” button is an example of this, often shortened to CTA.","What is a call to action?"],
+["SEO stands for this.","What is search engine optimization?"],
+["KPI stands for this.","What is a key performance indicator?"]]},
+// ---- More Local & Seasonal ----
+{id:"esp",g:"Local & Seasonal",n:"¿Cómo Se Dice?",q:[
+["This Spanish word means “thank you.”","What is gracias?"],
+["“Cumpleaños” is the Spanish word for this celebration.","What is a birthday?"],
+["“Mañana” means “morning” and also this.","What is tomorrow?"],
+["“Camarón” is the Spanish word for this seafood.","What is shrimp?"],
+["In the Valley, a “raspa” is this frozen treat.","What is a snow cone (shaved ice)?"]]},
+{id:"txfood",g:"Local & Seasonal",n:"Texas Eats",q:[
+["Texas named this spicy stew its official state dish in 1977.","What is chili?"],
+["Central Texas barbecue is famous for this smoked beef cut.","What is brisket?"],
+["Born on South Texas ranches, this grilled skirt steak dish gets its name from the Spanish word for “strip” or “belt.”","What are fajitas?"],
+["Dr Pepper was created in 1885 in this Texas city.","What is Waco?"],
+["This Texas grocery chain was founded in Kerrville in 1905.","What is H-E-B?"]]},
+{id:"xmovie",g:"Local & Seasonal",n:"Christmas Movies",q:[
+["In “Elf,” Will Ferrell plays this human raised by elves.","Who is Buddy?"],
+["This green grump stole Christmas in a Dr. Seuss story.","Who is the Grinch?"],
+["In “A Christmas Story,” Ralphie wants this brand of BB gun.","What is a Red Ryder?"],
+["“The Nightmare Before Christmas” stars this Pumpkin King.","Who is Jack Skellington?"],
+["In “Die Hard,” John McClane fights crooks at the Christmas party in this tower.","What is Nakatomi Plaza?"]]},
+// ---- More Classics ----
+{id:"quote",g:"Classics",n:"Movie Quotes",q:[
+["“May the Force be with you” comes from this film saga.","What is Star Wars?"],
+["“I'll be back” is the catchphrase of this cyborg played by Arnold Schwarzenegger.","Who is the Terminator?"],
+["“There's no place like home” is said by this character in “The Wizard of Oz.”","Who is Dorothy?"],
+["“Just keep swimming” is the motto of this forgetful blue fish.","Who is Dory?"],
+["“Houston, we have a problem” is a famous line from this 1995 Tom Hanks film.","What is Apollo 13?"]]},
+{id:"pixar",g:"Classics",n:"Disney & Pixar",q:[
+["In “Toy Story,” this space ranger says “To infinity and beyond!”","Who is Buzz Lightyear?"],
+["This snowman from “Frozen” likes warm hugs.","Who is Olaf?"],
+["In “Coco,” Miguel visits the Land of the Dead during this holiday.","What is Día de los Muertos?"],
+["This Pixar film follows a rat who dreams of being a chef in Paris.","What is Ratatouille?"],
+["This 2015 Pixar film takes place inside the mind of a girl named Riley.","What is Inside Out?"]]},
+{id:"legend",g:"Classics",n:"Music Legends",q:[
+["He's known as the King of Rock and Roll.","Who is Elvis Presley?"],
+["This Queen of Tejano from Corpus Christi sang “Bidi Bidi Bom Bom.”","Who is Selena?"],
+["This British band sang “Hey Jude” and “Let It Be.”","Who are the Beatles?"],
+["Called the King of Pop, he released “Thriller” in 1982.","Who is Michael Jackson?"],
+["This Texas country legend sang “On the Road Again.”","Who is Willie Nelson?"]]},
+{id:"hero",g:"Classics",n:"Superheroes",q:[
+["Peter Parker's superhero name.","Who is Spider-Man?"],
+["Bruce Banner turns into this green giant.","Who is the Hulk?"],
+["Wakanda is the home of this hero.","Who is Black Panther?"],
+["Superman was born on this planet.","What is Krypton?"],
+["Thor's hammer goes by this name.","What is Mjölnir?"]]},
+{id:"space",g:"Classics",n:"Space",q:[
+["This is the closest star to Earth.","What is the Sun?"],
+["Neil Armstrong first walked here in 1969.","What is the Moon?"],
+["This planet is famous for its bright rings.","What is Saturn?"],
+["This is the largest planet in our solar system.","What is Jupiter?"],
+["NASA's Mission Control is in this Texas city.","What is Houston?"]]},
+{id:"body",g:"Classics",n:"Human Body",q:[
+["This organ pumps blood through your body.","What is the heart?"],
+["The femur, the body's longest bone, is in this part of the leg.","What is the thigh?"],
+["This is the largest organ of the human body.","What is the skin?"],
+["This blood type is known as the universal donor.","What is O negative?"],
+["The smallest bone in the body, the stapes, is found here.","What is the ear?"]]},
+{id:"land",g:"Classics",n:"Famous Landmarks",q:[
+["This Paris tower was built for the 1889 World's Fair.","What is the Eiffel Tower?"],
+["Texans were told to “Remember” this San Antonio mission.","What is the Alamo?"],
+["This copper statue in New York Harbor was a gift from France.","What is the Statue of Liberty?"],
+["This ancient wall stretches across northern China.","What is the Great Wall of China?"],
+["This Inca citadel sits high in Peru's Andes mountains.","What is Machu Picchu?"]]},
+{id:"games",g:"Classics",n:"Game Night",q:[
+["This Nintendo plumber wears a red cap.","Who is Mario?"],
+["In this board game you buy properties like Boardwalk and Park Place.","What is Monopoly?"],
+["In this block-building video game, players mine and craft in pixelated worlds.","What is Minecraft?"],
+["In chess, this is the only piece that can jump over others.","What is the knight?"],
+["This falling-blocks puzzle game was created in the Soviet Union in 1984.","What is Tetris?"]]},
+{id:"cars",g:"Classics",n:"On the Road",q:[
+["This car brand's logo is a blue oval.","What is Ford?"],
+["This Italian sports car brand has a prancing horse logo.","What is Ferrari?"],
+["This German brand's name means “people's car.”","What is Volkswagen?"],
+["The Formula 1 U.S. Grand Prix is held at Circuit of the Americas in this Texas city.","What is Austin?"],
+["Tesla is named after this inventor.","Who is Nikola Tesla?"]]}
+,
+// ---- Video Games ----
+{id:"arcade",g:"Video Games",n:"Arcade Classics",q:[
+["This yellow, dot-gobbling hero races through a maze, dodging ghosts.","Who is Pac-Man?"],
+["Pac-Man's ghosts are Blinky, Pinky, Inky and this orange one.","Who is Clyde?"],
+["In this 1981 arcade game, a giant ape throws barrels at a hero called Jumpman.","What is Donkey Kong?"],
+["This 1972 Atari game was basically electronic table tennis.","What is Pong?"],
+["In this 1978 arcade hit, players blast rows of descending aliens.","What is Space Invaders?"]]},
+{id:"poke",g:"Video Games",n:"Nintendo & Pokémon",q:[
+["This yellow electric mouse is the most famous Pokémon.","What is Pikachu?"],
+["Mario's taller brother wears green.","Who is Luigi?"],
+["In “The Legend of Zelda,” the hero in the green tunic goes by this name.","Who is Link?"],
+["This pink puffball inhales enemies to copy their powers.","Who is Kirby?"],
+["In the first Pokémon games, players pick Bulbasaur, Charmander or this water-type turtle.","What is Squirtle?"]]},
+{id:"modgame",g:"Video Games",n:"Gaming Today",q:[
+["This battle royale game is famous for building forts and dance emotes.","What is Fortnite?"],
+["On this platform, players build and play each other's games and spend Robux.","What is Roblox?"],
+["This speedy blue hedgehog is Sega's mascot.","Who is Sonic the Hedgehog?"],
+["This Nintendo console plays on the TV and as a handheld; its sequel arrived in 2025.","What is the Nintendo Switch?"],
+["In “Among Us,” the crewmate secretly sabotaging everyone is called this.","What is the impostor?"]]},
+// ---- Art & Fashion ----
+{id:"paint",g:"Art & Fashion",n:"Famous Paintings",q:[
+["Leonardo da Vinci painted this smiling woman, now in the Louvre.","What is the Mona Lisa?"],
+["Michelangelo painted the ceiling of this chapel in Vatican City.","What is the Sistine Chapel?"],
+["Edvard Munch painted a figure clutching its face in this famous work.","What is The Scream?"],
+["Salvador Dalí's painting with melting clocks is called this.","What is The Persistence of Memory?"],
+["Johannes Vermeer painted a girl wearing this piece of jewelry.","What is a pearl earring?"]]},
+{id:"artist",g:"Art & Fashion",n:"Great Artists",q:[
+["This Mexican artist is famous for bold self-portraits with her signature unibrow.","Who is Frida Kahlo?"],
+["This pop artist painted Campbell's soup cans.","Who is Andy Warhol?"],
+["This Spanish artist helped invent Cubism.","Who is Pablo Picasso?"],
+["This French Impressionist painted water lilies in his garden at Giverny.","Who is Claude Monet?"],
+["This American painter was nicknamed “Jack the Dripper” for his splattered canvases.","Who is Jackson Pollock?"]]},
+{id:"artclass",g:"Art & Fashion",n:"Art Class",q:[
+["Red, yellow and blue are known as these colors.","What are primary colors?"],
+["Mixing blue and yellow paint makes this color.","What is green?"],
+["A painting of fruit, flowers or objects on a table is called this.","What is a still life?"],
+["This art of decorative handwriting gets its name from Greek words for “beautiful writing.”","What is calligraphy?"],
+["This Italian term for “light-dark” describes strong contrast between light and shadow in a painting.","What is chiaroscuro?"]]},
+{id:"brands",g:"Art & Fashion",n:"Fashion Houses",q:[
+["This luxury brand's logo is an interlocking L and V.","What is Louis Vuitton?"],
+["This French fashion house was founded by Gabrielle “Coco” Bonheur.","What is Chanel?"],
+["Founded in San Francisco in 1853, this company made the first blue jeans.","What is Levi's?"],
+["This Italian fashion house uses the head of Medusa as its logo.","What is Versace?"],
+["This Spanish fast-fashion chain is the flagship brand of Inditex.","What is Zara?"]]},
+{id:"sneak",g:"Art & Fashion",n:"Sneaker Culture",q:[
+["Michael Jordan's signature sneaker line is called this.","What is Air Jordan?"],
+["This German brand's logo is three stripes.","What is Adidas?"],
+["This skate-shoe brand is known for checkerboard slip-ons.","What is Vans?"],
+["Converse All Stars are nicknamed after this 1920s basketball player and salesman.","Who is Chuck Taylor?"],
+["Adidas and Puma were founded by two feuding brothers with this last name.","What is Dassler?"]]},
+{id:"fashhist",g:"Art & Fashion",n:"Fashion Through Time",q:[
+["Wearing a denim jacket with jeans is jokingly called a “Canadian” one of these.","What is a tuxedo?"],
+["This 1920s young woman wore short dresses and bobbed hair.","What is a flapper?"],
+["This jeans fabric gets its name from the French city of Nîmes.","What is denim?"],
+["British designer Mary Quant helped make this short skirt a 1960s sensation.","What is the miniskirt?"],
+["This designer's 1947 “New Look” brought back cinched waists and full skirts.","Who is Christian Dior?"]]},
+// ---- Animals ----
+{id:"ocean",g:"Animals",n:"Ocean Life",q:[
+["This is the largest animal ever known to have lived.","What is the blue whale?"],
+["Nemo is this kind of fish.","What is a clownfish?"],
+["A group of these playful marine mammals is called a pod.","What are dolphins?"],
+["This sea creature has no brain, heart or bones, but it can sting.","What is a jellyfish?"],
+["Thought to be extinct for millions of years, this “living fossil” fish was found alive in 1938.","What is the coelacanth?"]]},
+{id:"babies",g:"Animals",n:"Baby Animals",q:[
+["A baby kangaroo is called this.","What is a joey?"],
+["A baby cow is called this.","What is a calf?"],
+["A baby goat is called this.","What is a kid?"],
+["A baby swan is called this.","What is a cygnet?"],
+["A baby owl is called this.","What is an owlet?"]]},
+{id:"dogs",g:"Animals",n:"Who Let the Dogs Out",q:[
+["Disney made a movie about 101 of these spotted dogs.","What are Dalmatians?"],
+["This tiny breed shares its name with a Mexican state.","What is the Chihuahua?"],
+["Known for its wrinkly face, this breed is the University of Georgia's mascot.","What is the bulldog?"],
+["This Arctic sled dog often has striking blue eyes.","What is the husky?"],
+["The fastest dog breed, it can sprint about 45 miles per hour.","What is the greyhound?"]]},
+{id:"bugs",g:"Animals",n:"Creepy Crawlies",q:[
+["These buzzing insects make honey.","What are bees?"],
+["A caterpillar grows up to become this.","What is a butterfly (or moth)?"],
+["Every insect has this many legs.","What is six?"],
+["Spiders aren't insects; they belong to this group of eight-legged animals.","What are arachnids?"],
+["This orange-and-black butterfly migrates thousands of miles to Mexico each winter.","What is the monarch?"]]},
+// ---- Just for Fun ----
+{id:"candy",g:"Just for Fun",n:"Candy & Snacks",q:[
+["This candy tells you to “Taste the Rainbow.”","What are Skittles?"],
+["This sandwich cookie calls itself “Milk's Favorite Cookie.”","What is the Oreo?"],
+["Reese's cups are chocolate filled with this.","What is peanut butter?"],
+["This sunglasses-wearing cartoon cheetah is the mascot of Cheetos.","Who is Chester Cheetah?"],
+["This candy's name comes from the German word for peppermint, “Pfefferminz.”","What is PEZ?"]]},
+{id:"toons",g:"Just for Fun",n:"Cartoon Throwbacks",q:[
+["This sponge lives in a pineapple under the sea.","Who is SpongeBob SquarePants?"],
+["In “Tom and Jerry,” Jerry is this animal.","What is a mouse?"],
+["Scooby-Doo's best friend, always hungry for Scooby Snacks.","Who is Shaggy?"],
+["This cartoon family lives at 742 Evergreen Terrace.","Who are the Simpsons?"],
+["These four crime fighters are named after Renaissance artists.","Who are the Teenage Mutant Ninja Turtles?"]]},
+{id:"ffood",g:"Just for Fun",n:"Fast Food Fun",q:[
+["Burger King's signature burger is called this.","What is the Whopper?"],
+["This chain is famous for chicken made with 11 herbs and spices.","What is KFC?"],
+["This chicken chain is famously closed on Sundays.","What is Chick-fil-A?"],
+["Wendy's is famous for square burgers and this frozen dessert.","What is the Frosty?"],
+["At this sub chain, the people who make your sandwich are called “Sandwich Artists.”","What is Subway?"]]},
+{id:"parks",g:"Just for Fun",n:"Theme Parks",q:[
+["Walt Disney World is near this Florida city.","What is Orlando?"],
+["This theme park chain, born in Texas, is named for the national flags that have flown over the state.","What is Six Flags?"],
+["Disneyland opened in 1955 in this California city.","What is Anaheim?"],
+["This Texas water park chain started in New Braunfels.","What is Schlitterbahn?"],
+["Cedar Point, called the “Roller Coaster Capital of the World,” is in this state.","What is Ohio?"]]},
+{id:"facts",g:"Just for Fun",n:"Fun Facts",q:[
+["This sweet food can last for thousands of years without spoiling.","What is honey?"],
+["A day on this planet is longer than its year.","What is Venus?"],
+["Botanically, bananas count as these, but strawberries don't.","What are berries?"],
+["This Australian animal has fingerprints so humanlike they could confuse a crime scene.","What is the koala?"],
+["The dot over a lowercase i or j is called this.","What is a tittle?"]]}
+,
+// ---- Anime ----
+{id:"anime",g:"Anime",n:"Anime Hits",q:[
+["In “Dragon Ball,” this Saiyan hero is famous for his Kamehameha attack.","Who is Goku?"],
+["This orange-clad ninja dreams of becoming Hokage of the Hidden Leaf Village.","Who is Naruto Uzumaki?"],
+["In “One Piece,” Monkey D. Luffy captains this crew.","What are the Straw Hat Pirates?"],
+["In “Attack on Titan,” humanity hides from giants behind these.","What are the walls?"],
+["In “Demon Slayer,” Tanjiro's little sister Nezuko is turned into one of these.","What is a demon?"]]},
+{id:"ghibli",g:"Anime",n:"Anime Classics",q:[
+["This big, fluffy forest spirit waits at a rainy bus stop with Satsuki and Mei.","Who is Totoro?"],
+["Hayao Miyazaki co-founded this famous Japanese animation studio.","What is Studio Ghibli?"],
+["This 2001 Miyazaki film won the Oscar for Best Animated Feature.","What is Spirited Away?"],
+["In “Kiki's Delivery Service,” Kiki's talking black cat goes by this name.","Who is Jiji?"],
+["In “Death Note,” Light Yagami's notebook comes from this kind of Japanese death god.","What is a shinigami?"]]}
+,
+// ---- History ----
+{id:"tito",g:"History",n:"Tito!",q:[
+["Tito remembers when these giant triangle-shaped tombs went up in Giza.","What are the pyramids?"],
+["Tito's old buddy, this Roman leader, got stabbed on the Ides of March in 44 BC.","Who is Julius Caesar?"],
+["Before texting, Tito wrote notes on this paper made from reeds along the Nile.","What is papyrus?"],
+["Tito still brags about the first Olympic Games, held in this country in 776 BC.","What is Greece?"],
+["Tito's favorite ancient wonder, this lighthouse stood in an Egyptian port named for Alexander the Great.","What is the Lighthouse of Alexandria?"]]},
+{id:"myth",g:"History",n:"Greek Mythology",q:[
+["The king of the Greek gods, he hurls lightning bolts.","Who is Zeus?"],
+["This god of the sea carries a trident.","Who is Poseidon?"],
+["This snake-haired monster could turn people to stone.","Who is Medusa?"],
+["This Trojan War hero's only weak spot was his heel.","Who is Achilles?"],
+["This winged horse sprang from Medusa's neck.","What is Pegasus?"]]},
+{id:"egypt",g:"History",n:"Ancient Egypt",q:[
+["Ancient Egypt's rulers were called this.","What are pharaohs?"],
+["Howard Carter discovered this boy king's tomb in 1922.","Who is King Tut (Tutankhamun)?"],
+["With a lion's body and a human head, this statue guards the Giza pyramids.","What is the Great Sphinx?"],
+["Found in 1799, this stone helped scholars crack hieroglyphics.","What is the Rosetta Stone?"],
+["The last active pharaoh of Egypt, she allied with Mark Antony.","Who is Cleopatra?"]]},
+{id:"medieval",g:"History",n:"Medieval Times",q:[
+["Knights wore this protective metal suit into battle.","What is armor?"],
+["This legendary king gathered his knights at a Round Table.","Who is King Arthur?"],
+["This deadly plague swept Europe in the 1340s.","What is the Black Death?"],
+["Signed in 1215, this English charter limited the king's power.","What is the Magna Carta?"],
+["This French teen led armies in the Hundred Years' War and was later named a saint.","Who is Joan of Arc?"]]},
+{id:"west",g:"History",n:"Wild West",q:[
+["Cowboys drove herds of these animals on long trail drives.","What are cattle?"],
+["This sharpshooter starred in Buffalo Bill's Wild West show.","Who is Annie Oakley?"],
+["Wyatt Earp fought in this famous 1881 shootout in Tombstone, Arizona.","What is the Gunfight at the O.K. Corral?"],
+["This relay of horseback mail riders ran from 1860 to 1861.","What is the Pony Express?"],
+["This outlaw was born Henry McCarty and also went by William H. Bonney.","Who is Billy the Kid?"]]},
+{id:"invent",g:"History",n:"Great Inventions",q:[
+["Alexander Graham Bell got the patent for this device in 1876.","What is the telephone?"],
+["Johannes Gutenberg's invention, around 1440, made books far easier to produce.","What is the printing press?"],
+["The Wright brothers made the first powered airplane flight in 1903 near this North Carolina town.","What is Kitty Hawk?"],
+["Thomas Edison was nicknamed the “Wizard of” this New Jersey town.","What is Menlo Park?"],
+["In 1958 this Texas Instruments engineer built the first integrated circuit, the microchip.","Who is Jack Kilby?"]]},
+{id:"pres",g:"History",n:"Mr. President",q:[
+["He was the first president of the United States.","Who is George Washington?"],
+["This president's face is on the penny.","Who is Abraham Lincoln?"],
+["The teddy bear is named after this president.","Who is Theodore Roosevelt?"],
+["This Texan president signed the Civil Rights Act of 1964.","Who is Lyndon B. Johnson?"],
+["He is the only president elected to four terms.","Who is Franklin D. Roosevelt?"]]},
+// ---- More fun ----
+{id:"oldtv",g:"Just for Fun",n:"Classic TV",q:[
+["Lucille Ball starred in this 1950s sitcom.","What is I Love Lucy?"],
+["This show's theme song begins, “Here's the story of a lovely lady.”","What is The Brady Bunch?"],
+["Andy Griffith was sheriff of this small North Carolina town.","What is Mayberry?"],
+["Gilligan and the Skipper were stranded after a three-hour tour on this boat.","What is the S.S. Minnow?"],
+["In this 1960s sitcom, architect Wilbur Post owns a horse that talks only to him.","What is Mister Ed?"]]},
+{id:"sw",g:"Movies",n:"Star Wars",q:[
+["This Sith Lord tells Luke, “I am your father.”","Who is Darth Vader?"],
+["This small green Jedi Master trains Luke on the swamp planet Dagobah.","Who is Yoda?"],
+["Han Solo's ship made the Kessel Run in less than 12 parsecs.","What is the Millennium Falcon?"],
+["Luke Skywalker grew up on this desert planet with two suns.","What is Tatooine?"],
+["Fans called him “Baby Yoda” before The Mandalorian revealed this name.","Who is Grogu?"]]},
+{id:"mcu",g:"Movies",n:"Marvel Universe",q:[
+["Tony Stark suits up as this armored hero.","Who is Iron Man?"],
+["This purple Titan snaps his fingers wearing the Infinity Gauntlet.","Who is Thanos?"],
+["This Norse god of mischief is Thor's adopted brother.","Who is Loki?"],
+["Captain America's shield is made of this rare metal from Wakanda.","What is vibranium?"],
+["In Avengers: Endgame, Tony Stark's daughter says she loves him this much.","What is 3,000?"]]},
+{id:"horror",g:"Movies",n:"Horror Movies",q:[
+["Freddy Krueger haunts teenagers' dreams on this street.","What is Elm Street?"],
+["This killer doll's full name is Charles Lee Ray.","Who is Chucky?"],
+["Michael Myers stalks Haddonfield in this 1978 John Carpenter film named for a holiday.","What is Halloween?"],
+["In this 1980 Stanley Kubrick film, Jack Torrance types “All work and no play makes Jack a dull boy.”","What is The Shining?"],
+["In this 1999 film, a boy tells his psychologist, “I see dead people.”","What is The Sixth Sense?"]]}
+];
+const ALT={
+pop26:[[
+["This Kansas City Chiefs tight end married Taylor Swift in 2026.","Who is Travis Kelce?"],
+["This Netflix series about Eleven and the Upside Down ended with a finale on New Year's Eve 2025.","What is Stranger Things?"],
+["This Netflix animated movie about a K-pop girl group that hunts demons became a worldwide obsession.","What is KPop Demon Hunters?"],
+["Taylor Swift's hit “The Fate of Ophelia” comes from this album.","What is The Life of a Showgirl?"],
+["This Canadian hockey romance series was the first big TV obsession of 2026.","What is Heated Rivalry?"]],[
+["The United States celebrated this birthday on July 4, 2026.","What is its 250th birthday?"],
+["This pop star surprised fans with a salsa number during Bad Bunny's Super Bowl halftime show.","Who is Lady Gaga?"],
+["These toothy collectible monster dolls from Pop Mart were the must-have bag charm heading into 2026.","What are Labubus?"],
+["Judy Hopps and Nick Wilde returned in this animated sequel in late 2025.","What is Zootopia 2?"],
+["James Cameron's third Avatar movie, out in December 2025, has this subtitle.","What is Fire and Ash?"]],[
+["This CBS reality show celebrated its 50th season in 2026.","What is Survivor?"],
+["Bad Bunny performed his Super Bowl LX halftime show almost entirely in this language.","What is Spanish?"],
+["The second Wicked movie, released in late 2025, has this two-word subtitle.","What is For Good?"],
+["Brooklyn Beckham's viral 2026 family statement put the spotlight on his famous dad, this soccer legend.","Who is David Beckham?"],
+["These two actors became overnight stars playing rival hockey players in Heated Rivalry.","Who are Connor Storrie and Hudson Williams?"]]],
+wc26:[[
+["The 2026 World Cup grew to this many teams, up from 32.","What is 48?"],
+["This Mexico City stadium hosted the tournament's opening match on June 11.","What is Estadio Azteca?"],
+["This Spanish goalkeeper won the Golden Glove after conceding just one goal all tournament.","Who is Unai Simón?"],
+["This Caribbean island became the smallest nation ever to qualify for a World Cup.","What is Curaçao?"],
+["This teenage Spanish defender from Barcelona was named the tournament's Best Young Player.","Who is Pau Cubarsí?"]],[
+["Team USA's mascot, Clutch, is this national bird.","What is a bald eagle?"],
+["Mexico's mascot, Zayu, is this big cat.","What is a jaguar?"],
+["Home of the Dallas Cowboys, this Arlington stadium hosted more 2026 World Cup matches than any other.","What is AT&T Stadium?"],
+["Canada played its first-ever home World Cup match in this city.","What is Toronto?"],
+["England beat this team 6–4 in a wild third-place match.","What is France?"]],[
+["Canada's mascot, Maple, is this antlered animal.","What is a moose?"],
+["The Houston Texans' home stadium hosted World Cup games under this name.","What is NRG Stadium?"],
+["Mexico's three host cities were Mexico City, Guadalajara and this northern city a few hours from the RGV.","What is Monterrey?"],
+["This Argentine captain played in his sixth World Cup in 2026.","Who is Lionel Messi?"],
+["The expanded 2026 World Cup had this many matches in total.","What is 104?"]]],
+sport26:[[
+["Team USA's men's hockey team beat this rival in overtime for Olympic gold.","What is Canada?"],
+["This 20-year-old American won Olympic figure skating gold in Milan.","Who is Alysa Liu?"],
+["Super Bowl LX was played at this stadium in Santa Clara, California.","What is Levi's Stadium?"],
+["Skier Lucas Pinheiro Braathen won this country's first-ever Winter Olympic medal.","What is Brazil?"],
+["This Norwegian cross-country skier became the first athlete to win six golds at one Winter Games.","Who is Johannes Høsflot Klæbo?"]],[
+["This country hosted the 2026 Winter Olympics.","What is Italy?"],
+["USA men's hockey won its first Olympic gold since this famous 1980 upset.","What is the Miracle on Ice?"],
+["This American skier won the women's downhill at Milan Cortina.","Who is Breezy Johnson?"],
+["This Indiana quarterback won the Heisman Trophy and led the Hoosiers to a perfect season.","Who is Fernando Mendoza?"],
+["In her fifth Olympics, this U.S. bobsledder finally won a gold medal.","Who is Elana Meyers Taylor?"]],[
+["After Milan Cortina, the 2028 Summer Olympics head to this U.S. city.","What is Los Angeles?"],
+["This American, the winningest skier in World Cup history, won Olympic gold in 2026.","Who is Mikaela Shiffrin?"],
+["In 2026, Cherie DeVaux became the first woman to train the winner of this famous horse race.","What is the Kentucky Derby?"],
+["The Milan Cortina opening ceremony was held in this famous Milan soccer stadium.","What is San Siro?"],
+["This Italian skier won super-G and giant slalom gold on home snow.","Who is Federica Brignone?"]]],
+mus26:[[
+["This R&B singer shared Record of the Year with Kendrick Lamar for “luther.”","Who is SZA?"],
+["This country singer's “Choosin' Texas” was Billboard's No. 1 song of 2026.","Who is Ella Langley?"],
+["This comedian hosted the Grammys for the sixth and final time in 2026.","Who is Trevor Noah?"],
+["This British singer of “Man I Need” won Best New Artist in 2026.","Who is Olivia Dean?"],
+["This country won Eurovision for the first time in 2026 with Dara's “Bangaranga.”","What is Bulgaria?"]],[
+["Ella Langley's record 30-week No. 1 song is called “Choosin'” this state.","What is Texas?"],
+["This “Uptown Funk” singer had one of 2026's top hits with “I Just Might.”","Who is Bruno Mars?"],
+["This “Espresso” singer headlined Coachella in 2026.","Who is Sabrina Carpenter?"],
+["Eurovision 2026 was held in this European capital.","What is Vienna?"],
+["Kendrick Lamar and SZA won Record of the Year for this song.","What is “luther”?"]],[
+["This Canadian rapper hit No. 1 in 2026 with “Janice STFU.”","Who is Drake?"],
+["This “Believe” singer received a Lifetime Achievement honor at the 2026 Grammys.","Who is Cher?"],
+["Taylor Swift's 2026 hit is about the fate of this tragic Shakespeare heroine.","Who is Ophelia?"],
+["This Colombian “Bichota” singer was one of Coachella's 2026 headliners.","Who is Karol G?"],
+["This country finished last at Eurovision 2026 with a single point.","What is the United Kingdom?"]]],
+mov26:[[
+["Woody and Buzz returned in this 2026 Pixar sequel.","What is Toy Story 5?"],
+["Jaafar Jackson played his famous uncle in this billion-dollar biopic.","What is Michael?"],
+["This web-slinging Tom Holland movie was the biggest worldwide hit of 2026.","What is Spider-Man: Brand New Day?"],
+["Ryan Gosling played a science teacher stranded in space in this Andy Weir adaptation.","What is Project Hail Mary?"],
+["The 2026 Hunger Games prequel has this subtitle.","What is Sunrise on the Reaping?"]],[
+["Mario and Luigi head to the stars in this 2026 animated sequel.","What is The Super Mario Galaxy Movie?"],
+["Meryl Streep returned as Miranda Priestly in this 2026 sequel.","What is The Devil Wears Prada 2?"],
+["Dwayne Johnson played Maui again in this live-action Disney remake.","What is Moana?"],
+["Milly Alcock plays Superman's cousin Kara Zor-El in this 2026 DC film.","What is Supergirl?"],
+["In this 2026 Pixar original, a girl's mind is put into a robotic beaver.","What is Hoppers?"]],[
+["Pedro Pascal's helmeted bounty hunter hit theaters in this 2026 movie.","What is The Mandalorian and Grogu?"],
+["Neve Campbell returned as Sidney Prescott in this 2026 horror sequel.","What is Scream 7?"],
+["Karl Urban joined this 2026 fighting-game sequel as Johnny Cage.","What is Mortal Kombat II?"],
+["Jessie Buckley plays a reanimated woman in this 2026 Frankenstein tale from Maggie Gyllenhaal.","What is The Bride!?"],
+["Sandra Bullock and Nicole Kidman returned as witch sisters in this 2026 sequel.","What is Practical Magic 2?"]]],
+word26:[[
+["Oxford's 2023 word of the year is short for charisma.","What is “rizz”?"],
+["Collins picked this word for 2024, inspired by Charli XCX's album.","What is “brat”?"],
+["Oxford's 2024 word of the year describes what too much scrolling does to your mind.","What is “brain rot”?"],
+["Collins chose this 2026 word meaning to outshine someone.","What is “mogging”?"],
+["Cambridge's 2025 word of the year describes a one-sided bond with a celebrity.","What is “parasocial”?"]],[
+["Dictionary.com picked this 2024 word, as in “very mindful, very ___.”","What is “demure”?"],
+["This slang word is short for delusional.","What is “delulu”?"],
+["Collins's 2025 word of the year means building software by describing it to AI.","What is “vibe coding”?"],
+["Oxford's 2022 word of the year means lazy, sloppy behavior.","What is “goblin mode”?"],
+["Merriam-Webster's 2025 word of the year describes low-quality AI content.","What is “slop”?"]],[
+["Gen Z slang for an older guy, it's short for uncle.","What is “unc”?"],
+["This Star Wars–born insult for robots and AI went viral in 2025.","What is “clanker”?"],
+["Dictionary.com's 2023 word describes AI confidently making things up.","What is “hallucinate”?"],
+["Merriam-Webster's 2024 word of the year describes a deeply divided public.","What is “polarization”?"],
+["Merriam-Webster's 2023 word of the year means real and genuine.","What is “authentic”?"]]],
+osc26:[[
+["This late-night comedian hosted the 2026 Oscars.","Who is Conan O'Brien?"],
+["Michael B. Jordan won Best Actor for this vampire film set in 1930s Mississippi.","What is Sinners?"],
+["This director won Best Director for One Battle After Another.","Who is Paul Thomas Anderson?"],
+["This KPop Demon Hunters song won Best Original Song.","What is “Golden”?"],
+["This Norwegian film won Best International Feature.","What is Sentimental Value?"]],[
+["This Irish actress won Best Actress for Hamnet.","Who is Jessie Buckley?"],
+["This actor starred in Best Picture winner One Battle After Another.","Who is Leonardo DiCaprio?"],
+["This actor won Best Supporting Actor for One Battle After Another.","Who is Sean Penn?"],
+["This Sinners director won Best Original Screenplay.","Who is Ryan Coogler?"],
+["The 2026 ceremony was the Academy Awards' edition with this number.","What is the 98th?"]],[
+["This network, the Oscars' home since 1976, aired the 2026 ceremony.","What is ABC?"],
+["The Oscars are handed out at this Hollywood theater.","What is the Dolby Theatre?"],
+["This actress won Best Supporting Actress for Weapons.","Who is Amy Madigan?"],
+["One Battle After Another was loosely based on this Thomas Pynchon novel.","What is Vineland?"],
+["This cinematographer won the Oscar for shooting Sinners.","Who is Autumn Durald Arkapaw?"]]],
+champ26:[[
+["This Big Ten school beat UConn for the 2026 men's basketball title.","What is Michigan?"],
+["This NHL team won the 2026 Stanley Cup, its first since 2006.","Who are the Carolina Hurricanes?"],
+["This school went 16–0 to win the College Football Playoff in January 2026.","What is Indiana?"],
+["This long shot, ridden by Jose Ortiz, won the 2026 Kentucky Derby.","What is Golden Tempo?"],
+["This second-year WNBA team won the 2026 championship.","Who are the Golden State Valkyries?"]],[
+["This Northern Irish golfer won the 2026 Masters.","Who is Rory McIlroy?"],
+["The Hurricanes beat this team for the 2026 Stanley Cup.","Who are the Vegas Golden Knights?"],
+["Indiana beat this Florida team 27–21 for the national title.","Who are the Miami Hurricanes?"],
+["Michigan denied this team its third title in four years.","What is UConn?"],
+["The Valkyries beat this team in Game 7 of the WNBA Finals.","Who is the Atlanta Dream?"]],[
+["Rory McIlroy won the 2026 Masters at this Georgia golf club.","What is Augusta National?"],
+["Michigan won the 2026 men's title at this Indianapolis stadium.","What is Lucas Oil Stadium?"],
+["This jockey rode Golden Tempo to his first Kentucky Derby win.","Who is Jose Ortiz?"],
+["This head coach led Indiana to a perfect 16–0 season.","Who is Curt Cignetti?"],
+["This Valkyries forward was WNBA Finals MVP after scoring 30 in Game 7.","Who is Gabby Williams?"]]],
+tech26:[[
+["In April 2026, this NASA mission flew four astronauts around the Moon.","What is Artemis II?"],
+["Led by Jensen Huang, this AI chip giant was one of 2026's biggest tech stories.","What is Nvidia?"],
+["Artemis II blasted off from this NASA launch site in Florida.","What is Kennedy Space Center?"],
+["This Artemis II astronaut became the first Canadian to travel around the Moon.","Who is Jeremy Hansen?"],
+["This former Apple designer is building OpenAI's first device, now delayed to 2027.","Who is Jony Ive?"]],[
+["Samsung's 2026 flagship phone line.","What is the Galaxy S26?"],
+["AI data centers caused a 2026 shortage of this computer part, raising prices on phones and PCs.","What is memory?"],
+["The iPhone 18 Pro runs on this Apple chip, built on a 2-nanometer process.","What is the A20 Pro?"],
+["This Artemis II astronaut became the first woman to fly around the Moon.","Who is Christina Koch?"],
+["The pilot of Artemis II, he became the first Black astronaut to fly around the Moon.","Who is Victor Glover?"]],[
+["OpenAI's popular AI chatbot.","What is ChatGPT?"],
+["In 2026, Google agreed to a $1 billion settlement over this AI assistant.","What is Gemini?"],
+["This leather-jacket-wearing CEO leads Nvidia.","Who is Jensen Huang?"],
+["SpaceX ended merger talks in December 2026 with this Elon Musk car company.","What is Tesla?"],
+["This NASA astronaut commanded Artemis II.","Who is Reid Wiseman?"]]],
+color:[[
+["Mixing red and white makes this color.","What is pink?"],
+["Colors opposite each other on the color wheel, like red and green, are called this.","What are complementary colors?"],
+["This company's numbered color system is the standard sign shops use to match brand colors.","What is Pantone?"],
+["A color made lighter by adding white is called this.","What is a tint?"],
+["Pantone's 2025 Color of the Year was this chocolatey brown named after a dessert.","What is Mocha Mousse?"]],[
+["The hex code #FFFFFF stands for this color.","What is white?"],
+["A color made darker by adding black is called this.","What is a shade?"],
+["Black, white and gray are called this kind of color.","What are neutral colors?"],
+["Colors that sit side by side on the wheel, like blue and green, are called this.","What are analogous colors?"],
+["Pantone's 2024 Color of the Year was this soft, fuzzy peach.","What is Peach Fuzz?"]],[
+["Reds, oranges and yellows are called this kind of colors.","What are warm colors?"],
+["This word means the pure color itself, like red or blue.","What is hue?"],
+["This word means how intense or vivid a color is.","What is saturation?"],
+["In CMYK printing, the C stands for this color.","What is cyan?"],
+["Pantone's 2023 Color of the Year was this bold pinkish red.","What is Viva Magenta?"]]],
+signs:[[
+["These folding signs sit on sidewalks outside businesses.","What are A-frame signs?"],
+["This low sign sits on a solid base at the ground near a business entrance.","What is a monument sign?"],
+["These wire stands hold yard signs in the ground.","What are H-stakes?"],
+["This brand of aluminum composite panel, with a plastic core, is a favorite for rigid outdoor signs.","What is Dibond?"],
+["Signs that help people find their way around a building make up this kind of signage.","What is wayfinding?"]],[
+["This large printed vinyl or fabric sign is hung by its grommets.","What is a banner?"],
+["These metal rings reinforce the holes in a banner.","What are grommets?"],
+["This lightweight board with a foam center is a go-to for indoor signs and displays.","What is foam board?"],
+["This clear plastic, often sold as Plexiglas, is used for premium office signs.","What is acrylic?"],
+["These signs stick straight out from a building wall so people on the sidewalk can see them.","What are blade signs?"]],[
+["These temporary signs pop up in lawns during election season.","What are yard signs?"],
+["This glowing gas gives classic tube signs their reddish-orange light.","What is neon?"],
+["These lighted signs have a box frame with a translucent face.","What are cabinet signs?"],
+["ADA signs need raised letters of this kind, so they can be read by touch.","What is tactile?"],
+["Reverse channel letters lit from behind create this glowing outline on the wall.","What is a halo?"]]],
+road:[[
+["Speed limit signs use these two colors.","What are black and white?"],
+["Interstate highway signs come in this red, white and blue shape.","What is a shield?"],
+["The white X-shaped sign at a railroad crossing is called this.","What is a crossbuck?"],
+["Signs for gas, food and lodging along the highway are this color.","What is blue?"],
+["This federal manual sets the standards for every U.S. road sign.","What is the MUTCD?"]],[
+["Texas's “Don't Mess with Texas” signs fight this.","What is littering?"],
+["Small numbered signs along the highway, also called mile markers.","What are mileposts?"],
+["Railroad advance warning signs are this round shape.","What is a circle?"],
+["The only sign shaped like a sideways pennant warns of this.","What is a no-passing zone?"],
+["This property makes road signs shine back at your headlights at night.","What is retroreflectivity?"]],[
+["A blue sign with a big white H points drivers here.","What is a hospital?"],
+["A sign with a curving arrow and a red slash bans this maneuver.","What is a U-turn?"],
+["Yellow diamond-shaped signs give this kind of message.","What is a warning?"],
+["Rectangular white signs, like speed limits, are this kind of sign.","What are regulatory signs?"],
+["On Texas FM road signs, FM stands for this.","What is Farm to Market?"]]],
+type:[[
+["This slanted text style is often used for emphasis.","What is italic?"],
+["This classic serif font was the default in Microsoft Word for years.","What is Times New Roman?"],
+["Text that begins “Lorem ipsum” is this kind of dummy text.","What is placeholder text?"],
+["This sans-serif font replaced Calibri as Microsoft Office's default.","What is Aptos?"],
+["Adjusting the spacing evenly across a whole word or line is called this.","What is tracking?"]],[
+["Fonts like Arial, without little feet on the letters, are called this.","What is sans serif?"],
+["Letters sit on this invisible line.","What is the baseline?"],
+["The part of a letter like “p” or “g” that drops below the line.","What is a descender?"],
+["This geometric font was used on the plaque Apollo 11 left on the Moon.","What is Futura?"],
+["This unit of type size equals 1/72 of an inch.","What is a point?"]],[
+["Flowing fonts that look like handwriting are called this.","What are script fonts?"],
+["Pressing Ctrl+B makes text this.","What is bold?"],
+["Fonts full of pictures and symbols instead of letters are called this.","What are dingbats?"],
+["The enclosed empty space inside letters like O and P is called this.","What is a counter?"],
+["This screen-friendly serif font by Matthew Carter shares its name with a U.S. state.","What is Georgia?"]]],
+logo:[[
+["This soda's red-and-white script logo is one of the most recognized in the world.","What is Coca-Cola?"],
+["A twin-tailed mermaid is the logo of this coffee chain.","What is Starbucks?"],
+["This car company's logo is four interlocking rings.","What is Audi?"],
+["There's a hidden arrow between the E and the x in this shipping company's logo.","What is FedEx?"],
+["In 2023, the Twitter bird logo was replaced by this single letter.","What is X?"]],[
+["This social network's logo was a little blue bird named Larry.","What is Twitter?"],
+["Its slogan was “Have it your way.”","What is Burger King?"],
+["A little green crocodile is the logo of this polo-shirt brand.","What is Lacoste?"],
+["This beauty brand's slogan is “Because you're worth it.”","What is L'Oréal?"],
+["This credit card's slogan was “Don't leave home without it.”","What is American Express?"]],[
+["“Red Bull gives you…” these.","What are wings?"],
+["This Texas road-trip stop's logo is a smiling beaver.","What is Buc-ee's?"],
+["This German carmaker calls its cars “The Ultimate Driving Machine.”","What is BMW?"],
+["Snap, Crackle and Pop are the mascots of this cereal.","What is Rice Krispies?"],
+["“Like a good neighbor, ___ is there.”","What is State Farm?"]]],
+tx:[[
+["This beach island off Port Isabel is a spring break favorite.","What is South Padre Island?"],
+["This blue wildflower is the Texas state flower.","What is the bluebonnet?"],
+["Brownsville's big annual fiesta celebrating the friendship of two countries.","What is Charro Days?"],
+["This Hidalgo County city is known as the City of Palms.","What is McAllen?"],
+["The first major battle of the Mexican-American War was fought in 1846 at this site near Brownsville.","What is Palo Alto?"]],[
+["This long-horned cattle breed is a Texas icon and UT's mascot.","What is the Texas Longhorn?"],
+["The Texas state motto is this one word, which is also where the name “Texas” comes from.","What is friendship?"],
+["Brownsville's sister city across the river.","What is Matamoros?"],
+["Hidalgo and Cameron counties border this Mexican state.","What is Tamaulipas?"],
+["The six flags over Texas are Spain, France, Mexico, the Republic of Texas, the United States and this.","What is the Confederacy?"]],[
+["Texas is the second-largest state; this one is first.","What is Alaska?"],
+["This spiky “horny toad” is the Texas state reptile.","What is the Texas horned lizard?"],
+["This RGV city calls itself the Tip of Texas.","What is Brownsville?"],
+["The Rio Grande Valley isn't a true valley; it's this river landform.","What is a delta?"],
+["Texas won its independence at this 1836 battle that lasted about 18 minutes.","What is San Jacinto?"]]],
+hol:[[
+["Ebenezer Scrooge's famous two-word grumble.","What is “Bah, humbug”?"],
+["This Jewish festival of lights lasts eight nights.","What is Hanukkah?"],
+["On the fifth day of Christmas, my true love gave to me these.","What are five golden rings?"],
+["This Russian composer wrote the music for The Nutcracker.","Who is Tchaikovsky?"],
+["Rosca de Reyes is eaten on this January 6 holiday.","What is Three Kings Day?"]],[
+["Couples are supposed to kiss when they stand under this plant.","What is mistletoe?"],
+["This creamy holiday drink is made with eggs, milk, sugar and nutmeg.","What is eggnog?"],
+["Santa's reindeer list ends with Donner and this one.","Who is Blitzen?"],
+["This Kwanzaa candle holder holds seven candles.","What is a kinara?"],
+["This warm Mexican drink is thickened with corn masa and served with tamales.","What is atole?"]],[
+["This scout elf reports back to Santa every night.","What is the Elf on the Shelf?"],
+["This author wrote A Christmas Carol in 1843.","Who is Charles Dickens?"],
+["Kids play with this four-sided spinning top during Hanukkah.","What is a dreidel?"],
+["These crispy fried dough rounds dusted with cinnamon sugar are a Mexican holiday treat.","What are buñuelos?"],
+["The classic posada piñata has this many points, one for each deadly sin.","What is seven?"]]],
+food:[[
+["This Italian dish stacks pasta sheets with sauce and cheese.","What is lasagna?"],
+["Pesto's main herb.","What is basil?"],
+["Sushi rolls are wrapped in this seaweed.","What is nori?"],
+["Pho, a noodle soup, comes from this country.","What is Vietnam?"],
+["Hummus gets its nutty flavor from this sesame paste.","What is tahini?"]],[
+["Sushi rice is seasoned with sugar, salt and this.","What is vinegar?"],
+["Pizza Margherita was created in this Italian city.","What is Naples?"],
+["This spice comes from the inner bark of a tree.","What is cinnamon?"],
+["Paella comes from this Spanish city.","What is Valencia?"],
+["Most of the world's vanilla comes from this island nation off Africa.","What is Madagascar?"]],[
+["Ketchup's main ingredient.","What is the tomato?"],
+["This spicy green paste is served with sushi.","What is wasabi?"],
+["Ceviche “cooks” raw fish in the juice of this citrus fruit.","What is lime?"],
+["Tiramisu is made with coffee, ladyfingers and this Italian cheese.","What is mascarpone?"],
+["Poutine comes from this Canadian province.","What is Quebec?"]]],
+esp:[[
+["“Hola” means this.","What is hello?"],
+["“Pájaro” is this animal.","What is a bird?"],
+["“Biblioteca” is this place full of books.","What is a library?"],
+["“Embarazada” looks like “embarrassed” but means this.","What is pregnant?"],
+["“Sobremesa” is the time spent doing this after a meal.","What is chatting at the table?"]],[
+["“Leche” is this drink.","What is milk?"],
+["“Morado” is this color.","What is purple?"],
+["“Lunes” is this day of the week.","What is Monday?"],
+["“Ventana” is this part of a house.","What is a window?"],
+["In Mexico, saying “¿Mande?” politely means this.","What is “pardon me”?"]],[
+["“Adiós” means this.","What is goodbye?"],
+["“Cerveza” is this drink.","What is beer?"],
+["“Mariposa” is this winged insect.","What is a butterfly?"],
+["“Ahorita” can mean right now, or this.","What is later?"],
+["Calling someone “fresa” means they're this kind of person.","What is preppy (stuck-up)?"]]],
+txfood:[[
+["This snack pairing is the official Texas state snack.","What are chips and salsa?"],
+["This bright red soda from Waco has a bubblegum-like taste.","What is Big Red?"],
+["This Austin barbecue joint, run by Aaron, is famous for its long lines.","What is Franklin Barbecue?"],
+["Kolaches came to Texas with immigrants from this modern-day country.","What is the Czech Republic?"],
+["Migas are scrambled eggs cooked with strips of this.","What are tortillas?"]],[
+["These rolled tortillas are covered in sauce and cheese.","What are enchiladas?"],
+["This nutty pie is made from the Texas state tree's nuts.","What is pecan pie?"],
+["This breaded steak covered in cream gravy is a Texas diner classic.","What is chicken-fried steak?"],
+["Blue Bell Ice Cream comes from this small Texas town.","What is Brenham?"],
+["This sweet Mexican bread is shaped like a seashell.","What is a concha?"]],[
+["This melted cheese dip is a Tex-Mex staple.","What is queso?"],
+["Elote is this vegetable, served on the cob or in a cup.","What is corn?"],
+["Texas sheet cake is this flavor.","What is chocolate?"],
+["Menudo, a weekend soup, is made with this.","What is tripe?"],
+["This Austin-born taco chain is known for its “damn good” tacos and queso.","What is Torchy's Tacos?"]]],
+xmovie:[[
+["Kevin McCallister gets left behind in this movie.","What is Home Alone?"],
+["Tim Allen becomes Santa in this 1994 movie.","What is The Santa Clause?"],
+["In The Polar Express, the boy's first gift of Christmas is this.","What is a bell?"],
+["Buddy's dad in Elf works in this famous New York skyscraper.","What is the Empire State Building?"],
+["George Bailey's guardian angel in It's a Wonderful Life.","Who is Clarence?"]],[
+["“Santa! I know him!” is a line from this 2003 movie.","What is Elf?"],
+["In A Christmas Story, Ralphie's dad wins this “major award.”","What is a leg lamp?"],
+["The Grinch's loyal little dog.","Who is Max?"],
+["The burglars in Home Alone call themselves this.","What are the Wet Bandits?"],
+["Kermit the Frog plays this role in The Muppet Christmas Carol.","Who is Bob Cratchit?"]],[
+["Kevin checks into this fancy New York hotel in Home Alone 2.","What is the Plaza Hotel?"],
+["Chevy Chase covers his house in 25,000 lights as this family man.","Who is Clark Griswold?"],
+["Jim Carrey voiced Scrooge in this 2009 animated movie.","What is A Christmas Carol?"],
+["Miracle on 34th Street centers on this department store.","What is Macy's?"],
+["The lazy postman who befriends Santa in the 2019 animated movie Klaus.","Who is Jesper?"]]],
+office:[[
+["Microsoft's spreadsheet program.","What is Excel?"],
+["PTO stands for this.","What is paid time off?"],
+["Michael Scott drinks from a “World's Best Boss” one of these.","What is a mug?"],
+["Dwight Schrute runs this beet farm, also a bed-and-breakfast.","What is Schrute Farms?"],
+["This 1999 comedy features a red Swingline stapler.","What is Office Space?"]],[
+["FYI stands for this.","What is for your information?"],
+["Ctrl+Z does this.","What is undo?"],
+["The Office (US) is set in this Pennsylvania city.","What is Scranton?"],
+["A standard U.S. business card is this many inches.","What is 3.5 by 2?"],
+["This urgent-vs-important task grid is named after a president.","What is the Eisenhower Matrix?"]],[
+["OOO in an email signature means this.","What is out of office?"],
+["The C in CEO stands for this.","What is chief?"],
+["Standard U.S. paper, 8.5 by 11 inches, is called this size.","What is letter?"],
+["Jim pranked Dwight by putting his stapler in this wobbly dessert.","What is Jell-O?"],
+["A P&L report stands for this.","What is profit and loss?"]]],
+sci:[[
+["H2O is better known as this.","What is water?"],
+["This force keeps our feet on the ground.","What is gravity?"],
+["The element with the symbol Fe.","What is iron?"],
+["The center of an atom.","What is the nucleus?"],
+["Light travels about this many miles per second.","What is 186,000?"]],[
+["Plants make food from sunlight through this process.","What is photosynthesis?"],
+["This scientist came up with the theory of relativity.","Who is Albert Einstein?"],
+["Known as the powerhouse of the cell.","What are mitochondria?"],
+["The element with the symbol Na.","What is sodium?"],
+["Pure water has this pH.","What is 7?"]],[
+["Water boils at this temperature in Celsius.","What is 100 degrees?"],
+["This layer in the atmosphere blocks much of the Sun's UV rays.","What is the ozone layer?"],
+["Charles Darwin explained how species change over time with this theory.","What is evolution?"],
+["The most abundant element in the universe.","What is hydrogen?"],
+["This unit measures electrical resistance.","What is the ohm?"]]],
+geo:[[
+["The largest river in South America.","What is the Amazon?"],
+["The largest country by area.","What is Russia?"],
+["The continent with no countries.","What is Antarctica?"],
+["Mount Everest sits on the border of China and this country.","What is Nepal?"],
+["The capital of Brazil.","What is Brasília?"]],[
+["The smallest continent.","What is Australia?"],
+["The largest hot desert in the world.","What is the Sahara?"],
+["The tallest mountain in Africa.","What is Kilimanjaro?"],
+["This strait separates Spain from Morocco.","What is the Strait of Gibraltar?"],
+["Lake Titicaca sits between Peru and this country.","What is Bolivia?"]],[
+["The capital of Japan.","What is Tokyo?"],
+["The most populous U.S. state.","What is California?"],
+["The capital of Iceland.","What is Reykjavík?"],
+["The Great Barrier Reef lies off this Australian state.","What is Queensland?"],
+["This landlocked country borders Argentina, Bolivia and Brazil.","What is Paraguay?"]]],
+throw:[[
+["AOL's famous greeting: “You've got ___!”","What is mail?"],
+["This 1997 movie about a doomed ship was the biggest film ever at the time.","What is Titanic?"],
+["Justin Timberlake started out in this boy band.","What is *NSYNC?"],
+["This Nokia phone game had you guide a growing line.","What is Snake?"],
+["This music-sharing service was sued by Metallica in 2000.","What is Napster?"]],[
+["This 1996 dance song swept every wedding and school dance.","What is the Macarena?"],
+["The Spice Girls were Scary, Sporty, Baby, Ginger and this one.","Who is Posh?"],
+["Central Perk was the coffee shop on this TV show.","What is Friends?"],
+["Everyone's first friend on MySpace.","Who is Tom?"],
+["This thin flip phone from Motorola was a mid-2000s must-have.","What is the Razr?"]],[
+["Ty made these collectible beanbag animals.","What are Beanie Babies?"],
+["This furry talking toy was the 1998 holiday craze.","What is a Furby?"],
+["Apple's 2001 music player promised 1,000 songs in your pocket.","What is the iPod?"],
+["Hilary Duff played this Disney Channel character.","Who is Lizzie McGuire?"],
+["“Red pill or blue pill?” comes from this 1999 film.","What is The Matrix?"]]],
+tech:[[
+["Short for application, it's what you download on your phone.","What is an app?"],
+["CPU stands for this.","What is the central processing unit?"],
+["USB stands for Universal Serial ___.","What is Bus?"],
+["1,024 megabytes make one of these.","What is a gigabyte?"],
+["HTML stands for this.","What is HyperText Markup Language?"]],[
+["Fake emails that try to steal your password are called this.","What is phishing?"],
+["Short for malicious software.","What is malware?"],
+["This search engine's name comes from a misspelling of a huge number.","What is Google?"],
+["RAM stands for this.","What is random access memory?"],
+["This programming language shares its name with an Indonesian island famous for coffee.","What is Java?"]],[
+["This company makes the Galaxy phone line.","What is Samsung?"],
+["Apple's cloud storage service.","What is iCloud?"],
+["QR in QR code stands for this.","What is Quick Response?"],
+["In an email address, the part after the @ sign is called this.","What is the domain?"],
+["Bluetooth is named after a king of this country.","What is Denmark?"]]],
+ani:[[
+["The tallest animal in the world.","What is the giraffe?"],
+["The only bird that can fly backward.","What is the hummingbird?"],
+["A group of crows is called this.","What is a murder?"],
+["The platypus is one of the only mammals that does this.","What is lay eggs?"],
+["The Texas horned lizard can squirt this from its eyes.","What is blood?"]],[
+["The largest land animal.","What is the African elephant?"],
+["Every zebra's stripes are unique, like these on humans.","What are fingerprints?"],
+["This bird can turn its head about 270 degrees.","What is the owl?"],
+["A group of owls is called this.","What is a parliament?"],
+["A group of flamingos is called this.","What is a flamboyance?"]],[
+["This black-and-white bear eats bamboo.","What is the giant panda?"],
+["A camel's hump stores this.","What is fat?"],
+["Animals that are active at night are called this.","What is nocturnal?"],
+["The fastest bird, diving at over 200 mph.","What is the peregrine falcon?"],
+["A shrimp's heart is in this body part.","What is the head?"]]],
+quote:[[
+["Buzz Lightyear's catchphrase, “To infinity and beyond!”, comes from this movie.","What is Toy Story?"],
+["This villain asks, “Why so serious?”","Who is the Joker?"],
+["“Show me the money!” comes from this movie.","What is Jerry Maguire?"],
+["“Here's looking at you, kid.”","What is Casablanca?"],
+["“You can't handle the truth!”","What is A Few Good Men?"]],[
+["“Life is like a box of chocolates.”","What is Forrest Gump?"],
+["“I'm gonna make him an offer he can't refuse.”","What is The Godfather?"],
+["“You're gonna need a bigger boat.”","What is Jaws?"],
+["“Say hello to my little friend!”","What is Scarface?"],
+["“After all, tomorrow is another day!”","What is Gone with the Wind?"]],[
+["“Hakuna Matata” comes from this Disney movie.","What is The Lion King?"],
+["“I feel the need—the need for speed!”","What is Top Gun?"],
+["“Wax on, wax off.”","What is The Karate Kid?"],
+["“Nobody puts Baby in a corner.”","What is Dirty Dancing?"],
+["“What we've got here is failure to communicate.”","What is Cool Hand Luke?"]]],
+pixar:[[
+["Lightning McQueen races in this Pixar movie.","What is Cars?"],
+["Carl's house flies away tied to thousands of these in Up.","What are balloons?"],
+["Nemo's worried dad.","Who is Marlin?"],
+["Monsters, Inc. powers its city by collecting these from kids.","What are screams?"],
+["WALL-E falls for this sleek robot.","Who is EVE?"]],[
+["Simba's evil uncle.","Who is Scar?"],
+["Moana's shape-shifting demigod friend.","Who is Maui?"],
+["Rapunzel's chameleon sidekick.","Who is Pascal?"],
+["In Encanto, “We don't talk about” him.","Who is Bruno?"],
+["Pixar's hopping desk lamp is named this.","What is Luxo Jr.?"]],[
+["Elsa's younger sister.","Who is Anna?"],
+["The boy in Coco who dreams of being a musician.","Who is Miguel?"],
+["The Incredibles' tiny, no-capes fashion designer.","Who is Edna Mode?"],
+["Riley's cotton-candy imaginary friend in Inside Out.","Who is Bing Bong?"],
+["Pixar's headquarters are in this California city.","What is Emeryville?"]]],
+legend:[[
+["This “Material Girl” is called the Queen of Pop.","Who is Madonna?"],
+["Known as the Queen of Soul.","Who is Aretha Franklin?"],
+["This band recorded “Bohemian Rhapsody.”","What is Queen?"],
+["Known as the Man in Black.","Who is Johnny Cash?"],
+["This Dallas-born blues guitarist recorded “Pride and Joy.”","Who is Stevie Ray Vaughan?"]],[
+["The lead singer of the Rolling Stones.","Who is Mick Jagger?"],
+["Bob Marley made this music genre famous worldwide.","What is reggae?"],
+["Whitney Houston's huge ballad from The Bodyguard.","What is “I Will Always Love You”?"],
+["Buddy Holly was from this West Texas city.","What is Lubbock?"],
+["Vicente Fernández was lovingly known by this nickname.","What is Chente?"]],[
+["Known as The Boss.","Who is Bruce Springsteen?"],
+["Prince's 1984 album and movie.","What is Purple Rain?"],
+["Known as El Divo de Juárez.","Who is Juan Gabriel?"],
+["Diana Ross first found fame with this Motown group.","Who are the Supremes?"],
+["Janis Joplin grew up in this Gulf Coast Texas town.","What is Port Arthur?"]]],
+hero:[[
+["Batman protects this city.","What is Gotham City?"],
+["Superman's big weakness.","What is kryptonite?"],
+["The Flash's real name is Barry this.","What is Allen?"],
+["Wonder Woman's home island.","What is Themyscira?"],
+["Aquaman's real name.","Who is Arthur Curry?"]],[
+["Batman's loyal butler.","Who is Alfred?"],
+["Clark Kent works as this.","What is a newspaper reporter?"],
+["Green Lantern's ring is powered by this.","What is willpower?"],
+["The first Robin's real name.","Who is Dick Grayson?"],
+["Superman's creators were two teens from this Ohio city.","What is Cleveland?"]],[
+["Professor X's team of mutants.","Who are the X-Men?"],
+["Supergirl is this hero's cousin.","Who is Superman?"],
+["Wolverine's claws are coated in this metal.","What is adamantium?"],
+["When he isn't Daredevil, Matt Murdock works as this.","What is a lawyer?"],
+["Billy Batson says this word to become a hero.","What is Shazam?"]]],
+space:[[
+["Our home galaxy.","What is the Milky Way?"],
+["Our solar system has this many planets.","What is eight?"],
+["The first American woman in space.","Who is Sally Ride?"],
+["Pluto was reclassified as this in 2006.","What is a dwarf planet?"],
+["Halley's Comet comes back about every this many years.","What is 76?"]],[
+["These icy “dirty snowballs” grow glowing tails near the Sun.","What are comets?"],
+["NASA's giant golden-mirrored telescope launched in 2021.","What is the James Webb Space Telescope?"],
+["This Soviet cosmonaut was the first person in space.","Who is Yuri Gagarin?"],
+["This planet spins tipped on its side.","What is Uranus?"],
+["Sunlight takes about this long to reach Earth.","What is 8 minutes?"]],[
+["Astronauts live aboard this orbiting lab, called the ISS.","What is the International Space Station?"],
+["Saturn's largest moon.","What is Titan?"],
+["The Big Dipper is part of this constellation.","What is Ursa Major?"],
+["Apollo 11's lunar module had this bird's name.","What is the Eagle?"],
+["The largest volcano in the solar system, on Mars.","What is Olympus Mons?"]]],
+body:[[
+["You breathe with these organs.","What are the lungs?"],
+["These organs filter your blood to make urine.","What are the kidneys?"],
+["Most adults have this many teeth.","What is 32?"],
+["The kneecap's real name.","What is the patella?"],
+["The “funny bone” is really this nerve.","What is the ulnar nerve?"]],[
+["You smell with this.","What is the nose?"],
+["The largest internal organ.","What is the liver?"],
+["The human heart has this many chambers.","What is four?"],
+["The strongest muscle for its weight works this body part.","What is the jaw?"],
+["Tiny fingerlike bumps that line the small intestine.","What are villi?"]],[
+["The colored part of your eye.","What is the iris?"],
+["This tube carries food from your mouth to your stomach.","What is the esophagus?"],
+["The Adam's apple is part of this voice organ.","What is the larynx?"],
+["This organ makes insulin.","What is the pancreas?"],
+["The hyoid in your neck is the only bone not connected to this.","What is another bone?"]]],
+land:[[
+["The famous clock tower in London.","What is Big Ben?"],
+["Gladiators fought in this ancient Roman arena.","What is the Colosseum?"],
+["This statue with open arms overlooks Rio de Janeiro.","What is Christ the Redeemer?"],
+["This huge temple complex in Cambodia.","What is Angkor Wat?"],
+["Easter Island's giant stone heads are called this.","What are moai?"]],[
+["Four presidents are carved into this South Dakota mountain.","What is Mount Rushmore?"],
+["This white marble mausoleum is in Agra, India.","What is the Taj Mahal?"],
+["This Australian building has sail-shaped roofs.","What is the Sydney Opera House?"],
+["This “rose-red city” in Jordan is carved into cliffs.","What is Petra?"],
+["Chichén Itzá's big step pyramid goes by this Spanish name.","What is El Castillo?"]],[
+["San Francisco's famous red-orange bridge.","What is the Golden Gate Bridge?"],
+["This prehistoric stone circle stands in England.","What is Stonehenge?"],
+["This colorful onion-domed church is on Moscow's Red Square.","What is St. Basil's Cathedral?"],
+["Gaudí's unfinished basilica in Barcelona.","What is the Sagrada Família?"],
+["The Hollywood sign originally spelled out this.","What is Hollywoodland?"]]],
+games:[[
+["Yell this when you're down to one card.","What is Uno?"],
+["In this game, you guess “Colonel Mustard in the library with the candlestick.”","What is Clue?"],
+["This word game has letter tiles worth points.","What is Scrabble?"],
+["This chess piece only moves diagonally.","What is the bishop?"],
+["Monopoly's most expensive property.","What is Boardwalk?"]],[
+["Pull blocks from this wooden tower without knocking it over.","What is Jenga?"],
+["This Mexican picture-card game is like bingo.","What is Lotería?"],
+["Call out coordinates to sink ships in this game.","What is Battleship?"],
+["A chessboard has this many squares.","What is 64?"],
+["In Scrabble, Q and Z are each worth this many points.","What is 10?"]],[
+["You guess what your teammate is drawing in this game.","What is Pictionary?"],
+["The patient in the game Operation.","Who is Cavity Sam?"],
+["Trivial Pursuit wedges fill this round piece.","What is the pie?"],
+["Catan players collect wood, brick, sheep, wheat and this.","What is ore?"],
+["A double-six set of dominoes has this many tiles.","What is 28?"]]],
+cars:[[
+["Chevrolet's classic American sports car.","What is the Corvette?"],
+["Toyota's famous hybrid car.","What is the Prius?"],
+["Tesla's angular stainless-steel pickup.","What is the Cybertruck?"],
+["Porsche is based in this German city.","What is Stuttgart?"],
+["The first Indianapolis 500 was held in this year.","What is 1911?"]],[
+["This Japanese brand makes the Civic and Accord.","What is Honda?"],
+["Ford's best-selling pickup.","What is the F-150?"],
+["Doc Brown's time machine car in Back to the Future.","What is the DeLorean?"],
+["Lamborghini's logo is this charging animal.","What is a bull?"],
+["Jeep, Ram and Dodge are all owned by this company.","What is Stellantis?"]],[
+["The Tundra pickup is built in San Antonio by this company.","What is Toyota?"],
+["The Daytona 500 is held in this state.","What is Florida?"],
+["GM's Arlington, Texas plant builds this big Chevy SUV.","What is the Tahoe?"],
+["This Italian carmaker's logo is a trident.","What is Maserati?"],
+["Mercedes-Benz's three-pointed star stands for land, sea and this.","What is air?"]]],
+arcade:[[
+["Arcade games ran on these coins.","What are quarters?"],
+["In Asteroids, you fly through this.","What is outer space?"],
+["In Frogger, you hop across a road and then this.","What is a river?"],
+["The Street Fighter hero who throws a Hadouken.","Who is Ryu?"],
+["This man founded Atari.","Who is Nolan Bushnell?"]],[
+["You stomp on arrows to the beat in this game.","What is Dance Dance Revolution?"],
+["Golden Tee is an arcade game of this sport.","What is golf?"],
+["Mortal Kombat's gruesome finishing moves.","What are Fatalities?"],
+["In the original Donkey Kong, Mario was called this.","Who is Jumpman?"],
+["In Ms. Pac-Man, this orange ghost replaced Clyde.","Who is Sue?"]],[
+["You bop these with a mallet in a classic arcade game.","What are moles?"],
+["This Galaxian sequel lets enemies capture your ship with a tractor beam.","What is Galaga?"],
+["“Up, Up, Down, Down, Left, Right, Left, Right, B, A” is this famous cheat.","What is the Konami Code?"],
+["Pac-Man's original name in Japan.","What is Puck Man?"],
+["The highest possible score in Pac-Man.","What is 3,333,360?"]]],
+poke:[[
+["Trainers catch Pokémon in these.","What are Poké Balls?"],
+["Mario's green dinosaur friend.","Who is Yoshi?"],
+["Ash's last name.","What is Ketchum?"],
+["The Legend of Zelda's main villain.","Who is Ganon?"],
+["Charmander evolves into this.","What is Charmeleon?"]],[
+["The princess Mario rescues.","Who is Peach?"],
+["This giant sleepy Pokémon blocks the road.","What is Snorlax?"],
+["Pikachu evolves into this.","What is Raichu?"],
+["The original Pokémon games had this many Pokémon.","What is 151?"],
+["Bowser is king of these turtle-like creatures.","What are the Koopas?"]],[
+["Mario's greedy rival in yellow and purple.","Who is Wario?"],
+["He gives Ash his first Pokémon.","Who is Professor Oak?"],
+["Animal Crossing's raccoon businessman.","Who is Tom Nook?"],
+["Nintendo started in 1889 by making these.","What are playing cards?"],
+["Pokémon No. 1 in the Pokédex.","What is Bulbasaur?"]]],
+modgame:[[
+["Call of ___ is a top-selling shooter series.","What is Duty?"],
+["Nintendo's racing series whose 2025 entry is called World.","What is Mario Kart?"],
+["Jellybean-shaped players race through obstacle courses in this party game.","What is Fall Guys?"],
+["This free anime-style open-world game is set in Teyvat.","What is Genshin Impact?"],
+["The 2023 sequel to Breath of the Wild has this subtitle.","What is Tears of the Kingdom?"]],[
+["EA's yearly football video game.","What is Madden NFL?"],
+["Animal Crossing's 2020 hit is New ___.","What is Horizons?"],
+["Farm, fish and make friends in Pelican Town in this indie hit.","What is Stardew Valley?"],
+["The long-awaited Hollow Knight sequel, released in 2025.","What is Silksong?"],
+["The angry Spartan hero of God of War.","Who is Kratos?"]],[
+["Gamers stream on this purple-logo site.","What is Twitch?"],
+["This company makes the Xbox.","What is Microsoft?"],
+["Pokémon GO blends the game with real camera views using this tech.","What is augmented reality?"],
+["Baldur's Gate 3 is based on this tabletop game.","What is Dungeons & Dragons?"],
+["The Japanese developer of Elden Ring.","What is FromSoftware?"]]],
+paint:[[
+["Van Gogh's swirling night sky over a village.","What is The Starry Night?"],
+["Grant Wood's painting of a farmer holding a pitchfork.","What is American Gothic?"],
+["Botticelli's goddess arrives on a giant seashell in this painting.","What is The Birth of Venus?"],
+["Picasso's huge black-and-white painting protesting war.","What is Guernica?"],
+["Seurat painted Parisians relaxing on this island using tiny dots.","What is La Grande Jatte?"]],[
+["Leonardo da Vinci's mural of Jesus's final meal.","What is The Last Supper?"],
+["Monet painted his pond and these flowers about 250 times.","What are Water Lilies?"],
+["Hokusai's famous Japanese print of a towering wave.","What is The Great Wave off Kanagawa?"],
+["Edward Hopper's painting of a lonely late-night diner.","What is Nighthawks?"],
+["Whistler's Mother is officially titled “Arrangement in Grey and” this.","What is Black?"]],[
+["Andy Warhol painted cans of this brand of soup.","What is Campbell's?"],
+["Michelangelo's marble statue of the young giant-slayer.","What is David?"],
+["Gustav Klimt's golden painting of an embracing couple.","What is The Kiss?"],
+["Rembrandt's big painting of a city militia, nicknamed for the dark varnish.","What is The Night Watch?"],
+["Velázquez's painting of a Spanish princess and her maids.","What is Las Meninas?"]]],
+artist:[[
+["This Dutch painter cut off part of his own ear.","Who is Vincent van Gogh?"],
+["This Mexican muralist was married to Frida Kahlo.","Who is Diego Rivera?"],
+["This surrealist was famous for his curled-up mustache.","Who is Salvador Dalí?"],
+["Georgia O'Keeffe painted giant flowers and these sun-bleached desert finds.","What are animal skulls?"],
+["This pop artist painted comic-book scenes with Ben-Day dots.","Who is Roy Lichtenstein?"]],[
+["This Renaissance genius painted the Mona Lisa.","Who is Leonardo da Vinci?"],
+["This anonymous street artist shredded his own painting right after it sold at auction.","Who is Banksy?"],
+["This French artist is famous for painting ballet dancers.","Who is Edgar Degas?"],
+["This Japanese artist is known for polka dots and mirrored infinity rooms.","Who is Yayoi Kusama?"],
+["This 1980s artist drew radiant babies and dancing figures in bold lines.","Who is Keith Haring?"]],[
+["Bob Ross loved painting “happy little” these.","What are trees?"],
+["The Ninja Turtle in red is named after this Renaissance painter.","Who is Raphael?"],
+["This French sculptor made The Thinker.","Who is Auguste Rodin?"],
+["Late in life, Henri Matisse made art from these.","What are paper cut-outs?"],
+["Mexico's “Los Tres Grandes” muralists are Rivera, Orozco and this artist.","Who is David Alfaro Siqueiros?"]]],
+artclass:[[
+["A picture an artist makes of themself.","What is a self-portrait?"],
+["The board painters mix their colors on.","What is a palette?"],
+["In perspective drawing, the lines meet at this.","What is the vanishing point?"],
+["Painting on fresh, wet plaster is called this.","What is fresco?"],
+["Paint laid on so thick it shows brush and knife marks is called this.","What is impasto?"]],[
+["This three-legged stand holds a canvas.","What is an easel?"],
+["Pictures made from small tiles or glass.","What is a mosaic?"],
+["Clay art fired in a kiln.","What are ceramics?"],
+["This ratio, about 1.618, shows up in art and design.","What is the golden ratio?"],
+["Shading with sets of crossing lines.","What is cross-hatching?"]],[
+["This paint is mixed with water and looks see-through.","What is watercolor?"],
+["Art made by gluing paper and scraps onto a surface.","What is a collage?"],
+["A painting of natural scenery.","What is a landscape?"],
+["Shading with lots of tiny dots.","What is stippling?"],
+["This paint, made with egg yolk, was used before oil paint caught on.","What is tempera?"]]],
+brands:[[
+["This Italian brand's logo is two interlocking G's.","What is Gucci?"],
+["Burberry is famous for this classic coat.","What is the trench coat?"],
+["This designer's high heels have bright red soles.","Who is Christian Louboutin?"],
+["This Hermès handbag is named after a British-French actress.","What is the Birkin?"],
+["This Japanese brand is known for affordable basics and HeatTech.","What is Uniqlo?"]],[
+["Dolce & this.","What is Gabbana?"],
+["This Swedish fast-fashion giant goes by two letters.","What is H&M?"],
+["This American leather goods brand's logo shows a horse-drawn carriage.","What is Coach?"],
+["Michael Kors was a judge on this fashion design reality show.","What is Project Runway?"],
+["Givenchy dressed Audrey Hepburn in this 1961 film.","What is Breakfast at Tiffany's?"]],[
+["Supreme's box logo is white letters on this color.","What is red?"],
+["Tiffany & Co.'s famous robin's-egg shade is called this.","What is Tiffany Blue?"],
+["Diane von Furstenberg introduced this tie-at-the-waist dress in 1974.","What is the wrap dress?"],
+["This Off-White founder became Louis Vuitton's menswear designer.","Who is Virgil Abloh?"],
+["This French group owns Gucci, Balenciaga and Saint Laurent.","What is Kering?"]]],
+sneak:[[
+["Nike's checkmark logo is called this.","What is the swoosh?"],
+["This rapper designed the Yeezy line.","Who is Kanye West?"],
+["This website lets sneakerheads buy and sell shoes like stocks.","What is StockX?"],
+["New Balance is headquartered in this city.","What is Boston?"],
+["Michael Jordan's first signature shoe came out in this year.","What is 1985?"]],[
+["This brand's logo is a leaping cat.","What is Puma?"],
+["Nike's cushioning line with a visible air bubble.","What is Air Max?"],
+["Sneakerheads call brand-new, never-worn shoes this.","What is deadstock?"],
+["This running brand is known for its extra-thick soles.","What is Hoka?"],
+["Crocs are made from this foam material.","What is Croslite?"]],[
+["Kicks is slang for these.","What are sneakers?"],
+["Stan Smith played this sport.","What is tennis?"],
+["Marty McFly's self-lacing shoes in Back to the Future Part II.","What is the Nike Mag?"],
+["The Air Jordan 1 in red, white and black is named after this city.","What is Chicago?"],
+["Allen Iverson's signature shoes were made by this brand.","What is Reebok?"]]],
+fashhist:[[
+["Big shoulder pads were a signature of this decade.","What are the 1980s?"],
+["Bell-bottoms and platform shoes peaked in this decade.","What are the 1970s?"],
+["Corsets were laced tight to shrink this part of the body.","What is the waist?"],
+["The bikini was named after this Pacific atoll.","What is Bikini Atoll?"],
+["This medieval shoe had an extra-long pointed toe.","What is the poulaine?"]],[
+["Poodle skirts were the rage in this decade.","What are the 1950s?"],
+["This French queen was famous for her towering powdered wigs.","Who is Marie Antoinette?"],
+["Grunge flannel came out of this city's 1990s music scene.","What is Seattle?"],
+["These stiff underskirts made Victorian dresses bell-shaped.","What are crinolines?"],
+["Baggy zoot suits were popular in this decade.","What are the 1940s?"]],[
+["This draped garment was worn by citizens of ancient Rome.","What is the toga?"],
+["Coco Chanel made this simple dark dress a wardrobe staple in the 1920s.","What is the little black dress?"],
+["Levi Strauss's riveted jeans were first made for these workers.","Who are miners?"],
+["This big ruffled collar was popular in Elizabethan England.","What is a ruff?"],
+["Silk was first made in this country, which kept the method secret for centuries.","What is China?"]]],
+ocean:[[
+["This sea creature has eight arms.","What is an octopus?"],
+["The largest fish in the sea.","What is the whale shark?"],
+["Shark skeletons are made of this instead of bone.","What is cartilage?"],
+["In seahorses, this parent carries the eggs and gives birth.","What is the father?"],
+["The deepest point in the ocean is in this trench.","What is the Mariana Trench?"]],[
+["This sea creature usually has five arms.","What is a sea star?"],
+["Humpback whales are famous for these long, haunting sounds.","What are songs?"],
+["A narwhal's “horn” is actually this.","What is a tooth?"],
+["Sea otters do this while they sleep so they don't drift apart.","What is hold hands?"],
+["The glow made by living sea creatures is called this.","What is bioluminescence?"]],[
+["This crab moves into empty shells it finds.","What is the hermit crab?"],
+["This fish puffs up like a balloon when threatened.","What is the pufferfish?"],
+["A group of whales is called this.","What is a pod?"],
+["The world's largest coral reef system.","What is the Great Barrier Reef?"],
+["Male anglerfish of some species do this to females for life.","What is fuse to them?"]]],
+babies:[[
+["A baby cat.","What is a kitten?"],
+["A baby frog.","What is a tadpole?"],
+["A baby horse.","What is a foal?"],
+["A baby eagle.","What is an eaglet?"],
+["A baby hedgehog.","What is a hoglet?"]],[
+["A baby bear.","What is a cub?"],
+["A baby pig.","What is a piglet?"],
+["A baby goose.","What is a gosling?"],
+["Baby fish are called this.","What is fry?"],
+["A baby echidna or platypus.","What is a puggle?"]],[
+["A baby dog.","What is a puppy?"],
+["A baby duck.","What is a duckling?"],
+["A baby deer.","What is a fawn?"],
+["A baby rabbit.","What is a kit?"],
+["A baby oyster.","What is spat?"]]],
+dogs:[[
+["America's most popular breed for decades, great with families.","What is the Labrador retriever?"],
+["Scooby-Doo's breed.","What is the Great Dane?"],
+["Snoopy's breed.","What is the beagle?"],
+["This fluffy breed has a blue-black tongue.","What is the chow chow?"],
+["This hairless dog from Mexico was sacred to the Aztecs.","What is the Xoloitzcuintli?"]],[
+["Nicknamed the wiener dog.","What is the dachshund?"],
+["Lassie's breed.","What is the collie?"],
+["This curly breed comes in toy, miniature and standard sizes.","What is the poodle?"],
+["Toto's breed in The Wizard of Oz.","What is the Cairn terrier?"],
+["Dogs sweat mainly through these.","What are their paw pads?"]],[
+["Police K-9 units often use this breed.","What is the German shepherd?"],
+["This British queen loved corgis.","Who is Queen Elizabeth II?"],
+["Lady from Lady and the Tramp is this breed.","What is the cocker spaniel?"],
+["Saint Bernards became famous rescuing travelers in these mountains.","What are the Alps?"],
+["The basenji doesn't bark; it does this instead.","What is yodel?"]]],
+bugs:[[
+["This beetle lights up on summer nights.","What is a firefly?"],
+["This red spotted beetle is considered lucky.","What is a ladybug?"],
+["This insect chirps by rubbing its wings together.","What is a cricket?"],
+["An insect's body has a head, a thorax and this.","What is the abdomen?"],
+["The study of insects.","What is entomology?"]],[
+["Spiders spin these.","What are webs?"],
+["A caterpillar turns into a butterfly inside this.","What is a chrysalis?"],
+["This beetle rolls animal droppings into balls.","What is the dung beetle?"],
+["Only mosquitoes of this sex bite.","What is female?"],
+["Some cicadas live underground for this many years.","What is 17?"]],[
+["This green insect holds its front legs like it's praying.","What is the praying mantis?"],
+["Termites love to eat this.","What is wood?"],
+["This tiny insect can carry many times its own weight.","What is the ant?"],
+["Honeybees do this dance to show where flowers are.","What is the waggle dance?"],
+["Tarantulas flick these at enemies.","What are hairs?"]]],
+candy:[[
+["Hershey's teardrop-shaped chocolates.","What are Kisses?"],
+["This candy bar has peanuts, caramel and nougat.","What is Snickers?"],
+["Willy Wonka's candy that never gets smaller.","What is the Everlasting Gobstopper?"],
+["This spicy tamarind candy comes in a little bar.","What is Pulparindo?"],
+["This company made Twinkies.","What is Hostess?"]],[
+["This peppermint candy is shaped like a shepherd's crook.","What is a candy cane?"],
+["Reese's Pieces got famous in this 1982 Spielberg movie.","What is E.T.?"],
+["This German company invented gummy bears.","What is Haribo?"],
+["This Mexican chili-powder candy brand makes Muecas and Gusano.","What is Lucas?"],
+["Milk Duds got their name because they couldn't make them this shape.","What is round?"]],[
+["This Easter egg is filled with gooey fondant.","What is the Cadbury Creme Egg?"],
+["This lollipop has bubble gum in the middle.","What is a Blow Pop?"],
+["This Mexican caramel is made from goat's milk.","What is cajeta?"],
+["The streetlights on this Hershey, Pennsylvania street are shaped like Kisses.","What is Chocolate Avenue?"],
+["Starburst were first sold under this name in the UK.","What are Opal Fruits?"]]],
+toons:[[
+["Bugs Bunny's famous greeting.","What is “What's up, Doc”?"],
+["Fred Flintstone's happy yell.","What is “Yabba dabba doo”?"],
+["The brave baby leader of the Rugrats.","Who is Tommy Pickles?"],
+["The extra ingredient that made the Powerpuff Girls.","What is Chemical X?"],
+["Courage the Cowardly Dog lives in the middle of this.","What is Nowhere?"]],[
+["In Tom and Jerry, Tom is this animal.","What is a cat?"],
+["Hey Arnold!'s hero has a head shaped like this.","What is a football?"],
+["Dexter's annoying ballerina sister.","Who is Dee Dee?"],
+["Ed, Edd n Eddy are always scheming to buy these.","What are jawbreakers?"],
+["The Warner siblings in Animaniacs are Yakko, Wakko and this sister.","Who is Dot?"]],[
+["Scooby-Doo will do anything for these treats.","What are Scooby Snacks?"],
+["Pinky's big-headed partner who tries to take over the world.","Who is the Brain?"],
+["The Fairly OddParents boy with fairy godparents.","Who is Timmy Turner?"],
+["Doug's best friend in the show Doug.","Who is Skeeter?"],
+["Rocko from Rocko's Modern Life is this animal.","What is a wallaby?"]]],
+ffood:[[
+["McDonald's red-haired clown.","Who is Ronald McDonald?"],
+["Chick-fil-A is closed on this day.","What is Sunday?"],
+["In-N-Out's “secret menu” way of ordering a burger.","What is Animal Style?"],
+["Sonic carhops famously served food on these.","What are roller skates?"],
+["The founder of Wendy's, named his chain after his daughter.","Who is Dave Thomas?"]],[
+["Dairy Queen's treat served upside down.","What is the Blizzard?"],
+["Panda Express's signature dish.","What is orange chicken?"],
+["Popeyes caused a frenzy in 2019 with this menu item.","What is the chicken sandwich?"],
+["Taco Bell's name for a late-night meal.","What is Fourthmeal?"],
+["Raising Cane's is named after the founder's yellow Lab, so Cane is this.","What is a dog?"]],[
+["Happy Meals come with one of these.","What is a toy?"],
+["The Baconator is from this chain.","What is Wendy's?"],
+["Arby's slogan: “We have the ___.”","What are the meats?"],
+["A Venti at Starbucks means this number in Italian.","What is twenty?"],
+["Colonel Sanders's first name.","What is Harland?"]]],
+parks:[[
+["This theme park has a Hogwarts castle in Orlando.","What is Universal?"],
+["The castle in the middle of Magic Kingdom.","What is Cinderella Castle?"],
+["SeaWorld's famous killer whale show star.","Who is Shamu?"],
+["Six Flags Over Texas is in this city.","What is Arlington?"],
+["Universal's newest Orlando park, opened in 2025.","What is Epic Universe?"]],[
+["This water ride has you float down in a hollow log.","What is a log flume?"],
+["Disneyland's roller coaster in the dark.","What is Space Mountain?"],
+["This Disney World park has a giant golf-ball-shaped sphere.","What is EPCOT?"],
+["The Haunted Mansion is home to this many happy haunts.","What is 999?"],
+["Six Flags Fiesta Texas is in this city.","What is San Antonio?"]],[
+["Disney's boat ride sings, “It's a Small ___.”","What is World?"],
+["This Pennsylvania park smells like chocolate.","What is Hersheypark?"],
+["Busch Gardens Tampa Bay is themed after this continent.","What is Africa?"],
+["Disneyland opened in this year.","What is 1955?"],
+["Kingda Ka, once the world's tallest coaster, was at this New Jersey park.","What is Six Flags Great Adventure?"]]],
+facts:[[
+["Strawberries wear their seeds on this side.","What is the outside?"],
+["Bananas grow pointing in this direction.","What is up?"],
+["Wombat poop comes out in this shape.","What is a cube?"],
+["The plastic tip on a shoelace.","What is an aglet?"],
+["This seven-letter English word has no regular vowels.","What is “rhythms”?"]],[
+["Humans share about 60% of their genes with this yellow fruit.","What is the banana?"],
+["Scotland's national animal is this mythical creature.","What is the unicorn?"],
+["Peanuts aren't nuts; they're these.","What are legumes?"],
+["Your nose and ears never stop doing this.","What is growing?"],
+["Hot water sometimes freezes faster than cold, an effect named this.","What is the Mpemba effect?"]],[
+["The fear of spiders.","What is arachnophobia?"],
+["The Eiffel Tower grows a few inches taller in this season.","What is summer?"],
+["This is the only letter not in any U.S. state's name.","What is Q?"],
+["Elephants are among the few mammals that can't do this.","What is jump?"],
+["The official name for the # symbol.","What is an octothorpe?"]]],
+anime:[[
+["Japanese comics are called this.","What is manga?"],
+["Luffy's big dream is to become this.","What is King of the Pirates?"],
+["The hero of Demon Slayer.","Who is Tanjiro Kamado?"],
+["The wish-granting dragon in Dragon Ball.","Who is Shenron?"],
+["Sailor Moon's real name.","Who is Usagi Tsukino?"]],[
+["A Super Saiyan's hair turns this color.","What is blond?"],
+["The main character of Attack on Titan.","Who is Eren Yeager?"],
+["Naruto's ninja village, the Hidden Leaf, is also called this.","What is Konoha?"],
+["Jujutsu Kaisen's blindfolded, all-powerful sorcerer.","Who is Satoru Gojo?"],
+["Deku's power in My Hero Academia.","What is One For All?"]],[
+["The Japanese word for cute.","What is kawaii?"],
+["The student who finds the Death Note.","Who is Light Yagami?"],
+["Spy x Family's mind-reading little girl.","Who is Anya?"],
+["The devil fruit that gave Luffy his rubber powers.","What is the Gum-Gum Fruit?"],
+["Chainsaw Man's hero.","Who is Denji?"]]],
+ghibli:[[
+["This director co-founded Studio Ghibli.","Who is Hayao Miyazaki?"],
+["In the 2004 film, Howl's home is this kind of moving building.","What is a castle?"],
+["Ponyo is this kind of fish who wants to be human.","What is a goldfish?"],
+["Princess Mononoke's heroine, raised by wolves.","Who is San?"],
+["Cowboy Bebop's laid-back bounty hunter.","Who is Spike Spiegel?"]],[
+["Kiki starts this kind of business in her new town.","What is a delivery service?"],
+["Totoro's furry, 12-legged ride.","What is the Catbus?"],
+["This giant robot franchise began with Mobile Suit in 1979.","What is Gundam?"],
+["The teenage pilot in Neon Genesis Evangelion.","Who is Shinji Ikari?"],
+["Akira takes place in this rebuilt city.","What is Neo-Tokyo?"]],[
+["Ghibli's The Boy and the ___ won the Oscar in 2024.","What is Heron?"],
+["Spirited Away's 10-year-old heroine.","Who is Chihiro?"],
+["Grave of the Fireflies is set during this war.","What is World War II?"],
+["Speed Racer's famous race car.","What is the Mach 5?"],
+["The “god of manga” who created Astro Boy.","Who is Osamu Tezuka?"]]],
+tito:[[
+["Tito still cheers for these sword-fighting Roman entertainers.","Who are gladiators?"],
+["Tito swears he was in Pompeii when this volcano blew in AD 79.","What is Mount Vesuvius?"],
+["Tito's grandpa pressed wedge-shaped writing into clay tablets, called this.","What is cuneiform?"],
+["Tito's pal Hannibal marched these big animals over the Alps.","What are elephants?"],
+["Tito followed this Macedonian king all the way to India.","Who is Alexander the Great?"]],[
+["Tito still sends postcards to this “Eternal City.”","What is Rome?"],
+["Tito's neighbor told fables like “The Tortoise and the Hare.”","Who is Aesop?"],
+["Tito watched Greek soldiers sneak into this city inside a wooden horse.","What is Troy?"],
+["Tito's wise old friend drank hemlock in Athens in 399 BC.","Who is Socrates?"],
+["Tito lived under this Babylonian king's code of 282 laws.","Who is Hammurabi?"]],[
+["“Veni, vidi, vici,” Tito likes to say, in this language.","What is Latin?"],
+["Tito ran the very first marathon route from this battlefield to Athens.","What is Marathon?"],
+["Tito's cousin sculpted soldiers for this clay army in China.","What is the Terracotta Army?"],
+["Tito watched Rome wipe out this North African city in 146 BC.","What is Carthage?"],
+["Tito says this emperor fiddled while Rome burned in AD 64.","Who is Nero?"]]],
+myth:[[
+["The goddess of love and beauty.","Who is Aphrodite?"],
+["This hero had to complete 12 labors.","Who is Hercules?"],
+["She opened a jar that let evil into the world.","Who is Pandora?"],
+["This bull-headed monster lived in a labyrinth.","What is the Minotaur?"],
+["This three-headed dog guards the underworld.","Who is Cerberus?"]],[
+["The god of the underworld.","Who is Hades?"],
+["Athens is named after this goddess of wisdom.","Who is Athena?"],
+["This messenger god wears winged sandals.","Who is Hermes?"],
+["Odysseus spent 10 years trying to get home to this island.","What is Ithaca?"],
+["This Titan stole fire and gave it to humans.","Who is Prometheus?"]],[
+["This winged boy shoots arrows that make people fall in love.","Who is Cupid?"],
+["Apollo's twin sister, goddess of the hunt.","Who is Artemis?"],
+["Hermes's Roman name, also a planet.","Who is Mercury?"],
+["Jason and the Argonauts sailed to find this.","What is the Golden Fleece?"],
+["The ferryman who carries souls across the river Styx.","Who is Charon?"]]],
+egypt:[[
+["Egypt's great river.","What is the Nile?"],
+["Wrapped and preserved bodies.","What are mummies?"],
+["Egyptian picture writing.","What are hieroglyphics?"],
+["This jackal-headed god watched over mummies.","Who is Anubis?"],
+["The Valley of the Kings sits across the Nile from this ancient capital.","What is Thebes?"]],[
+["The Egyptian sun god.","Who is Ra?"],
+["This cat-headed goddess protected homes.","Who is Bastet?"],
+["This sacred beetle was a symbol of rebirth.","What is the scarab?"],
+["Mummies' organs were stored in these.","What are canopic jars?"],
+["This female pharaoh wore a ceremonial false beard.","Who is Hatshepsut?"]],[
+["The Great Sphinx has the body of this animal.","What is a lion?"],
+["This looped cross was the Egyptian symbol of life.","What is the ankh?"],
+["Howard Carter opened King Tut's tomb in this decade.","What are the 1920s?"],
+["This pharaoh built the Great Pyramid of Giza.","Who is Khufu?"],
+["Pharaohs held a crook and this.","What is a flail?"]]],
+medieval:[[
+["This water-filled ditch surrounded a castle.","What is a moat?"],
+["Knights charged at each other with lances in this sport.","What is jousting?"],
+["King Arthur's sword.","What is Excalibur?"],
+["The system of lords, vassals and peasants.","What is feudalism?"],
+["William the Conqueror won this 1066 battle.","What is the Battle of Hastings?"]],[
+["These holy wars were fought over Jerusalem.","What are the Crusades?"],
+["Robin Hood hid out in this forest.","What is Sherwood Forest?"],
+["Monks copied books by hand in these places.","What are monasteries?"],
+["The strongest tower in a castle.","What is the keep?"],
+["This Mongol leader built the largest land empire in history.","Who is Genghis Khan?"]],[
+["These court entertainers wore funny hats and juggled.","Who are jesters?"],
+["Knights followed this code of honor.","What is chivalry?"],
+["Viking ships often had this beast carved on the front.","What is a dragon?"],
+["This heavy gate slides down to block a castle entrance.","What is a portcullis?"],
+["Charlemagne was crowned emperor on Christmas Day in this year.","What is 800?"]]],
+west:[[
+["A cowboy's rope.","What is a lasso?"],
+["Finished in 1869, it linked the East and West coasts by rail.","What is the Transcontinental Railroad?"],
+["Miners who rushed to California in 1849 were called this.","What are Forty-Niners?"],
+["Wild Bill Hickok was holding aces and eights, now called this.","What is the dead man's hand?"],
+["Butch Cassidy and the Sundance Kid rode with this gang.","What is the Wild Bunch?"]],[
+["A cowboy's ten-gallon one of these.","What is a hat?"],
+["Covered wagons followed this route to the Pacific Northwest.","What is the Oregon Trail?"],
+["Buffalo Bill's traveling show.","What is the Wild West show?"],
+["This famous cattle trail ran from Texas to Kansas.","What is the Chisholm Trail?"],
+["This Lakota leader fought at the Battle of the Little Bighorn.","Who is Sitting Bull?"]],[
+["A sheriff's badge is this shape.","What is a star?"],
+["Spurs attach to these.","What are boots?"],
+["Custer's Last Stand took place at this 1876 battle.","What is the Battle of the Little Bighorn?"],
+["This frontierswoman was known as Calamity ___.","Who is Jane?"],
+["This 1862 law gave settlers free land out west.","What is the Homestead Act?"]]],
+invent:[[
+["This inventor gave us a practical light bulb.","Who is Thomas Edison?"],
+["Benjamin Franklin flew this in a thunderstorm.","What is a kite?"],
+["Alexander Fleming discovered this mold-based medicine.","What is penicillin?"],
+["This British scientist invented the World Wide Web.","Who is Tim Berners-Lee?"],
+["Eli Whitney's machine pulled seeds from cotton.","What is the cotton gin?"]],[
+["He made the first telephone call to his assistant, Mr. Watson.","Who is Alexander Graham Bell?"],
+["Samuel Morse's dot-and-dash system.","What is Morse code?"],
+["Henry Ford's way of building cars faster.","What is the assembly line?"],
+["This inventor of dynamite started a famous prize.","Who is Alfred Nobel?"],
+["James Watt's improvements made this engine power the Industrial Revolution.","What is the steam engine?"]],[
+["László Bíró gave us this everyday writing tool.","What is the ballpoint pen?"],
+["This kitchen appliance was invented after radar melted a chocolate bar.","What is the microwave oven?"],
+["Velcro was inspired by these prickly seed pods.","What are burrs?"],
+["Marie Curie named this element after her homeland.","What is polonium?"],
+["Bubble Wrap was first meant to be this.","What is wallpaper?"]]],
+pres:[[
+["This president is on the $20 bill.","Who is Andrew Jackson?"],
+["The only president to resign.","Who is Richard Nixon?"],
+["The youngest person ever elected president.","Who is John F. Kennedy?"],
+["This president made the Louisiana Purchase.","Who is Thomas Jefferson?"],
+["He served two non-consecutive terms in the 1800s.","Who is Grover Cleveland?"]],[
+["This Hollywood actor became the 40th president.","Who is Ronald Reagan?"],
+["Barack Obama was born in this state.","What is Hawaii?"],
+["The 41st president, he lived in Houston.","Who is George H. W. Bush?"],
+["The first president to live in the White House.","Who is John Adams?"],
+["He served the shortest presidency, just 31 days.","Who is William Henry Harrison?"]],[
+["The Constitution limits presidents to this many elected terms.","What is two?"],
+["Jimmy Carter grew up farming this crop.","What are peanuts?"],
+["This Civil War general is on the $50 bill.","Who is Ulysses S. Grant?"],
+["This president's doctrine warned Europe to stay out of the Americas.","Who is James Monroe?"],
+["The only president who never married.","Who is James Buchanan?"]]],
+oldtv:[[
+["The Fonz was the coolest guy on this show.","What is Happy Days?"],
+["The witch on Bewitched twitched her nose and was named this.","Who is Samantha?"],
+["The Addams Family's tall butler.","Who is Lurch?"],
+["The captain of the original Star Trek.","Who is Captain Kirk?"],
+["The bus driver in The Honeymooners.","Who is Ralph Kramden?"]],[
+["Leave It to this.","What is Beaver?"],
+["Andy Griffith's son in Mayberry.","Who is Opie?"],
+["I Dream of this.","What is Jeannie?"],
+["The creator and host of The Twilight Zone.","Who is Rod Serling?"],
+["M*A*S*H was set during this war.","What is the Korean War?"]],[
+["The Beatles made their U.S. TV debut on this variety show in 1964.","What is The Ed Sullivan Show?"],
+["The Lone Ranger's trusted partner.","Who is Tonto?"],
+["Agent 86 with the shoe phone on Get Smart.","Who is Maxwell Smart?"],
+["The Jeffersons were “movin' on up” to this side of Manhattan.","What is the East Side?"],
+["Dragnet's famous line: “Just the ___, ma'am.”","What are the facts?"]]],
+sw:[[
+["Han Solo's furry co-pilot.","Who is Chewbacca?"],
+["Luke's twin sister.","Who is Princess Leia?"],
+["“These aren't the ___ you're looking for.”","What are droids?"],
+["The forest moon where the Ewoks live.","What is Endor?"],
+["This bounty hunter took a frozen Han Solo to Jabba.","Who is Boba Fett?"]],[
+["A Jedi's weapon.","What is a lightsaber?"],
+["Darth Vader's real name.","Who is Anakin Skywalker?"],
+["The Emperor's real name.","Who is Palpatine?"],
+["The frozen planet at the start of The Empire Strikes Back.","What is Hoth?"],
+["The original 1977 film is this episode.","What is Episode IV?"]],[
+["C-3PO's beeping best friend.","Who is R2-D2?"],
+["Jabba the this.","What is Hutt?"],
+["The rolling ball-shaped droid from The Force Awakens.","Who is BB-8?"],
+["This actor played Jedi Master Mace Windu.","Who is Samuel L. Jackson?"],
+["The Mandalorian's real name, Din this.","What is Djarin?"]]],
+mcu:[[
+["“I am Groot” is all this tree hero says.","Who is Groot?"],
+["Captain America's real name.","Who is Steve Rogers?"],
+["Black Widow's real name.","Who is Natasha Romanoff?"],
+["This Infinity Stone sat in Vision's forehead.","What is the Mind Stone?"],
+["Before he was Doctor Strange, Stephen Strange had this job.","What is a surgeon?"]],[
+["Thor's home realm.","What is Asgard?"],
+["This raccoon flies with the Guardians of the Galaxy.","Who is Rocket?"],
+["Wanda's sitcom-style Disney+ series.","What is WandaVision?"],
+["Ant-Man shrinks thanks to these particles.","What are Pym Particles?"],
+["After saving New York, the Avengers quietly eat this food in a post-credits scene.","What is shawarma?"]],[
+["Tony Stark's AI assistant.","Who is JARVIS?"],
+["Peter Parker's aunt.","Who is Aunt May?"],
+["Black Panther's hidden African nation.","What is Wakanda?"],
+["Nick Fury's spy agency.","What is S.H.I.E.L.D.?"],
+["Doctor Strange's necklace is the Eye of this.","What is Agamotto?"]]],
+horror:[[
+["Jason Voorhees wears this kind of mask.","What is a hockey mask?"],
+["Pennywise from It is this kind of creature.","What is a clown?"],
+["This comedian directed Get Out.","Who is Jordan Peele?"],
+["The possessed girl in The Exorcist.","Who is Regan?"],
+["Friday the 13th takes place at this summer camp.","What is Camp Crystal Lake?"]],[
+["The monsters in A Quiet Place hunt by this.","What is sound?"],
+["Norman Bates runs this.","What is the Bates Motel?"],
+["The chainsaw-swinging villain of The Texas Chain Saw Massacre.","Who is Leatherface?"],
+["Stephen King's killer 1958 Plymouth Fury.","Who is Christine?"],
+["Pinhead leads the Cenobites in this franchise.","What is Hellraiser?"]],[
+["Count Dracula's home region.","What is Transylvania?"],
+["He directed Jaws.","Who is Steven Spielberg?"],
+["This author wrote Frankenstein.","Who is Mary Shelley?"],
+["The Conjuring follows this real-life couple of paranormal investigators.","Who are Ed and Lorraine Warren?"],
+["The puppet who asks, “Do you want to play a game?” in Saw.","Who is Billy?"]]],
+wrap:[[
+["Wrap installers use this tool to soften vinyl so it stretches around curves.","What is a heat gun?"],
+["This clear layer goes over a print to protect it from sun and scratches.","What is laminate?"],
+["This clear film, often called PPF, guards car paint from rock chips.","What is paint protection film?"],
+["This cheaper, thicker vinyl is best for flat surfaces, not deep curves.","What is calendered vinyl?"],
+["In print shops, RIP software stands for this.","What is a raster image processor?"]],[
+["This non-shiny finish is a popular choice for color-change wraps.","What is matte?"],
+["A wrap that covers only part of a vehicle.","What is a partial wrap?"],
+["This kind of printer prints straight onto rigid boards laid on top of it.","What is a flatbed printer?"],
+["Images made of pixels, like photos, are this kind of artwork.","What is raster?"],
+["This process uses heat to turn ink into a gas that dyes polyester.","What is dye sublimation?"]],[
+["Printed graphics that cover an entire vehicle.","What is a full wrap?"],
+["Besides 3M, this company is one of the biggest names in wrap vinyl.","What is Avery Dennison?"],
+["Picking away the extra vinyl around cut letters is called this.","What is weeding?"],
+["Cutting around the outline of a printed shape, like a die-cut sticker.","What is contour cutting?"],
+["This filament tape lets installers cut vinyl on a car without a blade touching the paint.","What is knifeless tape?"]]],
+biz:[[
+["The money a business keeps after paying expenses.","What is profit?"],
+["A logo, colors and voice together make up this.","What is a brand?"],
+["LLC stands for this.","What is a limited liability company?"],
+["CRM stands for this.","What is customer relationship management?"],
+["What makes you different from competitors, abbreviated USP.","What is a unique selling proposition?"]],[
+["A quick pitch you could give during a short ride with a stranger.","What is an elevator pitch?"],
+["People with big social media followings who promote products.","Who are influencers?"],
+["The four P's of marketing are product, price, place and this.","What is promotion?"],
+["CTR stands for this.","What is click-through rate?"],
+["Net Promoter Score asks how likely customers are to do this.","What is recommend you to a friend?"]],[
+["Customers who keep coming back show this.","What is loyalty?"],
+["A potential customer who has shown interest is called this.","What is a lead?"],
+["Testing two versions of an ad to see which works better.","What is A/B testing?"],
+["A SWOT analysis covers strengths, weaknesses, opportunities and these.","What are threats?"],
+["CAC stands for this, the cost of winning a new customer.","What is customer acquisition cost?"]]],
+};
+for(const c of CATS)c.sets=[c.q,...(ALT[c.id]||[])];
+const FINALS=[
+["Geography","It's the only U.S. state that borders just one other state.","What is Maine?"],
+["Sign Shop","This printing method pushes ink through a mesh stencil and is a favorite for T-shirts.","What is screen printing?"],
+["World Cup 2026","This Spanish midfielder won the Golden Ball as the 2026 tournament's best player.","Who is Rodri?"],
+["Texas","From 1836 to 1845, Texas was this independent country.","What is the Republic of Texas?"],
+["Science","It's the only metal that is liquid at room temperature.","What is mercury?"],
+["Winter Olympics","Milan shared the 2026 Winter Olympics with this Italian resort town.","What is Cortina d'Ampezzo?"],
+["Words","This is the name for a word or phrase that reads the same forward and backward.","What is a palindrome?"],
+["Holidays","The tradition of the decorated Christmas tree began in this country.","What is Germany?"],
+["Space","Launched by the Soviet Union in 1957, this was the first artificial satellite.","What is Sputnik?"],
+["Art","This Dutch painter created “The Starry Night.”","Who is Vincent van Gogh?"],
+["History","This document was adopted on July 4, 1776.","What is the Declaration of Independence?"],
+["Languages","By number of native speakers, this is the most spoken language in the world.","What is Mandarin Chinese?"],
+["Video Games","Released in 1985, this Nintendo game became one of the best-selling video games ever.","What is Super Mario Bros.?"],
+["Animals","It is the only mammal capable of true flight.","What is the bat?"],
+["Art","This museum in Paris is the most visited art museum in the world and home of the Mona Lisa.","What is the Louvre?"]
+];
+const DESC={
+pop26:"The year's biggest celebrity weddings, viral moments and blockbuster games.",
+wc26:"The 2026 World Cup hosted by the USA, Canada and Mexico: champions, stars and stadiums.",
+sport26:"Super Bowl LX, the halftime show and the Milan Cortina Winter Olympics.",
+mus26:"The 2026 Grammys, record-breaking rappers and big comeback concerts.",
+mov26:"This year's blockbusters, from Marvel to Dune to Christopher Nolan.",
+word26:"The words dictionaries picked to sum up 2025 and 2026 online life.",
+color:"Pantone picks, color models and the color wheel, straight from the design desk.",
+signs:"Shop talk: ADA rules, channel letters, materials and print resolution.",
+road:"Shapes and colors of the traffic signs everyone sees every day.",
+type:"Typefaces and the vocabulary designers use to set great type.",
+logo:"Famous slogans and the brands behind them.",
+tx:"Texas and Rio Grande Valley history, places and pride.",
+hol:"Christmas traditions, Mexican holiday customs and festive movies.",
+food:"Ingredients, spices and a Texas burger legend.",
+office:"Work lingo, famous TV offices and handy desk inventions.",
+sci:"Planets, chemistry and the human body basics.",
+geo:"Capitals, oceans and record-setting countries.",
+throw:"Nostalgia from the 1990s and 2000s: toys, TV and tech.",
+tech:"What all those tech acronyms actually stand for.",
+ani:"Speedy, surprising and Texas-official animals.",
+osc26:"Winners from the 98th Academy Awards in March 2026.",
+champ26:"The 2026 NBA and MLB champions and their MVPs.",
+tech26:"Foldable phones, AI agents and the year's tech headlines.",
+wrap:"Vinyl, bleed, vectors and the know-how behind wraps and prints.",
+biz:"Marketing and business acronyms everyone uses in meetings.",
+esp:"Everyday Spanish words, with a little Valley flavor.",
+txfood:"Chili, brisket, fajitas and other Texas food icons.",
+xmovie:"Holiday movie characters, quotes and settings.",
+quote:"Famous lines and the movies or characters who said them.",
+pixar:"Characters and stories from Disney and Pixar hits.",
+legend:"Rock, pop, Tejano and country icons.",
+hero:"Comic book heroes, their alter egos and home worlds.",
+space:"Our solar system, the Moon landing and NASA in Texas.",
+body:"Organs, bones and blood types.",
+land:"Famous monuments and wonders around the world.",
+games:"Board games, chess and all-time favorite video games.",
+cars:"Car brands, logos and racing in Texas.",
+arcade:"Coin-op classics from the golden age of arcades.",
+poke:"Nintendo heroes and first-generation Pokémon.",
+modgame:"Today's biggest games and platforms.",
+paint:"The world's most famous paintings and where they live.",
+artist:"Painters and pop artists who changed art history.",
+artclass:"Color theory and art terms from the classroom.",
+brands:"Luxury and fast-fashion labels and their logos.",
+sneak:"Iconic sneakers, brands and the history behind them.",
+fashhist:"Style moments from flappers to the 1960s and beyond.",
+ocean:"Whales, reef fish and strange creatures of the deep.",
+babies:"What to call baby animals, from joeys to owlets.",
+dogs:"Popular dog breeds and their claims to fame.",
+bugs:"Insects, spiders and an epic butterfly migration.",
+candy:"Candy, cookies and snack mascots.",
+toons:"Saturday-morning and after-school cartoon favorites.",
+ffood:"Fast food menus, mascots and famous quirks.",
+parks:"Theme parks and water parks, with a Texas twist.",
+facts:"Surprising facts that sound made up but aren't.",
+anime:"Hit shows like Dragon Ball, Naruto, One Piece and Demon Slayer.",
+ghibli:"Studio Ghibli films and cult classic anime.",
+tito:"Old-timey ancient history, straight from Tito's memories.",
+myth:"Gods, monsters and heroes of ancient Greece.",
+egypt:"Pharaohs, pyramids and the secrets of hieroglyphs.",
+medieval:"Knights, castles, plagues and the Magna Carta.",
+west:"Cowboys, outlaws and legends of the American frontier.",
+invent:"The inventions that changed the world, and a Texas microchip.",
+pres:"U.S. presidents, from the penny to the teddy bear.",
+oldtv:"Black-and-white sitcoms and classic TV catchphrases.",
+sw:"A galaxy far, far away: Jedi, Sith, ships and desert planets.",
+mcu:"Avengers, Infinity Stones and the heroes of the Marvel movies.",
+horror:"Scary-movie villains, haunted streets and famous horror lines."
+};
+const COLORS=["#ff4d5e","#ffd23f","#5fd4ff","#b9a3ff","#8be06a","#ff9fd2"];
+const VALS=[100,200,300,400,500];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const logo=$("logoT").innerHTML;$("mLogo").innerHTML=logo;$("gLogo").innerHTML=logo.replace('stroke-width="4"','stroke-width="9"').replace('viewBox="-2 0 486 77"','viewBox="-5 -1 492 79"');
+
+let custom=LS.get("mht-custom",[]);
+let history=LS.get("mht-history",{});
+if(LS.get("mht-reset","")!=="2026-12-17"){history={};LS.set("mht-history",{});LS.set("mht-plays",{});LS.set("mht-reset","2026-12-17")}
+let plays=LS.get("mht-plays",null);if(!plays){plays={};for(const k in history)plays[k]=1;LS.set("mht-plays",plays)}
+/* Question sets: each topic deals its sets from a shuffled deck, so all get played before any repeat */
+let bags=LS.get("mht-sets",{});
+function pickSet(id){
+  const n=catById(id)?.sets?.length||1;if(n<2)return 0;
+  let b=bags[id]||{r:[],l:null};b.r=(b.r||[]).filter(i=>i<n);
+  if(!b.r.length){
+    b.r=[...Array(n).keys()].filter(i=>!(b.l===null&&i===0&&plays[id]>1));
+    for(let i=b.r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b.r[i],b.r[j]]=[b.r[j],b.r[i]]}
+    if(b.r.length>1&&b.r[0]===b.l)b.r.push(b.r.shift());
+  }
+  const pick=b.r.shift();b.l=pick;bags[id]=b;return pick}
+let wins=LS.get("mht-wins",[]),lbP="month",lbArm=false;
+const month=()=>today().slice(0,7);
+const fmtD=d=>new Date(d+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"});
+function standings(p){
+  const m={};for(const g of wins){if(p==="month"&&g.d.slice(0,7)!==month())continue;
+    for(const t of g.t){const r=m[t.n]=m[t.n]||{n:t.n,c:t.c,w:0,g:0,pts:0};r.g++;r.pts+=t.s;r.c=t.c}
+    for(const n of g.w)m[n]&&m[n].w++}
+  return Object.values(m).sort((a,b)=>b.w-a.w||b.pts-a.pts);
+}
+function recordWin(){
+  if(S.final.recorded)return;const top=Math.max(...S.teams.map(t=>t.score));
+  wins.push({d:today(),w:S.teams.filter(t=>t.score===top).map(t=>t.name),t:S.teams.map(t=>({n:t.name,s:t.score,c:t.c}))});
+  LS.set("mht-wins",wins);S.final.recorded=true;
+}
+function renderLb(){
+  const st=standings(lbP),max=Math.max(1,...st.map(r=>r.w)),rec=wins.slice(-5).reverse();
+  const label=lbP==="month"?new Date().toLocaleDateString(undefined,{month:"long"}):"all time";
+  $("lb").innerHTML=`<h2>Leaderboard <span class="seg" role="group" aria-label="Period"><button data-p="month" aria-pressed="${lbP==="month"}">This month</button><button data-p="all" aria-pressed="${lbP==="all"}">All time</button></span></h2>
+  ${st.length?`<div class="lbw">${st.map((r,i)=>`<div class="lbr" style="--c:${r.c}"><span class="rk">${i+1}</span><span class="nm">${esc(r.n)}</span><span class="tr2"><i style="width:${r.w/max*100}%"></i></span><span class="ct">${r.w} win${r.w===1?"":"s"}<small>${r.g} played</small></span></div>`).join("")}</div>`
+  :`<p class="muted">No winners for ${esc(label)} yet. Finish a final round to put a team on the board.</p>`}
+  ${rec.length?`<h3>Recent games</h3><div class="recent">${rec.map((g,j)=>`<div><span><b>${esc(fmtD(g.d))}</b> · ${g.w.map(esc).join(" & ")} won with ${Math.max(...g.t.map(t=>t.s)).toLocaleString()}</span><button data-del="${wins.length-1-j}" aria-label="Remove game from ${esc(fmtD(g.d))}">Remove</button></div>`).join("")}</div>
+  <div class="row"><button class="ghost" id="lbReset">${lbArm?"Click again to erase all results":"Reset leaderboard"}</button></div>`:""}`;
+}
+const allCats=()=>[...CATS,...custom];
+const catById=id=>allCats().find(c=>c.id===id);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function rng(seed){let h=0;for(const c of seed)h=Math.imul(31,h)+c.charCodeAt(0)|0;return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%100000)/100000}}
+function todaysMix(n,surprise){
+  const r=surprise?Math.random:rng(today());
+  const score=c=>(history[c.id]||"0000")+r().toFixed(5);
+  const sorted=allCats().slice().sort((a,b)=>score(a)<score(b)?-1:1);
+  const trend=sorted.filter(c=>c.g==="Trending 2026").slice(0,2);
+  const rest=sorted.filter(c=>!trend.includes(c));
+  return [...trend,...rest].slice(0,n).sort(()=>r()-.5).map(c=>c.id);
+}
+
+let S;
+const defTeams=()=>[{name:"Production",score:0,c:COLORS[0]},{name:"Design",score:0,c:COLORS[1]},{name:"Sales",score:0,c:COLORS[2]}];
+function pickWild(cats){return Math.floor(Math.random()*cats.length)+"-"+(2+Math.floor(Math.random()*3))}
+function fresh(cats,teams){return {cats,teams,used:{},wild:pickWild(cats),log:[],final:null,next:null,view:S?.view||"menu",timer:S?.timer??10,timerLast:S?.timerLast??10,t10:true,penalty:S?.penalty??true,p1:true,sound:S?.sound??true,tv:S?.tv??false,cur:S?.cur??true,music:S?.music??true,vol:S?.vol??30}}
+function save(){LS.set("mht-game",S);window.claude?.hot?.snapshot?.(()=>S)}
+const inProgress=()=>S.cats.length&&Object.keys(S.used).length>0&&!(S.final&&S.final.step===3);
+
+/* ---- Sound ---- */
+let AC=null;
+function tone(f,t0,dur,type="sine",vol=.18,f2){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.015);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+dur+.05)}
+const SFX={
+  open:t=>{tone(330,t,.18,"triangle",.12,660);tone(660,t+.12,.25,"triangle",.12,990)},
+  ding:t=>{tone(1320,t,.5,"sine",.15);tone(1980,t,.4,"sine",.05)},
+  right:t=>{[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.08,.28,"triangle",.16))},
+  wrong:t=>{tone(160,t,.45,"sawtooth",.12);tone(150,t,.45,"square",.06)},
+  tick:t=>tone(1000,t,.05,"square",.05),
+  timeup:t=>{tone(440,t,.25,"square",.1);tone(440,t+.3,.25,"square",.1);tone(330,t+.6,.6,"square",.1)},
+  wild:t=>{[392,523,659,784,659,784,1047].forEach((f,i)=>tone(f,t+i*.09,.22,"square",.07));tone(1047,t+.63,.6,"triangle",.12)},
+  whoosh:t=>tone(200,t,.35,"sine",.08,60),
+  start:t=>{[392,523,659,784].forEach((f,i)=>tone(f,t+i*.07,.2,"square",.07));tone(1047,t+.3,.5,"triangle",.14)},
+  win:t=>{[523,523,523,659,784,659,784].forEach((f,i)=>tone(f,t+[0,.15,.3,.45,.7,.95,1.1][i],i===6?.9:.18,"triangle",.16));[262,330,392].forEach(f=>tone(f,t+1.1,1,"sine",.08))}
+};
+function sfx(n){if(S&&S.sound===false)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();SFX[n](AC.currentTime+.01)}catch(e){}}
+const bgm=$("bgm");let ducked=false;
+function bgmLevel(){if(!S)return;bgm.volume=Math.min(1,(S.vol??30)/100*(ducked?.3:1));if(S.music===false)bgm.pause()}
+function bgmPlay(){if(S&&S.music!==false&&bgm.paused)bgm.play().catch(()=>{})}
+function duck(on){ducked=on;bgmLevel()}
+bgm.addEventListener("timeupdate",()=>{if(bgm.currentTime>239.8)bgm.currentTime=0});
+
+/* ---- Render ---- */
+function render(){
+  const m=S.view==="menu";$("menu").hidden=!m;$("game").hidden=m;
+  m?renderMenu():renderGame();
+  document.documentElement.classList.toggle("tv",!!S.tv);for(const b of document.querySelectorAll(".tvb")){b.setAttribute("aria-pressed",!!S.tv);b.querySelector("span").textContent=S.tv?"EXIT TV":"TV MODE";b.setAttribute("aria-label",S.tv?"Exit TV mode":"TV mode")}$("tvSet").checked=!!S.tv;document.documentElement.classList.toggle("funcur",S.cur!==false);$("curSet").checked=S.cur!==false;$("timerOn").checked=S.timer>0;drawDial();$("penalty").checked=S.penalty;$("sound").checked=S.sound!==false;$("music").checked=S.music!==false;$("vol").value=S.vol??30;
+  bgmLevel();save();
+}
+function renderMenu(){
+  renderLb();
+  $("mTeams").innerHTML=S.teams.map((t,i)=>`<div class="tr" style="--c:${t.c}"><span class="sw"></span><input value="${esc(t.name)}" data-tn="${i}" id="team${i}" aria-label="Team ${i+1} name"><button class="ghost" data-rm="${i}" ${S.teams.length<=2?"disabled":""} aria-label="Remove ${esc(t.name)}">Remove</button></div>`).join("");
+  $("mAdd").disabled=S.teams.length>=6;
+  if(!S.next||!S.next.every(id=>catById(id)))S.next=todaysMix(6);
+  $("mTopics").innerHTML=S.next.map(id=>`<span data-tip="${esc(id)}" tabindex="0">${esc(catById(id).n)}</span>`).join("");
+  $("mResume").hidden=!inProgress();
+  $("mStart").textContent=inProgress()?"Start a fresh game":"Start new game";
+}
+function renderGame(){
+  const n=S.cats.length,b=$("board");
+  b.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+  let h=S.cats.map(id=>`<div class="cat" data-tip="${esc(id)}">${esc(catById(id)?.n||"Missing topic")}</div>`).join("");
+  for(let r=0;r<5;r++)h+=S.cats.map((id,c)=>{const k=c+"-"+r,u=S.used[k];return `<button class="tile${u?" used":""}" data-k="${k}" ${u?'tabindex="-1" aria-label="Used"':`aria-label="${esc(catById(id)?.n||"")} for ${VALS[r]}"`}>${VALS[r]}</button>`}).join("");
+  b.innerHTML=h;
+  const top=Math.max(...S.teams.map(t=>t.score));
+  $("scores").innerHTML=S.teams.map((t,i)=>`<div class="team${t.score===top&&top>0?" lead":""}" style="--c:${t.c}"><div class="nm"><span>${esc(t.name)}</span>${t.score===top&&top>0?"<span class='muted'>leading</span>":""}</div><div class="pts">${t.score.toLocaleString()}</div><div class="adj"><button data-adj="${i}" data-d="-100" aria-label="Minus 100 for ${esc(t.name)}">−100</button><button data-adj="${i}" data-d="100" aria-label="Plus 100 for ${esc(t.name)}">+100</button></div></div>`).join("");
+  const left=n*5-Object.keys(S.used).length;
+  $("status").textContent=left?`${left} tiles left · one hidden wild card on the board`:"Board cleared — time for the final round!";
+  $("bUndo").disabled=!S.log.length;
+}
+function score(i,d,tile){S.teams[i].score+=d;S.log.push({i,d,tile});render()}
+function newGame(cats){
+  cats.forEach(id=>{history[id]=today();plays[id]=(plays[id]||0)+1});LS.set("mht-history",history);LS.set("mht-plays",plays);
+  S=fresh(cats,S.teams.map(t=>({...t,score:0})));S.sets={};cats.forEach(id=>S.sets[id]=pickSet(id));LS.set("mht-sets",bags);S.view="game";render();sfx("start");
+}
+
+/* ---- Questions ---- */
+const CC=2*Math.PI*40;
+const pol=(r,s)=>{const a=(s*12-90)*Math.PI/180;return [60+r*Math.cos(a),78+r*Math.sin(a)]};
+function swShell(inner){return `<rect x="51" y="3" width="18" height="10" rx="3" fill="#ffd23f"/><rect x="56" y="11" width="8" height="12" fill="#c8d4f3"/><rect x="95" y="21" width="15" height="8" rx="3" fill="#ffd23f" transform="rotate(45 102 25)"/><circle cx="60" cy="78" r="56" fill="#c81229"/><circle cx="60" cy="78" r="49" fill="#fff"/>${inner}`}
+function drawDial(){
+  const on=S.timer>0,v=on?S.timer:(S.timerLast||10);
+  let t="";for(let i=1;i<=30;i++){const M=i%5===0,[x1,y1]=pol(M?33:37,i),[x2,y2]=pol(41,i);t+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#00123f" stroke-width="${M?2.4:1}"/>`;if(M){const [lx,ly]=pol(25,i);t+=`<text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" font-family="Outfit,sans-serif" fill="#002e97">${i}</text>`}}
+  const [hx,hy]=pol(36,v),C=2*Math.PI*45;
+  $("swDial").innerHTML=swShell(`<circle cx="60" cy="78" r="45" fill="none" stroke="#e3eafb" stroke-width="5"/><circle cx="60" cy="78" r="45" fill="none" stroke="#c81229" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(v/30*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 78)"/>${t}<line x1="60" y1="78" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#c81229" stroke-width="3.5" stroke-linecap="round"/><circle cx="60" cy="78" r="5" fill="#00123f"/>`);
+  $("swDial").setAttribute("aria-valuenow",v);$("swDial").setAttribute("aria-valuetext",on?v+" seconds":"Timer off");
+  $("swv").textContent=on?v+" seconds":"Off";$("swc").classList.toggle("swoff",!on);
+}
+function qswHTML(){return `<div class="qsw" id="tm"><svg viewBox="0 0 120 136" aria-hidden="true">${swShell(`<circle cx="60" cy="78" r="40" fill="none" stroke="#e3eafb" stroke-width="9"/><circle class="prog" cx="60" cy="78" r="40" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="${CC.toFixed(1)}" stroke-dashoffset="0" transform="rotate(-90 60 78)"/><text id="tmLab" x="60" y="90" text-anchor="middle" font-size="32" font-weight="800" font-family="Unbounded,Arial Black,sans-serif" fill="#00123f"></text>`)}</svg></div>`}
+let tick=null;
+function stopTimer(){clearInterval(tick);tick=null}
+function startTimer(){
+  stopTimer();const el=$("tm");if(!el||!S.timer)return;
+  let left=S.timer;const ring=el.querySelector(".prog"),lab=$("tmLab");el.classList.remove("done");
+  const up=()=>{ring.style.strokeDashoffset=(CC*(1-left/S.timer)).toFixed(1);el.classList.toggle("low",left>0&&left<=5);lab.textContent=left};
+  up();tick=setInterval(()=>{left--;up();if(left>0&&left<=5)sfx("tick");if(left<=0){stopTimer();lab.textContent="0";el.classList.add("done");sfx("timeup")}},1000);
+}
+function openTile(k){
+  const [c,r]=k.split("-").map(Number),cat=catById(S.cats[c]);if(!cat)return;
+  const [q,a]=(cat.sets?.[S.sets?.[cat.id]??0]||cat.q)[r],val=VALS[r],d=$("dQ");
+  $("qHead").textContent=`${cat.n} · ${val}`;
+  const tried=new Set();
+  const close=()=>{stopTimer();d.close()};
+  const awardUI=(wager,team)=>{
+    let box=$("awBox");if(!box){box=document.createElement("div");box.id="awBox";$("qBody").appendChild(box)}
+    if(wager!=null){
+      const t=S.teams[team];
+      box.innerHTML=`<p class="muted">Wild card for <b>${esc(t.name)}</b>, wagering ${wager}.</p><div class="row"><button class="ok" id="wOk">Correct +${wager}</button><button class="no" id="wNo">Wrong −${wager}</button></div>`;
+      $("wOk").onclick=()=>{sfx("right");S.used[k]=1;score(team,wager,k);close()};
+      $("wNo").onclick=()=>{sfx("wrong");S.used[k]=1;score(team,-wager,k);close()};
+      return;
+    }
+    box.innerHTML=`<p class="muted" style="margin:14px 0 0">Who got it?</p><div class="award">${S.teams.map((t,i)=>`<div class="aw" style="--c:${t.c}"><span>${esc(t.name)}</span><button class="ok" data-ok="${i}" aria-label="${esc(t.name)} correct">+${val}</button><button class="no" data-no="${i}" ${tried.has(i)?"disabled":""} aria-label="${esc(t.name)} wrong">${S.penalty?"−"+val:"Wrong"}</button></div>`).join("")}</div><div class="row"><button class="ghost" id="nobody">Nobody got it</button></div><p class="keys">Keys: Space reveals · ${S.teams.map((t,i)=>`${i+1} = ${esc(t.name)}`).join(" · ")} · 0 = nobody · Esc closes</p>`;
+    box.onclick=e=>{
+      const ok=e.target.closest("[data-ok]"),no=e.target.closest("[data-no]");
+      if(ok){sfx("right");S.used[k]=1;score(+ok.dataset.ok,val,k);close()}
+      if(no){sfx("wrong");const i=+no.dataset.no;tried.add(i);if(S.penalty)score(i,-val,k);no.disabled=true}
+    };
+    $("nobody").onclick=()=>{sfx("whoosh");S.used[k]=1;render();close()};
+  };
+  const showQ=(wager,team)=>{
+    $("qBody").innerHTML=`<div class="clue">${esc(q)}</div><p class="muted" style="text-align:center;margin:10px 0 0">Respond with “What is…?” or “Who is…?”</p>${S.timer?qswHTML():""}<div id="aBox"></div><div class="row"><button class="sun" id="reveal">Reveal response</button>${S.timer?'<button class="ghost" id="restart">Restart timer</button>':""}</div>`;
+    startTimer();
+    if($("restart"))$("restart").onclick=startTimer;
+    $("reveal").onclick=()=>{stopTimer();$("aBox").innerHTML=`<div class="ans">${esc(a)}</div>`;$("reveal").remove();sfx("ding");awardUI(wager,team)};
+    if(wager==null)awardUI(null,null);
+  };
+  if(k===S.wild){
+    sfx("wild");
+    const max=t=>Math.max(t.score,500);
+    $("qBody").innerHTML=`<div class="wild">Wild card!</div><p style="text-align:center">One team plays alone and bets any amount up to their score (or 500 if they have less).</p><div class="row"><label style="flex:1;display:grid;gap:4px">Team<select id="wTeam">${S.teams.map((t,i)=>`<option value="${i}">${esc(t.name)} (max ${max(t)})</option>`).join("")}</select></label><label style="flex:1;display:grid;gap:4px">Wager<input id="wAmt" type="number" min="5" step="5" value="${val}"></label></div><div class="row"><button class="pri" id="wGo">Show the question</button></div>`;
+    $("wGo").onclick=()=>{const ti=+$("wTeam").value,amt=Math.max(5,Math.min(max(S.teams[ti]),Math.round(+$("wAmt").value||val)));showQ(amt,ti)};
+  } else {sfx("open");showQ(null,null)}
+  $("qX").onclick=close;d.onclose=stopTimer;
+  duck(true);d.showModal();
+}
+
+/* ---- Topics ---- */
+let sel=[],grp="All";
+function openTopics(){sel=(S.next||todaysMix(6)).slice();drawTopics();$("dTopics").showModal()}
+function drawTopics(){
+  const groups=["All",...new Set(allCats().map(c=>c.g))];
+  const list=allCats().filter(c=>grp==="All"||c.g===grp);
+  const last=id=>plays[id]?`played ${plays[id]} time${plays[id]===1?"":"s"}`:"not played yet";
+  $("tBody").innerHTML=`
+  <div class="row" style="margin-top:0;margin-bottom:14px"><button class="sun" id="tToday">Today's mix</button><button class="ghost" id="tSurprise">Surprise me</button><span class="muted">${sel.length} picked · choose 4 to 6</span></div>
+  ${S.view==="game"?`<p style="margin-top:0;color:var(--sun);font-weight:800">You're mid-game: these topics apply to your next new game.</p>`:""}<p class="muted" style="margin-top:0">Today's mix rotates every morning: it favors topics you haven't played lately and always includes two trending ones.</p>
+  <div class="chips">${groups.map(g=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${g===grp}">${esc(g)}</button>`).join("")}</div>
+  <div class="cats">${list.map(c=>`<button class="cc" data-c="${esc(c.id)}" data-tip="${esc(c.id)}" aria-pressed="${sel.includes(c.id)}"><b>${esc(c.n)}</b><small>${esc(c.g)} · ${last(c.id)}</small></button>`).join("")}</div>
+  <div class="row" style="justify-content:flex-end"><button class="pri" id="tUse" ${sel.length<4||sel.length>6?"disabled":""}>Use these topics</button></div>
+  <h3>Make your own topic</h3>
+  <p class="muted" style="margin-top:0">Great for shop news, birthdays or customer projects. Write five lines, easiest first, as <i>clue | response</i>, like “This teammate ran the big wrap job this week. | Who is Maria?”</p>
+  <div style="display:grid;gap:8px"><input id="cName" placeholder="Topic name, e.g. Shop shout-outs"><textarea id="cQs" rows="5" placeholder="This teammate ran the big wrap job this week. | Who is Maria?&#10;..."></textarea><div class="row" style="margin:0"><button class="sun" id="cAdd">Add topic</button><span class="muted" id="cMsg"></span></div></div>
+  ${custom.length?`<h3>Your topics</h3><div class="tl">${custom.map((c,i)=>`<div class="tr"><span style="flex:1">${esc(c.n)}</span><button class="ghost" data-del="${i}">Delete</button></div>`).join("")}</div>`:""}`;
+}
+$("tBody").addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.g){grp=t.dataset.g;drawTopics()}
+  else if(t.dataset.c){const id=t.dataset.c;sel=sel.includes(id)?sel.filter(x=>x!==id):sel.length<6?[...sel,id]:sel;drawTopics()}
+  else if(t.id==="tToday"){sel=todaysMix(Math.max(5,Math.min(6,sel.length||5)));drawTopics()}
+  else if(t.id==="tSurprise"){sel=todaysMix(Math.max(5,Math.min(6,sel.length||5)),true);drawTopics()}
+  else if(t.id==="tUse"){S.next=sel.slice();$("dTopics").close();render()}
+  else if(t.dataset.del!=null){const c=custom.splice(+t.dataset.del,1)[0];sel=sel.filter(x=>x!==c.id);LS.set("mht-custom",custom);drawTopics()}
+  else if(t.id==="cAdd"){
+    const n=$("cName").value.trim(),lines=$("cQs").value.split("\n").map(l=>l.split("|").map(s=>s.trim())).filter(p=>p.length>=2&&p[0]&&p[1]);
+    if(!n||lines.length<5){$("cMsg").textContent="Needs a name and five lines with a | between clue and response.";return}
+    const c={id:"u"+Date.now(),g:"Your topics",n,q:lines.slice(0,5).map(p=>[p[0],p.slice(1).join(" | ")])};
+    custom.push(c);LS.set("mht-custom",custom);if(sel.length<6)sel.push(c.id);drawTopics();
+  }
+});
+
+/* ---- Final round ---- */
+function openFinal(){
+  if(!S.final){const f=FINALS[Math.floor(Math.random()*FINALS.length)];S.final={f,step:0,w:S.teams.map(()=>0),r:S.teams.map(()=>null)}}
+  drawFinal();duck(true);$("dFinal").showModal();
+}
+function drawFinal(){
+  const F=S.final,[cat,q,a]=F.f,b=$("fBody");
+  if(F.step===0){
+    b.innerHTML=`<p>The category is</p><div class="wild">${esc(cat)}</div><p class="muted">Each team secretly writes a wager, from 0 up to its score, then enters it here.</p><div class="wager">${S.teams.map((t,i)=>`<label style="--c:${t.c}">${esc(t.name)} <span class="muted">max ${Math.max(0,t.score)}</span><input type="number" min="0" step="100" id="fw${i}" value="${F.w[i]}"></label>`).join("")}</div><div class="row"><button class="pri" id="fGo">Lock wagers and show the question</button><button class="ghost" id="fNew">Different question</button></div>`;
+    $("fGo").onclick=()=>{F.w=S.teams.map((t,i)=>Math.max(0,Math.min(Math.max(0,t.score),Math.round(+$("fw"+i).value||0))));F.step=1;save();drawFinal()};
+    $("fNew").onclick=()=>{S.final=null;openFinal()};
+  } else if(F.step===1){
+    b.innerHTML=`<div class="clue">${esc(q)}</div><p class="muted" style="text-align:center;margin:10px 0 0">Respond with “What is…?” or “Who is…?”</p>${S.timer?qswHTML():""}<div class="row"><button class="sun" id="fRev">Reveal response</button></div>`;
+    startTimer();
+    $("fRev").onclick=()=>{stopTimer();sfx("ding");F.step=2;save();drawFinal()};
+  } else if(F.step===2){
+    b.innerHTML=`<div class="clue" style="min-height:0">${esc(q)}</div><div class="ans">${esc(a)}</div><div class="award">${S.teams.map((t,i)=>`<div class="aw" style="--c:${t.c}"><span>${esc(t.name)} · ${F.w[i]}</span><button class="${F.r[i]===true?"ok":"no"}" data-fr="${i}" data-v="1">Right</button><button class="${F.r[i]===false?"ok":"no"}" data-fr="${i}" data-v="0">Wrong</button></div>`).join("")}</div><div class="row"><button class="pri" id="fApply" ${F.r.some(x=>x===null)?"disabled":""}>Apply and crown the winner</button></div>`;
+    b.onclick=e=>{const t=e.target.closest("[data-fr]");if(t){F.r[+t.dataset.fr]=t.dataset.v==="1";drawFinal()}};
+    $("fApply").onclick=()=>{S.teams.forEach((t,i)=>{const d=F.r[i]?F.w[i]:-F.w[i];if(d)score(i,d,null)});F.step=3;recordWin();render();drawFinal();sfx("win")};
+  } else {
+    b.onclick=null;
+    const top=Math.max(...S.teams.map(t=>t.score)),w=S.teams.filter(t=>t.score===top);
+    b.innerHTML=`<div class="win"><p class="muted">Today's champion${w.length>1?"s":""}</p><div class="big">${w.map(t=>esc(t.name)).join(" & ")}</div><p>${top.toLocaleString()} points</p>${w.length===1?`<p class="muted">That makes ${(standings("month").find(r=>r.n===w[0].name)||{w:1}).w} win${(standings("month").find(r=>r.n===w[0].name)||{w:1}).w===1?"":"s"} for ${esc(w[0].name)} this month.</p>`:""}</div><div class="scores">${S.teams.slice().sort((x,y)=>y.score-x.score).map(t=>`<div class="team" style="--c:${t.c}"><div class="nm">${esc(t.name)}</div><div class="pts">${t.score.toLocaleString()}</div></div>`).join("")}</div><div class="row" style="justify-content:flex-end"><button class="pri" id="fNext">Back to main menu</button></div>`;
+    $("fNext").onclick=()=>{$("dFinal").close();S.next=null;S.view="menu";render()};
+  }
+}
+
+/* ---- Wiring ---- */
+$("mTeams").addEventListener("input",e=>{const i=e.target.dataset.tn;if(i!=null){S.teams[+i].name=e.target.value||"Team";save()}});
+$("mTeams").addEventListener("click",e=>{const t=e.target.closest("[data-rm]");if(t){S.teams.splice(+t.dataset.rm,1);S.log=[];if(S.final)S.final=null;render()}});
+$("mAdd").onclick=()=>{const c=COLORS.find(c=>!S.teams.some(t=>t.c===c))||COLORS[0];S.teams.push({name:"Team "+(S.teams.length+1),score:0,c});S.final=null;render();$("team"+(S.teams.length-1))?.select()};
+$("lb").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.p){lbP=t.dataset.p;lbArm=false}
+  else if(t.dataset.del!=null){wins.splice(+t.dataset.del,1);LS.set("mht-wins",wins);lbArm=false}
+  else if(t.id==="lbReset"){if(lbArm){wins=[];LS.set("mht-wins",wins);lbArm=false}else lbArm=true}
+  renderLb()});
+{let tt=null,cur=null;const tip=$("tip");
+  const fmt=d=>d?new Date(d+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric",year:d.slice(0,4)===today().slice(0,4)?undefined:"numeric"}):"never";
+  const show=el=>{const c=catById(el.dataset.tip);if(!c)return;
+    const n=plays[c.id]||0;
+    tip.innerHTML=`<b>${esc(c.n)}</b>${esc(DESC[c.id]||(c.g==="Your topics"?"A topic you wrote yourself.":""))}<div class="st"><span><strong>${n}</strong>time${n===1?"":"s"} played</span><span><strong style="font-size:15px">${esc(fmt(history[c.id]))}</strong>last played</span><span><strong style="font-size:15px">${esc(c.g)}</strong>group</span></div>`;
+    const host=el.closest("dialog")||document.body;if(tip.parentNode!==host)host.appendChild(tip);
+    tip.hidden=false;const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+    let x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.bottom+10;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-10);
+    tip.style.left=x+"px";tip.style.top=y+"px"};
+  const hide=()=>{clearTimeout(tt);tt=null;cur=null;tip.hidden=true};
+  document.addEventListener("pointerover",e=>{if(e.pointerType==="touch")return;const el=e.target.closest("[data-tip]");if(el===cur)return;hide();if(el){cur=el;tt=setTimeout(()=>show(el),550)}});
+  document.addEventListener("focusin",e=>{const el=e.target.closest?.("[data-tip]");hide();if(el){cur=el;tt=setTimeout(()=>show(el),550)}});
+  for(const ev of ["pointerdown","scroll","keydown"])document.addEventListener(ev,hide,true);
+  document.addEventListener("close",hide,true);}
+$("mStart").onclick=()=>newGame(S.next||todaysMix(6));
+$("mResume").onclick=()=>{S.view="game";render()};
+$("mSettings").onclick=$("bSettings").onclick=()=>$("dSet").showModal();
+$("mTopicsBtn").onclick=openTopics;
+$("bMenu").onclick=()=>{
+  const lead=Math.max(...S.teams.map(t=>t.score)),n=Object.keys(S.used).length;
+  $("endMsg").textContent=n?`${n} tile${n===1?"":"s"} played${lead>0?`, ${S.teams.filter(t=>t.score===lead).map(t=>t.name).join(" & ")} leading with ${lead.toLocaleString()}`:""}. Ending clears the scores and takes you back to the main menu.`:"No tiles played yet. Ending takes you back to the main menu.";
+  $("dEnd").showModal();$("eKeep").focus()};
+$("eKeep").onclick=()=>$("dEnd").close();
+$("eEnd").onclick=()=>{const nx=S.next;$("dEnd").close();S=fresh([],S.teams.map(t=>({...t,score:0})));S.next=nx;S.view="menu";render()};
+$("board").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t&&!t.classList.contains("used"))openTile(t.dataset.k)});
+$("scores").addEventListener("click",e=>{const t=e.target.closest("[data-adj]");if(t)score(+t.dataset.adj,+t.dataset.d,null)});
+$("bFinal").onclick=openFinal;
+$("bUndo").onclick=()=>{const l=S.log.pop();if(!l)return;S.teams[l.i]&&(S.teams[l.i].score-=l.d);if(l.tile&&!S.log.some(x=>x.tile===l.tile))delete S.used[l.tile];render()};
+const setT=v=>{v=Math.max(5,Math.min(30,Math.round(v/5)*5));S.timerLast=v;S.timer=v;render();sfx("tick")};
+$("swMinus").onclick=()=>setT((S.timer||S.timerLast||10)-5);
+$("swPlus").onclick=()=>setT((S.timer||S.timerLast||10)+5);
+$("timerOn").onchange=e=>{S.timer=e.target.checked?(S.timerLast||10):0;render()};
+$("swDial").addEventListener("pointerdown",e=>{const r=e.currentTarget.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height*78/136;let a=(Math.atan2(y,x)*180/Math.PI+90+360)%360;let v=Math.round(a/12/5)*5;setT(v===0?30:v)});
+$("swDial").addEventListener("keydown",e=>{const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(d){e.preventDefault();setT((S.timer||S.timerLast||10)+d)}});
+$("penalty").onchange=e=>{S.penalty=e.target.checked;render()};
+$("music").onchange=e=>{S.music=e.target.checked;render();if(S.music)bgmPlay()};
+$("vol").oninput=e=>{S.vol=+e.target.value;bgmLevel();save()};
+function setTv(on){S.tv=on;render();
+  try{if(on&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})}catch(e){}}
+for(const b of document.querySelectorAll(".tvb"))b.onclick=()=>setTv(!S.tv);
+$("tvSet").onchange=e=>setTv(e.target.checked);
+$("curSet").onchange=e=>{S.cur=e.target.checked;render()};
+addEventListener("pointerdown",e=>{if(!document.documentElement.classList.contains("funcur")||e.pointerType==="touch")return;
+  const b=document.createElement("div");b.className="burst";b.style.left=e.clientX+"px";b.style.top=e.clientY+"px";
+  const cols=["#ffd23f","#c81229","#fff","#5fd4ff"];
+  b.innerHTML=Array.from({length:7},(_,i)=>{const a=i/7*Math.PI*2+Math.random()*.4,d=18+Math.random()*14;return `<i style="--c:${cols[i%4]};--x:${(Math.cos(a)*d).toFixed(1)}px;--y:${(Math.sin(a)*d).toFixed(1)}px"></i>`}).join("");
+  (e.target.closest("dialog")||document.body).appendChild(b);setTimeout(()=>b.remove(),600)},true);
+document.addEventListener("keydown",e=>{
+  if(!$("dQ").open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  const b=e.key===" "||e.key==="Enter"?$("reveal"):e.key==="0"?$("nobody"):/^[1-6]$/.test(e.key)?document.querySelector(`#dQ [data-ok="${+e.key-1}"]`):null;
+  if(b&&!b.disabled){e.preventDefault();b.click()}
+});
+$("sound").onchange=e=>{S.sound=e.target.checked;render();if(S.sound)sfx("ding")};
+addEventListener("pointerdown",bgmPlay,{once:true});addEventListener("keydown",bgmPlay,{once:true});
+for(const d of ["dQ","dFinal"])$(d).addEventListener("close",()=>{stopTimer();duck(false)});
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+
+function start(data){
+  const saved=data&&data.cats?data:LS.get("mht-game",null);
+  if(saved&&saved.cats&&saved.cats.every(id=>catById(id))){S=saved;S.teams.forEach((t,i)=>{if(!COLORS.includes(t.c))t.c=COLORS[i%COLORS.length]});delete S.demo;delete S.title}
+  else{S=null;S=fresh([],defTeams())}
+  S.teams.forEach(t=>{if(t.name==="Front Office")t.name="Sales"});
+  if(!S.p1){S.penalty=true;S.p1=true}if(!S.t10){if(S.timer)S.timer=10;S.timerLast=10;S.t10=true}if(S.timer>30)S.timer=30;if(S.timer&&S.timer%5)S.timer=Math.round(S.timer/5)*5;S.view="menu";
+  render();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
