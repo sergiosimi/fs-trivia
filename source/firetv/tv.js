@@ -16,14 +16,16 @@
     const cur=document.activeElement,list=items();
     if(!cur||cur===document.body||!list.includes(cur)){focusEl(pref());return}
     const a=cur.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;let best=null,bs=1e9;
-    for(const el of list){if(el===cur)continue;const b=el.getBoundingClientRect(),bx=b.left+b.width/2,by=b.top+b.height/2;
+    const box=(dir==="ArrowUp"||dir==="ArrowDown")&&cur.closest("#menu .card");
+    for(const pass of box?[1,0]:[0]){if(best)break;
+    for(const el of list){if(el===cur||pass&&!box.contains(el))continue;const b=el.getBoundingClientRect(),bx=b.left+b.width/2,by=b.top+b.height/2;
       let main,cross;
       if((dir==="ArrowRight"||dir==="ArrowLeft")&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)<-6)continue;
       if(dir==="ArrowRight"){main=b.left-a.right;if(bx<=ax+1)continue;cross=Math.max(0,Math.max(a.top,b.top)-Math.min(a.bottom,b.bottom))?Math.abs(by-ay):0}
       else if(dir==="ArrowLeft"){main=a.left-b.right;if(bx>=ax-1)continue;cross=Math.max(0,Math.max(a.top,b.top)-Math.min(a.bottom,b.bottom))?Math.abs(by-ay):0}
       else if(dir==="ArrowDown"){main=b.top-a.bottom;if(by<=ay+1)continue;cross=Math.max(0,Math.max(a.left,b.left)-Math.min(a.right,b.right))?Math.abs(bx-ax):0}
       else{main=a.top-b.bottom;if(by>=ay-1)continue;cross=Math.max(0,Math.max(a.left,b.left)-Math.min(a.right,b.right))?Math.abs(bx-ax):0}
-      const sc=Math.max(main,-20)+cross*(dir==="ArrowUp"||dir==="ArrowDown"?0.6:2.5);if(sc<bs){bs=sc;best=el}}
+      const sc=Math.max(main,-20)+cross*(dir==="ArrowUp"||dir==="ArrowDown"?0.6:2.5);if(sc<bs){bs=sc;best=el}}}
     if(best)focusEl(best);else if(dir==="ArrowUp"||dir==="ArrowDown")scope().scrollBy({top:dir==="ArrowDown"?200:-200,behavior:"smooth"})
   }
   document.addEventListener("keydown",e=>{
