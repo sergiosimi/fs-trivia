@@ -4,7 +4,7 @@ src=src.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n',
 src=re.sub(r'<link href="https://fonts.googleapis.com/[^"]*" rel="stylesheet">','<link href="fonts.css" rel="stylesheet">',src)
 assert 'googleapis' not in src
 css='''<style>.remote :focus{outline:5px solid #ffd23f!important;outline-offset:3px!important;box-shadow:0 0 0 9px #ffd23f55,0 0 28px #ffd23f!important}.remote .tile:focus{transform:scale(1.07);z-index:2}.remote .ib:focus span{max-width:12ch;opacity:1}.remote .ib:focus{gap:10px}
-.remote .keys,.remote.tv .keys{display:none!important}
+.remote .keys,.remote.tv .keys,.remote .tvb{display:none!important}
 .remote #menu{height:100vh;min-height:0;box-sizing:border-box;padding:3vh 3vw 3.5vh;gap:2vh;grid-template-rows:auto auto minmax(0,1fr);align-content:stretch}
 .remote #menu>.mtabs{top:3vh;right:3vw;gap:1.4vh}.remote #menu>.mtabs .ib{height:9vh;min-height:0;min-width:9vh;padding:0 2.4vh;justify-content:center}.remote #menu>.mtabs .ib svg{width:4.4vh;height:4.4vh}.remote #menu>.mtabs .ib span{font-size:2.4vh}
 .remote .marquee{width:auto;height:11vh}.remote .marquee svg{height:100%;width:auto}

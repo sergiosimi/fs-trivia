@@ -60,6 +60,6 @@
   window.__tvMenu=function(){if(!topDialog())(document.getElementById("bSettings")?.offsetParent?document.getElementById("bSettings"):document.getElementById("mSettings"))?.click()};
   /* TV mode on by default the first time the app runs */
   addEventListener("load",()=>{setTimeout(()=>{
-    try{if(!localStorage.getItem("ftv-init")){localStorage.setItem("ftv-init","1");if(!html.classList.contains("tv"))document.querySelector("#mTv")?.click()}}catch(e){}
+    try{localStorage.setItem("ftv-init","1");if(!html.classList.contains("tv"))document.querySelector("#mTv")?.click();const l=document.querySelector("#tvSet")?.closest("label");if(l)l.style.display="none"}catch(e){}
     fix()},300)});
 })();
